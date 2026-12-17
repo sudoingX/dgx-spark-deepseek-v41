@@ -41,8 +41,8 @@ release image `dsv41-serve:v5` with the launcher's defaults as a user runs them,
   149.1 (148.5-149.4).
 - `sb2_tf.json`: TensorFold as above: 97.7 (94.3-98.1) / 57.5 (54.6-58.2) / 140.4 (123.4-140.6).
 
-Against TensorFold in this session: the v2.0 build +6.1% / +0.5% / +2.8%, v1.2's build on the v2.0 engine +8.9% /
-+7.5% / +6.2%. After load: TensorFold 13 / 13 GiB free, the v2.0 build 6 / 6, v1.2's build 9 / 10.
+Against TensorFold in this session: the v2.0 build +6.2% / +0.4% / +2.8%, v1.2's build on the v2.0 engine +9.0% /
++7.5% / +6.1% (from the raw medians). After load: TensorFold 13 / 13 GiB free, the v2.0 build 6 / 6, v1.2's build 9 / 10.
 
 A third session (13:18-14:08 ICT), TensorFold's newest DeepSeek TP2 commit: `af26d42b` (its v0.6 release of Oct 18 plus
 two fixes), built with lucataco's Dockerfile at that commit (`TF_COMMIT=af26d42b...`) with a rank cache of its own, the

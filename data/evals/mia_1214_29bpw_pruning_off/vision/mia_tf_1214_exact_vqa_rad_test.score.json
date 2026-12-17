@@ -1,0 +1,121 @@
+{
+ "run": "mia_tf_1214_exact_vqa_rad_test.jsonl",
+ "pack": "vqa_rad_test",
+ "model": "dsv41",
+ "thinking": "off",
+ "conc": 6,
+ "cases": 10,
+ "cases_in_pack": 451,
+ "closed": {
+  "n": 9,
+  "right": 0,
+  "acc": 0.0,
+  "no_yes_no": 2
+ },
+ "open": {
+  "n": 1,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "word_recall_pct": 0.0
+ },
+ "by_group": {
+  "region:chest": {
+   "n": 8,
+   "closed_acc": 0.0,
+   "open_exact": 0.0
+  },
+  "region:head": {
+   "n": 2,
+   "closed_acc": 0.0,
+   "open_exact": null
+  }
+ },
+ "timing": {
+  "first_token_ms_median": 4000.8,
+  "first_token_ms_p90": 6275.3,
+  "decode_tok_s_median": 8.84,
+  "completion_tokens_total": 156,
+  "wall_s": 10.7
+ },
+ "per_case": {
+  "vqarad-0010": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The chest radiograph shows no widened mediastinum or abnormal aortic contour to suggest an aortic aneurysm.",
+   "gt": "yes"
+  },
+  "vqarad-0013": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not an axial plane.\n\nThe image shows a coronal (frontal) view of the torso, with the spine running vertically down the center and the rib cage and lungs visible symmetrically on both sides.",
+   "gt": "yes"
+  },
+  "vqarad-0012": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no airspace consolidation on the left side. The left lung field appears uniformly radiolucent with normal vascular markings and no dense opacification.",
+   "gt": "Yes"
+  },
+  "vqarad-0023": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, cardiomyopathy is not evident. The chest X-ray shows a normal heart size and clear lung fields without signs of cardiomegaly or pulmonary congestion.",
+   "gt": "yes"
+  },
+  "vqarad-0021": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no vascular pathology visible. The image shows a normal branching vascular pattern without any apparent abnormalities.",
+   "gt": "yes"
+  },
+  "vqarad-0019": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The patient is oriented upright (standing or sitting), facing the viewer.\n\nThe image shows a",
+   "gt": "Posterior-Anterior"
+  },
+  "vqarad-0034": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "",
+   "gt": "No"
+  },
+  "vqarad-0031": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, >12 ribs are not present. The chest radiograph shows a normal count of 12 rib pairs, with no super",
+   "gt": "Yes"
+  },
+  "vqarad-0032": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, inspiratory effort appears inadequate. The hemidiaphragms are flattened and low",
+   "gt": "Yes"
+  },
+  "vqarad-0033": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "",
+   "gt": "No"
+  }
+ }
+}

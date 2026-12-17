@@ -1,0 +1,43 @@
+record: label='exact' url=http://127.0.0.1:8888 salt=0e89ef44bd68 like=/tmp/mia_exact_topp085.json
+  len_1: prompt=5 out=12 stop cached=0 sha=5515e523c11c(server) 0.384s
+  len_100: prompt=101 out=31 stop cached=0 sha=3bedefd0af00(server) 0.835s
+  len_2048: prompt=2049 out=42 stop cached=0 sha=b6b7f9d5878a(server) 1.659s
+  len_2049: prompt=2050 out=41 stop cached=0 sha=623bb38439e8(server) 1.753s
+  len_4096: prompt=4078 out=42 stop cached=0 sha=9736342c612b(server) 2.541s
+  len_8000: prompt=7964 out=41 stop cached=0 sha=307017809b4f(server) 3.92s
+  len_20000: prompt=19909 out=55 stop cached=0 sha=023234baf367(server) 8.761s
+  len_30000: prompt=29991 out=37 stop cached=0 sha=8e8c1731f3f6(server) 13.027s
+  len_50000: prompt=49960 out=44 stop cached=0 sha=5782e9cdb67b(server) 20.646s
+  len_64000: prompt=63944 out=39 stop cached=0 sha=48920522b804(server) 26.985s
+  len_100000: prompt=99884 out=38 stop cached=0 sha=396196dd04b7(server) 42.933s
+  repeat_2048: prompt=2049 out=42 stop cached=0 sha=fc6defd209c0(server) 1.61s
+  resume_1: prompt=7964 out=52 stop cached=0 sha=5b6e1626d0ac(server) 4.149s
+  resume_2: prompt=7966 out=26 stop cached=0 sha=1ce5e73862d2(server) 3.937s
+  resume_3: prompt=7967 out=12 stop cached=0 sha=fd866d1301b4(server) 3.497s
+  resume_1_again: prompt=7964 out=52 stop cached=0 sha=5b6e1626d0ac(server) 4.157s
+  conc_1 (4 at once): prompt=599 out=43 sha=3a45ea880971 4.239s
+  conc_2 (4 at once): prompt=1195 out=42 sha=aa7ef15b8b43 4.169s
+  conc_3 (4 at once): prompt=1794 out=42 sha=afa6a4ed7223 4.168s
+  conc_4 (4 at once): prompt=2388 out=57 sha=7284ae9d334c 4.542s
+  solo_1: prompt=599 out=43 stop cached=0 sha=3a45ea880971(server) 1.217s
+  solo_2: prompt=1195 out=44 stop cached=0 sha=475bc6a4890b(server) 1.348s
+  solo_3: prompt=1794 out=42 stop cached=0 sha=c054159cd4af(server) 1.497s
+  solo_4: prompt=2388 out=56 stop cached=0 sha=20f7270e130b(server) 2.052s
+  conv_A1: prompt=5973 out=11 cached=0 sha=86305c66bc51 2.602s
+  conv_B1: prompt=5970 out=6 cached=0 sha=8f2405f0ba0a 2.636s
+  conv_C1: prompt=5967 out=17 cached=0 sha=27bc9393ec4d 2.755s
+  conv_A2: prompt=5996 out=16 cached=0 sha=c4548a9edcb2 2.841s
+  conv_B2: prompt=5987 out=11 cached=0 sha=d591b4c80687 3.189s
+  conv_C2: prompt=5994 out=24 cached=0 sha=c0c9c5783adf 2.765s
+  conv_A3: prompt=6023 out=9 cached=0 sha=c0d2b25ad2f3 2.689s
+  check repeat_2048 == len_2048: FAIL 
+  check resume_1_again == resume_1: ok 
+  check solo_1 == conc_1: ok 
+  check solo_2 == conc_2: FAIL 
+  check solo_3 == conc_3: FAIL 
+  check solo_4 == conc_4: FAIL 
+  info: repeat_2048 cached_tokens=0 (informational: a 2048-token prompt may keep no snapshot)
+  check resume_2 cache hit (cached_tokens>0): FAIL cached=0
+  check resume_3 cache hit (cached_tokens>0): FAIL cached=0
+wrote /tmp/mia_exact_exact.json: 31 cases, 0 errors [], 6 failed checks ['repeat_2048 == len_2048', 'solo_2 == conc_2', 'solo_3 == conc_3', 'solo_4 == conc_4', 'resume_2 cache hit (cached_tokens>0)', 'resume_3 cache hit (cached_tokens>0)']
+EXACT_RC=1

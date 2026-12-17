@@ -1,0 +1,30 @@
+{
+ "a": "slake_en_test_native.jsonl",
+ "b": "slake_en_test_native_r2.jsonl",
+ "paired": 1061,
+ "only_in_a": 0,
+ "only_in_b": 0,
+ "closed": {
+  "n": 355,
+  "right_a": 313,
+  "right_b": 312,
+  "acc_a": 88.17,
+  "acc_b": 87.89,
+  "only_a": 2,
+  "only_b": 1,
+  "mcnemar_p": 1.0,
+  "same_word": 99.15
+ },
+ "open": {
+  "n": 706,
+  "right_a": 388,
+  "right_b": 389,
+  "acc_a": 54.96,
+  "acc_b": 55.1,
+  "only_a": 11,
+  "only_b": 12,
+  "mcnemar_p": 1.0,
+  "recall_a": 0.6722,
+  "recall_b": 0.6699
+ }
+}

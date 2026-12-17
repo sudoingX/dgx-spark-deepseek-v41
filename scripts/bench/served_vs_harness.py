@@ -11,7 +11,7 @@ strays, a prefill kernel computes something else.
   python3 served_vs_harness.py panel ORACLE.jsonl OUTDIR       -> OUTDIR/panel.safetensors + panel_index.json
       (prompt + continuation per prompt, the continuation's tokens scored), then on a Spark:
       p4_kld.py /official OUTDIR/panel.safetensors OUTDIR/panel_index.json OUTDIR --mode ref
-      p4_kld.py /official ... OUTDIR --mode quant --exl3-ckpt /models/dsv41-recipe-exl3-v2.1 --dump-top 20
+      p4_kld.py /official ... OUTDIR --mode quant --exl3-ckpt /models/<build> --dump-top 20
   python3 served_vs_harness.py compare ORACLE.jsonl OUTDIR      -> the table
 """
 import json

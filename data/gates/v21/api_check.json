@@ -1,0 +1,234 @@
+{
+ "summary": {
+  "serve": "ours_r1214",
+  "passed": 14,
+  "total": 14,
+  "hard_failed": [],
+  "soft_failed": []
+ },
+ "checks": [
+  {
+   "check": "models",
+   "pass": true,
+   "hard": true,
+   "http": 200,
+   "body": {
+    "object": "list",
+    "data": [
+     {
+      "id": "dsv41",
+      "object": "model",
+      "created": 1797410136,
+      "owned_by": "vllm",
+      "root": "/home/spark/models/dsv41-recipe-exl3-1214q310r-wqb4h5-dk5-dx3-dh4",
+      "parent": null,
+      "max_model_len": 262144,
+      "permission": [
+       {
+        "id": "modelperm-80d8b0fa0dcb4341",
+        "object": "model_permission",
+        "created": 1797410136,
+        "allow_create_engine": false,
+        "allow_sampling": true,
+        "allow_logprobs": true,
+        "allow_search_indices": false,
+        "allow_view": true,
+        "allow_fine_tuning": false,
+        "organization": "*",
+        "group": null,
+        "is_blocking": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "check": "non_stream_basic",
+   "pass": true,
+   "hard": true,
+   "content": "Hello there, nice to meet you!",
+   "usage": {
+    "prompt_tokens": 10,
+    "total_tokens": 19,
+    "completion_tokens": 9,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "error": null
+  },
+  {
+   "check": "stream_usage",
+   "pass": true,
+   "hard": true,
+   "n_chunks": 19,
+   "usage": {
+    "prompt_tokens": 11,
+    "total_tokens": 54,
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "ttft": 0.14697767794132233,
+   "error": null
+  },
+  {
+   "check": "stop_sequence",
+   "pass": true,
+   "hard": false,
+   "content": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11",
+   "finish": "stop",
+   "error": null
+  },
+  {
+   "check": "max_tokens",
+   "pass": true,
+   "hard": false,
+   "completion_tokens": 16,
+   "finish": "length",
+   "error": null
+  },
+  {
+   "check": "seed_repeatable",
+   "pass": true,
+   "hard": false,
+   "a": "**Bean There, Done That**\n*\"Great coffee, no regrets—well, maybe one more cup.\"*",
+   "b": "**Bean There, Done That**\n*\"Great coffee, no regrets—well, maybe one more cup.\"*"
+  },
+  {
+   "check": "thinking_on_parsed",
+   "pass": true,
+   "hard": true,
+   "reasoning_chars": 107,
+   "content": "17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = **391**.",
+   "error": null
+  },
+  {
+   "check": "thinking_off",
+   "pass": true,
+   "hard": false,
+   "reasoning_chars": 0,
+   "content": "391",
+   "error": null
+  },
+  {
+   "check": "tool_single",
+   "pass": true,
+   "hard": true,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a78e336805dc292b",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Bangkok\", \"unit\": \"celsius\"}"
+     }
+    }
+   ],
+   "content": "",
+   "parse_error": null,
+   "error": null
+  },
+  {
+   "check": "tool_round_trip",
+   "pass": true,
+   "hard": true,
+   "content": "It's currently **31°C** in Bangkok, with humid conditions and scattered storms.",
+   "error": null
+  },
+  {
+   "check": "tool_parallel",
+   "pass": true,
+   "hard": false,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bdf68e100e72cf46",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Bangkok\", \"unit\": \"celsius\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-babd73860ae7d9ad",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Tokyo\", \"unit\": \"celsius\"}"
+     }
+    }
+   ],
+   "content": "",
+   "error": null
+  },
+  {
+   "check": "tool_nested_args",
+   "pass": true,
+   "hard": true,
+   "args": {
+    "title": "GPU budget",
+    "attendees": [
+     {
+      "name": "Ana",
+      "email": "ana@example.com"
+     },
+     {
+      "name": "Ben",
+      "email": "ben@example.com"
+     }
+    ],
+    "time": {
+     "start": "2025-01-01T10:00:00Z",
+     "end": "2025-01-01T10:30:00Z"
+    },
+    "remind": true,
+    "priority": 1
+   },
+   "parse_error": null,
+   "content": "",
+   "error": null
+  },
+  {
+   "check": "tool_streamed",
+   "pass": true,
+   "hard": true,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-ab2227a71a43c6ab",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Chiang Mai\", \"unit\": \"fahrenheit\"}"
+     }
+    }
+   ],
+   "parse_error": null,
+   "error": null
+  },
+  {
+   "check": "hermes_shaped",
+   "pass": true,
+   "hard": true,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8b358241fa5b46ce",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"FLOATING_TREE.md\"}"
+     }
+    }
+   ],
+   "reasoning_chars": 0,
+   "content": "I'll read that file now.\n\n",
+   "raw_xml_leak": false,
+   "prompt_tokens": 2593,
+   "wall_s": 2.54,
+   "parse_error": null,
+   "error": null
+  }
+ ]
+}

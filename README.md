@@ -2,18 +2,25 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-DeepSeek-V4.1-Flash on two NVIDIA DGX Sparks, from weights we quantized out of the official checkpoints, served by upstream vLLM with our patches and one plugin (our own decode kernels), tensor parallel 2 over the ConnectX link. The v2.0 build of DeepSeek-V4.1-Flash-1017 is the closest to native 1017 of the five 1017 packs we measured, on two panels of native replies, and on the same two boxes it decodes faster than TensorFold on code (+5.3% to +6.1%) and structured output (+2.0% to +2.8%) in three sessions, with prose level (-0.6% to +0.5%), against both `8e0966e2` (the commit lucataco's 1017 recipe pins) and TensorFold's newest DeepSeek TP2 commit (`af26d42b`, its v0.6 release plus two fixes). On the same engine, v1.2's lighter 2.7 bpw build runs ahead of TensorFold on all three prompts (+5.0% to +8.9%). Every number comes with its raw file in [`data/`](data/) and its method in [BENCHMARKS.md](BENCHMARKS.md).
+DeepSeek-V4.1-Flash on two NVIDIA DGX Sparks, from weights we quantized out of the official checkpoints, served by upstream vLLM with our patches and one plugin (our own decode kernels), tensor parallel 2 over the ConnectX link. The v2.1 build of DeepSeek-V4.1-Flash-1214 matches native 1214 on HumanEval+, MBPP+, IFEval and two medical image sets, and on the same two boxes it decodes faster than Mia-AiLab's 1214 recipe on TensorFold on code (+11.7%) and structured output (+3.1%); that recipe is 2.9% faster on prose with its expert pruning on, 25-39% faster at prefill, and serves 1M tokens a request to this build's 262,144. By KLD against native 1214 it is second of the three 1214 packs we measured, behind Avifenesh's 2.8 bpw pack (built with their own quantizer in this repo's format) and ahead of Mia-AiLab's 2.9 bpw. The v2.0 build of 1017 is the closest to native 1017 of the five 1017 packs we measured, and decodes faster than TensorFold on code (+5.3% to +6.2%) and structured output (+2.0% to +2.8%) with prose level. Every number comes with its raw file in [`data/`](data/) and its method in [BENCHMARKS.md](BENCHMARKS.md).
 
-The official checkpoints (`deepseek-ai/DeepSeek-V4.1-Flash-1017` @ `1bae0e10` and the launch `deepseek-ai/DeepSeek-V4.1-Flash` @ `2cba9e42`, the same layout and sizes) are 510 GB each: 289 GB of MXFP4 routed experts, 203 GB of Engram tables, 18.5 GB of everything else. Two Sparks have 256 GB between them. This repo makes it fit and run:
+The official checkpoints (`deepseek-ai/DeepSeek-V4.1-Flash-1214` @ `1589ebaa`, `deepseek-ai/DeepSeek-V4.1-Flash-1017` @ `1bae0e10` and the launch `deepseek-ai/DeepSeek-V4.1-Flash` @ `2cba9e42`, the same layout and sizes) are 510 GB each: 289 GB of MXFP4 routed experts, 203 GB of Engram tables, 18.5 GB of everything else. Two Sparks have 256 GB between them. This repo makes it fit and run:
 
 - the 15,360 routed experts re-encoded in EXL3 at 2, 3, 4 or 5 bits per weight, chosen per expert from measured sensitivity, 2.80 bpw on average with a cap of 3.10 bpw per decoded token (289 GB down to about 191 GB),
 - the Engram tables read from the checkpoint files on NVMe at lookup time, CUDA-graph safe, so they never sit in memory,
 - the dense linears and the LM head on EXL3 too (K5, `wq_b` K4, head K5), and the DSpark drafter's dense layers (K5), routed experts (K3) and its own lighter K4 head, all through our decode kernels `exl3_mrow` and `exl3_smoe`,
 - per-round DSpark draft depth from a model fitted to the pack's own acceptance and a measured cost table, TensorFold's RDMA all-reduce ring, paced L2 prefetch and grouped EXL3 prompt kernels for the routed experts (Apache-2.0, credited), FlashInfer autotune off.
 
-Weights: the v2.0 build, [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw) (204 GB). Earlier builds on the same engine: v1.2's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw) and the launch checkpoint's [`sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw) (196 GB each). The two Engram shards come from DeepSeek's own repo of the same checkpoint (quickstart step 3).
+Weights: the v2.1 build, [`sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) (204 GB). Earlier builds on the same engine: v2.0's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw) (204 GB), v1.2's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw) and the launch checkpoint's [`sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw) (196 GB each). The two Engram shards come from DeepSeek's own repo of the same checkpoint (quickstart step 3).
 
-Builds: v2.0 (`dsv41-recipe-exl3-1017q310r-dk5-dx3-wqb4h5-dh4` on our boxes), v1.2 (`dsv41-recipe-exl3-1017b-dk5-h4-dx3`) and v3 on the launch checkpoint (`dsv41-recipe-exl3-v3b-dk5-h4-dx3`); see [How it works](#how-it-works) for what each contains.
+Builds: v2.1 (`dsv41-recipe-exl3-1214q310r-wqb4h5-dk5-dx3-dh4` on our boxes), v2.0 (`dsv41-recipe-exl3-1017q310r-dk5-dx3-wqb4h5-dh4`), v1.2 (`dsv41-recipe-exl3-1017b-dk5-h4-dx3`) and v3 on the launch checkpoint (`dsv41-recipe-exl3-v3b-dk5-h4-dx3`); see [How it works](#how-it-works) for what each contains.
+
+**v2.1 (Dec 2026), DeepSeek-V4.1-Flash-1214:**
+- **New weights:** v2.0's recipe re-run on 1214 (`deepseek-ai/DeepSeek-V4.1-Flash-1214` @ `1589ebaa`, the same config and tensor layout as 1017): statistics and sensitivity measured again and all 15,360 routed experts encoded fresh, 2.80 bpw with a cap of 3.10 bpw per decoded token (693 experts at a different width than in v2.0's plan), dense K5 with `wq_b` K4, head K5, the drafter with its own K4 head, and a depth model fitted to this pack. KLD vs native 1214: 0.0158 on our panel and 0.0168 on a second panel of native 1214 replies. On the same panels and reference, Mia-AiLab's 2.9 bpw pack scores 0.0216 / 0.0225 and Avifenesh's 2.8 bpw pack 0.0146 / 0.0158, the closest of the three. HumanEval+, MBPP+ and IFEval match native 1214 (97.0 / 91.5, 92.1 / 77.0 and 87.6 / 91.6 against 97.6 / 92.1, 92.1 / 77.5 and 87.3 / 91.4; McNemar p 0.83 to 1.0). Images: level with native 1214 on VQA-RAD (64.5% both) and SLAKE English (66.3% vs 66.1%), McNemar p 0.45 to 1.0.
+- **Engine** `dsv41-serve:v6` = v5 + patch 0039: client text is tokenized the way 1214's own encoder does it, so a control-token string in a user message, a tool result or a tool schema stays plain text instead of becoming a turn boundary.
+- **Speed:** against Mia-AiLab's 1214 recipe on TensorFold, one session on the same boxes, both GPUs locked at 2,000 MHz: code 100.5 vs 90.0, structured 142.9 vs 138.6, prose 54.3 vs 55.9 tok/s with her shipped default `EXPERT_TOPP=0.85` (expert pruning, which TensorFold's own source labels lossy), and 80.1 / 131.2 / 50.8 tok/s with the pruning off. TensorFold's prefill is 25-39% faster (2,588 vs 1,865 tok/s at 32K). v2.0's October sessions ran at unlocked clocks, so they don't compare one to one with these. At depth the two decode about level to 256K (72.7 vs 70.8 tok/s at 255,709 tokens), and TensorFold runs on to 53.9 tok/s at 1M.
+- **Context:** 262,144 tokens a request, needles 3/3 at 8K, 32K, 128K and 256K with images on and at 64K text only. A 1M window boots text-only but leaves 5,078 MiB free on the head node, under the 5 GiB margin kept since October's 512K hang, so 1M isn't supported yet.
+- **To switch:** `scripts/launch/dsv41_tp2.sh down`, then `git pull` and `./install.sh` in `~/dsv41_recipe` (the serving image is now `dsv41-serve:v6`), download the 1214 weights plus **1214's own** Engram shards (`deepseek-ai/DeepSeek-V4.1-Flash-1214` @ `1589ebaa`; their sha256 differ from 1017's), and `up` with `MODEL_DIR` on the new folder. The launcher's defaults are this build's, including its round-cost table; the depth model ships in the model folder.
 
 **v2.0 (Oct 2026), a new 1017 build and a new engine:**
 - **New weights:** experts at 2.80 bpw with a cap of 3.10 bpw per decoded token (v1.2: 2.70 / 2.90), dense linears at K5 with `wq_b` at K4, the head at K5, the drafter with its own K4 head. KLD vs native 1017: 0.0198 on our panel and 0.0213 on a second panel of native 1017 replies, the lowest of the five 1017 packs we measured on both (HeNryous's 2.75 bpw build is next at 0.0201 / 0.0216, LibertAIDAI's 2.9 bpw at 0.0304 / 0.0322). HumanEval+, MBPP+ and IFEval within noise of native 1017 (paired p 0.61 to 1.00).
@@ -31,7 +38,49 @@ Builds: v2.0 (`dsv41-recipe-exl3-1017q310r-dk5-dx3-wqb4h5-dh4` on our boxes), v1
 
 Every number below was measured on the same two Sparks. Comparison builds were run by us on these boxes with the same client; no number is copied from another README.
 
-### Speed
+### v2.1 (1214)
+
+Every v2.1 number was measured with both GPUs locked at 2,000 MHz (`sudo nvidia-smi -lgc 0,2000` on each Spark, `-rgc` resets), the lock that kept these two boxes cool through the build; the launcher's round-cost table was measured the same way. Full tables, raw paths and method: [BENCHMARKS.md](BENCHMARKS.md).
+
+Speed, `kit_bench.py` set b (method under the v2.0 speed section below), one session (Dec 16, 14:45-15:25 ICT), fresh boots with the same memory preparation, against Mia-AiLab's 1214 recipe on TensorFold `83b5b7f1` with her `config.sh` ([`data/speed/samebox_1214`](data/speed/samebox_1214/)):
+
+| tok/s, median of 9 | code | prose | structured |
+|---|---|---|---|
+| Mia-AiLab's 1214 recipe, as shipped (`EXPERT_TOPP=0.85`, expert pruning on) | 90.0 | **55.9** | 138.6 |
+| the same recipe, pruning off | 80.1 | 50.8 | 131.2 |
+| v2.1 build | **100.5** | 54.3 | **142.9** |
+| v2.1 vs the recipe as shipped | +11.7% | -2.8% | +3.1% |
+
+Prefill (`kit_bench.py prefill`, median of 3) at 2K / 8K / 32K: v2.1 1,771 / 1,878 / 1,865 tok/s, the recipe as shipped 2,213 / 2,505 / 2,588. TensorFold prefills 25-39% faster.
+
+Quality against native 1214, every pack scored by DeepSeek's reference implementation with its own tensors loaded ([`data/kld/`](data/kld/)):
+
+| pack | routed experts, bpw | our panel, KLD / top-1 | native-1214 panel, KLD / top-1 | IFEval-reply panel KLD |
+|---|---|---|---|---|
+| Avifenesh 2.8 bpw | 2.794 | **0.0146** / **96.43%** | **0.0158** / **96.61%** | **0.0711** |
+| **v2.1 build** | 2.80 (3.10 per decoded token) | 0.0158 / 96.25% | 0.0168 / 96.46% | 0.0726 |
+| Mia-AiLab v3 2.9 bpw | 2.92 | 0.0216 / 95.52% | 0.0225 / 95.83% | 0.0829 |
+
+| suite, paired against native 1214 | native 1214 | v2.1 build (p) | Mia-AiLab's recipe as shipped (p) |
+|---|---|---|---|
+| HumanEval+ (164), base / plus | 97.6 / 92.1 | 97.0 / 91.5 (1.00 / 1.00) | 96.3 / 90.2 (0.63 / 0.45) |
+| MBPP+ (378), base / plus | 92.1 / 77.5 | 92.1 / 77.0 (1.00 / 0.83) | 91.3 / 77.0 (0.55 / 0.80) |
+| IFEval (541), prompt strict / loose | 87.3 / 89.7 | 87.6 / 90.0 (0.87 / 0.87) | 87.8 / 90.4 (0.75 / 0.63) |
+
+Images, paired against native 1214 ([`data/evals/ours_1214_28bpw/vision`](data/evals/ours_1214_28bpw/vision/)): VQA-RAD 64.5% against 64.5%, SLAKE English 66.3% against 66.1% (p 0.45 to 1.00).
+
+Context, the same client at each depth: three needles in a document, then a second question on the same document ([`data/gates/v21`](data/gates/v21/)):
+
+| | v2.1 build, vision on | Mia-AiLab's recipe, as shipped |
+|---|---|---|
+| context per request | 262,144 tokens | 1,048,576 tokens |
+| needles, 3 a rung | 3/3 at 8K, 32K, 128K and 256K | 3/3 at 8K, 32K, 128K, 256K, 512K and 1M |
+| decode at 255,709 tokens | 72.7 tok/s | 70.8 tok/s (53.9 at 991,276) |
+| second question on the same document, first token | 0.67-1.42 s at every depth | 139 s at 256K, 895 s at 1M |
+
+After load the v2.1 build leaves 6 / 7 GiB MemAvailable on head / worker text only (5 / 6 after the 128K rung) and 5 / 6-7 GiB with vision on over two boots (4,310 / 5,618 MiB after the 256K rung; the lowest reading, 3,966 MiB on the head node, came at the end of boot), and passes the OpenAI API check 14 of 14. A 1M window boots text-only but leaves 5,078 MiB free on the head node, under the 5 GiB this build keeps since a 512K prefill at that margin hung a Spark in October, so v2.1 supports 262,144 tokens.
+
+### v2.0 (1017): speed
 
 `kit_bench.py` set b: single stream, greedy, thinking off, 384-token replies, a 64-token warm-up, then 9 reps a prompt, the median. DSpark speculative decoding on (k = 5 with per-round depth).
 
@@ -52,8 +101,8 @@ The release gates were a second session (Oct 22, 12:21-13:00 ICT): each engine b
 | tok/s, median of 9 | code | prose | structured |
 |---|---|---|---|
 | TensorFold `8e0966e2`, the same setup | 97.7 | 57.5 | 140.4 |
-| v2.0 build | 103.7 (+6.1%) | 57.8 (+0.5%) | 144.4 (+2.8%) |
-| v1.2 build on the v2.0 engine, its own round table | **106.4** (+8.9%) | **61.8** (+7.5%) | **149.1** (+6.2%) |
+| v2.0 build | 103.7 (+6.2%) | 57.8 (+0.4%) | 144.4 (+2.8%) |
+| v1.2 build on the v2.0 engine, its own round table | **106.4** (+9.0%) | **61.8** (+7.5%) | **149.1** (+6.1%) |
 
 The v2.0 build read the same tokens a round as in the first session (4.47 / 2.10 / 5.91) and the same first 400 characters of every reply. On v1.2's weights the v2.0 engine is +5.7% / +4.4% / +5.5% over v1.2's own (100.7 / 59.2 / 141.3, Oct 19); the code and structured replies match v1.2's, and the prose reply departs at character 387 of the 400 compared (a near tie between two words: Engram's row-parallel projection sums in another order).
 
@@ -72,7 +121,7 @@ The newer TensorFold verifies the same tokens a round as `8e0966e2` (4.27 / 1.99
 
 Earlier builds: v1.2 measured 100.7 / 59.2 / 141.3 tok/s on its own engine, and in the Oct 19 same-box session 101.0 / 59.2 / 142.5 against TensorFold's 99.0 / 58.7 / 142.1 (two-boot means, [`data/speed/samebox_1017`](data/speed/samebox_1017/)). The launch build's tables (v1 and v1.1, against TensorFold v0.6.0 and Mia-AiLab's kit, prefill, DSpark off, two streams) are in [BENCHMARKS.md](BENCHMARKS.md#the-launch-build).
 
-### Quality
+### v2.0: quality
 
 Every 1017 pack we measured, on three panels, scored by DeepSeek's own reference implementation with each pack's own tensors loaded (method in [Quality method](#quality-method)):
 
@@ -110,7 +159,7 @@ Suites, greedy, thinking off, 2,048 max tokens, paired per item against native 1
 
 Raw files: [`data/kld/`](data/kld/), [`data/evals/`](data/evals/). The launch build's quality tables (against Mia-AiLab's 2.9 bpw pack and 0xSero's J268 on the launch checkpoint) are in [BENCHMARKS.md](BENCHMARKS.md#the-launch-build).
 
-### Fit and stability
+### v2.0: fit and stability
 
 | | v2.0 build | v1.2 build |
 |---|---|---|
@@ -134,15 +183,15 @@ git clone https://github.com/sudoingX/dgx-spark-deepseek-v41 ~/dsv41_recipe
 cd ~/dsv41_recipe && PEER=<second-spark> ./install.sh   # every step it runs: GUIDE.md, section 1
 HEAD=<ssh-host-of-rank-0> WORKER=<ssh-host-of-rank-1> ./check.sh   # read-only, PASS / WARN / FAIL per check
 
-# 3. weights, on both Sparks at the same absolute path (the v2.0 build; v1.2's is sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw
-#    with the same Engram shards; the launch build's sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw takes
-#    deepseek-ai/DeepSeek-V4.1-Flash @ 2cba9e42aa026125f3ed06c6d98c1db82f7ca027)
-hf download sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw --local-dir ~/models/dsv41-exl3
-hf download deepseek-ai/DeepSeek-V4.1-Flash-1017 model-00047-of-00048.safetensors model-00048-of-00048.safetensors \
-  --revision 1bae0e1088993b9b82de08f59de5be5a34e42170 --local-dir ~/models/dsv41-exl3   # Engram tables, 203 GB
+# 3. weights, on both Sparks at the same absolute path (the v2.1 build of 1214; v2.0's is sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw
+#    and v1.2's sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw, both with deepseek-ai/DeepSeek-V4.1-Flash-1017 @ 1bae0e1088993b9b82de08f59de5be5a34e42170;
+#    the launch build's sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw takes deepseek-ai/DeepSeek-V4.1-Flash @ 2cba9e42aa026125f3ed06c6d98c1db82f7ca027)
+hf download sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw --local-dir ~/models/dsv41-exl3
+hf download deepseek-ai/DeepSeek-V4.1-Flash-1214 model-00047-of-00048.safetensors model-00048-of-00048.safetensors \
+  --revision 1589ebaad349c28fa53ee02584ff0b48c1728522 --local-dir ~/models/dsv41-exl3   # 1214's own Engram tables, 203 GB
 (cd ~/models/dsv41-exl3 && sha256sum -c MANIFEST.sha256)
 
-# 4. serve, from the control machine
+# 4. serve, from the control machine (optional first, on both Sparks: sudo nvidia-smi -lgc 0,2000, the clocks v2.1 was measured at)
 HEAD=<ssh-host-of-rank-0> WORKER=<ssh-host-of-rank-1> MODEL_DIR=/absolute/path/to/dsv41-exl3 \
   ./scripts/launch/dsv41_tp2.sh up      # starts both ranks, waits for /v1/models, prints MemAvailable per node
 ./scripts/launch/dsv41_tp2.sh status    # logs [head|worker] | down
@@ -168,11 +217,11 @@ Environment variables read by `scripts/launch/dsv41_tp2.sh`, same values on both
 | `MODEL_DIR` | required | assembled checkpoint, same absolute path on both Sparks |
 | `HEAD`, `WORKER` | `spark`, `spark2` | ssh hosts of rank 0 and rank 1 |
 | `FAB_IF`, `FAB_HCA` | `enp1s0f0np0`, `rocep1s0f0` | fabric interface and its RoCE device; NCCL is pinned to it with the GID index of its IPv4 |
-| `IMAGE` | `dsv41-serve:v5` | serving image (quickstart step 2 builds it; v1.x: `dsv41-serve:v4`) |
+| `IMAGE` | `dsv41-serve:v6` | serving image (quickstart step 2 builds it; v2.0: `dsv41-serve:v5`, v1.x: `dsv41-serve:v4`) |
 | `MAX_LEN`, `MAX_SEQS`, `MAX_BATCH` | 262144, 2, 2048 | context per request, concurrent sequences, prefill chunk |
 | `UTIL` | 0.88 | `--gpu-memory-utilization` |
 | `KV_BYTES` | 2684354560 | KV pool per rank pinned at 2.5 GiB (empty: sized from `UTIL`) |
-| `RECIPE_ENV` | the measured-best knobs | our kernel, prefetch, all-reduce and DSpark settings with the v2.0 build's round-cost table (`27.6,31.9,35.6,38.9,42.2,44.8` ms by depth 0-5), listed and explained in the launcher; empty runs without them. Another pack's table goes in `DOCKER_ENV` |
+| `RECIPE_ENV` | the measured-best knobs | our kernel, prefetch, all-reduce and DSpark settings with the v2.1 build's round-cost table (`29.86,33.07,36.24,39.41,42.53,45.66` ms by depth 0-5, measured with both GPUs at 2,000 MHz), listed and explained in the launcher; empty runs without them. Another pack's table goes in `DOCKER_ENV` (v2.0's: `VLLM_DSPARK_ROUND_MS=27.6,31.9,35.6,38.9,42.2,44.8`) |
 | depth model | `dspark_conf_feat_head.npz` in `MODEL_DIR` | the launcher hands the pack's fitted depth model to the `conf+feat` policy (patch 0036) when the file is in the model folder on both boxes; without it the policy is `conf`, the confidence head alone |
 | `SERVE_CPUS` | `0-18` | the serve's processes start on these cores (`taskset`), so the RDMA ring's proxy thread, pinned to the last core (19, `EXL3_RDMA_CPU`), keeps that core to itself; empty runs unpinned |
 | `SPEC` | DSpark, 5 tokens | `--speculative-config` JSON, empty = off |
@@ -199,7 +248,7 @@ Each of the 15,360 routed experts (40 layers x 384) gets K = 2, 3, 4 or 5 bits p
 
 Result for v3 (`data/plans/plan_v3_270.json`, importance mixed over the calibration domains): K2 6,157, K3 7,689, K4 1,479, K5 35 experts. 2.70 bpw in memory (85.75 GiB per rank), 2.90 bpw per decoded token. (v2's plan, `plan_v2_270.json`, had the same budget: K2 6,157, K3 7,688, K4 1,481, K5 34.)
 
-On 1017 the statistics and the sensitivity were measured again. v1.2 (`plan_1017_270.json`, the same settings): K2 6,183, K3 7,637, K4 1,505, K5 35. v2.0 (`plan_1017_280_310.json`): a 2.80 bpw memory budget and a cap of 3.10 bpw per decoded token (bits weighted by how often the router picks each expert), so the extra bits can go to the experts the router picks most: K2 5,709, K3 7,056, K4 2,553, K5 42, 88.91 GiB per rank. The allocator reproduces it exactly from the shipped statistics (RECIPE.md).
+On 1017 the statistics and the sensitivity were measured again. v1.2 (`plan_1017_270.json`, the same settings): K2 6,183, K3 7,637, K4 1,505, K5 35. v2.0 (`plan_1017_280_310.json`): a 2.80 bpw memory budget and a cap of 3.10 bpw per decoded token (bits weighted by how often the router picks each expert), so the extra bits can go to the experts the router picks most: K2 5,709, K3 7,056, K4 2,553, K5 42, 88.91 GiB per rank. The allocator reproduces it exactly from the shipped statistics (RECIPE.md). On 1214 (v2.1) the same again from 1214's own statistics (`plan_1214_280_310.json`, v2.0's settings): K2 5,703, K3 7,068, K4 2,547, K5 42, 88.91 GiB per rank, 693 experts at a different K than v2.0's plan.
 
 ### Sequential encode
 
@@ -227,7 +276,7 @@ On 1017 the statistics and the sensitivity were measured again. v1.2 (`plan_1017
 | v2.0: the drafter phase | `main_proj` row-parallel (39 MB a rank instead of 79), the Markov step's bias, add and argmax in two launches, `wo_a`'s FP8 groups on concurrent streams, the context KV in one EXL3 launch, a prefetch chain for the draft layers, the heads on `exl3_mrow`: 0.05-0.2 ms a round each, the target's outputs untouched | patches 0030-0033 and the plugin, flags in `RECIPE_ENV` |
 | v2.0: memory | the RoPE tables built to the serve's length and the indexer's prefill buffer at 8x the context instead of 40x (after HeNryous's patches): 0.37 + 1.03 GiB a rank less from load on, from the shapes | patches 0024, 0025, on in the image |
 
-Builds: **v2** = EXL3 routed experts, everything else at the checkpoint's own precision (FP8 dense, BF16 head). **v2.1** = v2 + EXL3 K5 for `wq_b`, `wo_a`, `wo_b` and the shared expert, and an EXL3 K6 head. **v3** (the launch checkpoint's release) = routed experts re-encoded on a broader calibration (instruction, chat, writing and multilingual text added), dense K4 with `wo_a` K5, an EXL3 K4 head, and the DSpark drafter on EXL3 (dense K5, routed experts K3). **v1.2's 1017 build** = v3's pipeline and composition on 1017. **v2.0's 1017 build** = experts at 2.80 / 3.10, dense K5 with `wq_b` K4, an EXL3 K5 head, the drafter at dense K5 and experts K3 with its own K4 head, and the fitted depth model.
+Builds: **v2** = EXL3 routed experts, everything else at the checkpoint's own precision (FP8 dense, BF16 head). **v2-dense** = v2 + EXL3 K5 for `wq_b`, `wo_a`, `wo_b` and the shared expert, and an EXL3 K6 head. **v3** (the launch checkpoint's release) = routed experts re-encoded on a broader calibration (instruction, chat, writing and multilingual text added), dense K4 with `wo_a` K5, an EXL3 K4 head, and the DSpark drafter on EXL3 (dense K5, routed experts K3). **v1.2's 1017 build** = v3's pipeline and composition on 1017. **v2.0's 1017 build** = experts at 2.80 / 3.10, dense K5 with `wq_b` K4, an EXL3 K5 head, the drafter at dense K5 and experts K3 with its own K4 head, and the fitted depth model.
 
 ### Patches
 
@@ -273,8 +322,9 @@ Upstream vLLM main @ `6e517b15c1833cf72a7f557ee32524d98682e617`. Every patch fil
 | 0036 | ours | the `conf+feat` depth policy: the head's logit and the draft features through a fitted model | on (`dspark_conf_feat_head.npz` from the model folder) |
 | 0037 | ours | every SWA metadata build of a decode step in one launch | on |
 | 0038 | ours | the depth rule in one Triton launch | on |
+| 0039 | ours | 1214's client text tokenized the way its own encoder does: a control-token string in a user message, a tool result or a tool schema stays plain text instead of a turn boundary | on |
 
-0009 (eager all-reduces inside FULL graphs) and 0022 are measured experiments in [`patches/experimental/`](patches/experimental/), outside the release image. Every v2.0 patch is opt-in by its own environment variable except 0024 and 0025 (on in the image, each with a switch back); `RECIPE_ENV` turns on the ones the A/Bs picked.
+0009 (eager all-reduces inside FULL graphs) and 0022 are measured experiments in [`patches/experimental/`](patches/experimental/), outside the release image. Every v2.0 patch is opt-in by its own environment variable except 0024 and 0025 (on in the image, each with a switch back) and 0039 (v2.1: on in the image, ids change only when client text holds a control-token string); `RECIPE_ENV` turns on the ones the A/Bs picked.
 
 The plugin (`patches/exl3_moe`, a vLLM general plugin, quant method `deepseek_v41_exl3`) carries our GB10 kernels: `exl3_smoe` (the routed experts of a decode step, every K group in one launch set, run flags and L2 evict-first weight copies), `exl3_mrow` (EXL3 dense linears at decode sizes, TMA weight streaming; wo_a reads its head groups in place), a router GEMV with its gate prefetched to L2, TensorFold's paced L2 prefetch (Apache-2.0, `csrc/NOTICE.tensorfold`), an RDMA all-reduce ring over the ConnectX link, the fused mHC post kernel, the Triton verify attention (`sparse_attn.py`, split-over-keys + ordered merge after TensorFold's design), and since v2.0 a row GEMM for small bf16 projections (`rowmm`), the heads and the drafter's context KV on `exl3_mrow`, and a prefetch chain for the draft layers. Opt-in experiments that stayed off: the reference's FP8 round trip before `wo_a` (`VLLM_DSV41_WOA_QDQ`) and bf16 mHC mixing weights (`VLLM_DSV41_HC_BF16`, no round time gained). Prefill sizes stay on exllamav3's kernels. At TP=2 each rank keeps intermediate channels `[r*1152, (r+1)*1152)` of every expert, cut from the full EXL3 tensors at load.
 
@@ -302,7 +352,7 @@ Calibration (v3, `cal_v3`): 766 sequences, 853,106 tokens = the base set, 374 se
 
 ## Quality method
 
-- **Panels**: our panel, 199 conversations of native DeepSeek-V4.1-Flash answers (thinking and chat modes, tool loops with canned tool results, long-context reading, code, math, knowledge, multilingual, writing), rendered with the checkpoint's own encoder, 254,846 scored positions. Since v2.0 a second panel: the same 199 prompts answered by native 1017 (`data/caldata/conversations_1017_panel.jsonl`, rendered by `scripts/quantize/caldata/build_panel.py`), 237,457 scored positions, so a pack calibrated on the launch model's replies is not favoured. The IFEval-reply panel: 300 IFEval prompts with native replies, 116,318 positions. Only assistant-generated positions are scored.
+- **Panels**: our panel, 199 conversations of native DeepSeek-V4.1-Flash answers (thinking and chat modes, tool loops with canned tool results, long-context reading, code, math, knowledge, multilingual, writing), rendered with the checkpoint's own encoder, 254,846 scored positions. Since v2.0 a second panel: the same 199 prompts answered by native 1017 (`data/caldata/conversations_1017_panel.jsonl`, rendered by `scripts/quantize/caldata/build_panel.py`), 237,457 scored positions, so a pack calibrated on the launch model's replies is not favoured. The IFEval-reply panel: 300 IFEval prompts with native replies, 116,318 positions. v2.1 adds the native-1214 panel: the same 199 prompts answered by native 1214 (`data/caldata/conversations_1214_panel.jsonl`), 246,855 positions. Only assistant-generated positions are scored.
 - **Reference**: DeepSeek's `inference/model.py`, streamed layer by layer on a Spark, MXFP4 experts dequantized, FP8 activation quantization emulated. The same implementation scores the native weights and every quantized build: each build's own tensors (its routed experts, plus dense linears and head where a pack quantizes them) are loaded into it, everything else stays official. Differences in the table come from the weights, not from the engine.
 - **KLD**: mean KL(native || quantized) over scored positions, in nats. **Top-1**: share of positions where both argmax tokens match.
 - **Suites**: HumanEval+ and MBPP+ (evalplus), IFEval (lm-eval checker). The native baseline came through OpenRouter, restricted to providers serving the official weights, no fallback.
@@ -324,16 +374,18 @@ Calibration (v3, `cal_v3`): 766 sequences, 853,106 tokens = the base set, 374 se
 | `patches/tests/test_engram_wkv_rowpar_math.py`, `test_engram_wkv_rowpar.py` | patch 0028: row-parallel == column-parallel within rounding, the loaders' cuts |
 | `patches/exl3_moe/tests/test_rowmm_gpu.py`, `patches/tests/test_dspark_markov_fused.py`, `test_sm12x_bmm_streams.py`, `test_dsv41_swa_batch.py` | patches 0029, 0031, 0032, 0037: the row GEMM vs fp64, the fused paths bit-equal to the unfused, eager and in graphs |
 | `patches/tests/test_dsv41_memory_caps.py` | patches 0024, 0025: a capped RoPE table keeps the full table's bits (on a GPU), every prefill chunk fits the smaller buffer |
+| `patches/tests/test_dsv41_client_text_plain.py` | patch 0039: client text tokenized as 1214's `tokenize_prompt` does, edge cases, tool arguments and schemas, images (needs the 1214 checkpoint's `encoding/` and tokenizer: `DSV41_MODEL_DIR`) |
 
-In the v2.0 image on a GB10 (`dsv41-serve:v5`): 702 passed, 9 skipped.
+In the v2.0 image on a GB10 (`dsv41-serve:v5`): 702 passed, 9 skipped. In the v2.1 image (`dsv41-serve:v6`, CPU, the 1214 checkpoint's encoder): 0039's test 20 passed, over 12 edge cases and 2,174 real prompts.
 
 ## Known limits
 
 - **Two Sparks, TP=2 only.** No single-box path; the experts alone need about 191 GB (v1.x builds: 184 GB).
-- **Text-only by default.** `TEXT_ONLY=0` loads the vision tower (about 0.9 GiB per rank); the v2.0 numbers above were measured with it on. Image input has no measurement beyond a basic test.
-- **This engine only.** The checkpoints' quant method (`deepseek_v41_exl3`) needs the plugin and patches 0001-0007 on vLLM `6e517b15`, and the v2.0 build's drafter head needs patch 0026 (the v2.0 image). Stock vLLM will not load them. Other engines: not tested.
-- **Two sequences at a time** (`MAX_SEQS=2`), up to 262,144 tokens each.
-- **GB10 memory traps.** CUDA allocations do not reclaim page cache (the launcher drops it on both nodes and needs passwordless `sudo -n` for that one command, otherwise it prints a warning). Keep 4 GiB or more MemAvailable per node after load (the v2.0 build leaves 6 GiB with vision on and 4 after a 128K prompt, text-only about 0.9 GiB more; the v1.x builds 8-9); raise `UTIL` only with a measurement. FlashInfer autotune grows driver memory per new kernel shape; leave it off.
+- **Text-only by default.** `TEXT_ONLY=0` loads the vision tower (about 0.9 GiB per rank). v2.1's images were checked against native 1214 on two medical sets (above) and its context ladder ran with vision on; its speed table and gates ran text only. The v2.0 numbers above were measured with vision on.
+- **This engine only.** The checkpoints' quant method (`deepseek_v41_exl3`) needs the plugin and patches 0001-0007 on vLLM `6e517b15`, and the v2.0 and v2.1 builds' drafter heads need patch 0026 (image v5 or later; v2.1 runs on v6). Stock vLLM will not load them. Other engines: not tested.
+- **Two sequences at a time** (`MAX_SEQS=2`), up to 262,144 tokens each. 1M tokens a request is not supported on v2.1: a 1M window boots text-only but leaves 5,078 MiB free on the head node, under the 5 GiB margin above.
+- **Clocks.** Every v2.1 number ran with both GPUs locked at 2,000 MHz, below GB10's default. Nothing in v2.1 was measured at default clocks; the launcher doesn't set clocks.
+- **GB10 memory traps.** CUDA allocations do not reclaim page cache (the launcher drops it on both nodes and needs passwordless `sudo -n` for that one command, otherwise it prints a warning). Keep 4 GiB or more MemAvailable per node after load (v2.1 leaves 6 / 7 GiB text only and 5 / 6 after a 128K prompt, 5 / 6-7 GiB with vision on and 4.2 / 5.5 GiB after a 256K prompt; the v2.0 build 6 GiB with vision on and 4 after a 128K prompt, text-only about 0.9 GiB more; the v1.x builds 8-9); raise `UTIL` only with a measurement. FlashInfer autotune grows driver memory per new kernel shape; leave it off.
 - **Compact memory on a box that has been up for days.** Free memory splits into small blocks over days of uptime, and a GPU job started on such a box ran ~2x slower than on its twin (a quantization pass: 9.5 against 5.0 s an expert, `kcompactd` at 100% of a core). With the GPUs idle, `sync; echo 1 | sudo tee /proc/sys/vm/drop_caches; echo 1 | sudo tee /proc/sys/vm/compact_memory` takes under a second; then start the job.
 - **No large file I/O beside a running GPU job.** A Spark went silent twice under a long GPU job: once during a 25 GB image copy, once at a layer exchange of the two-box quantization pass (~8 GB of files landing per layer). Likely mechanism: on GB10, CUDA allocations cannot reclaim page cache, so a burst of file I/O starves the GPU job's next allocation. The quantization pass now moves its data in chunks and evicts each file from the page cache; copy images and weights while the boxes are idle.
 - **If one rank dies, restart both** (`dsv41_tp2.sh down` then `up`). The containers run with `--restart no` on purpose: a restarted single rank cannot rejoin its peer.
@@ -350,7 +402,7 @@ In the v2.0 image on a GB10 (`dsv41-serve:v5`): 702 passed, 9 skipped.
 | [`NOTES.md`](NOTES.md) | open items: not measured yet, weaker than the best, still on the table |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to measure a change and when it counts |
 | [`RECIPE.md`](RECIPE.md) | the pipeline step by step, with the script for each step |
-| [`patches/`](patches/) | the patch series 0000-0038 (0009 and 0022 in `experimental/`), `engram_disk/` (patch 0002's reader), `exl3_moe/` (the plugin), `tests/` |
+| [`patches/`](patches/) | the patch series 0000-0039 (0009 and 0022 in `experimental/`), `engram_disk/` (patch 0002's reader), `exl3_moe/` (the plugin), `tests/` |
 | [`scripts/build/`](scripts/build/) | vLLM and exllamav3 wheels for `sm_121`, built in the pinned build-environment image |
 | [`scripts/image/`](scripts/image/) | the runtime, quantization and serving images |
 | [`scripts/launch/`](scripts/launch/) | the two-node launcher |
@@ -371,7 +423,7 @@ In the v2.0 image on a GB10 (`dsv41-serve:v5`): 702 passed, 9 skipped.
 - **HeNryous** (Apache-2.0, `HeNryous/deepseek-v41-1017-dgx-spark`): patches 0024 and 0025 rework HeNryous's memory patches 0033a / 0033b.
 - **bertholomus**: `kit_bench.py`, the client behind the speed table. **lucataco**: the TensorFold recipe (Dockerfile and settings) our same-box runs use.
 - **Prior art**: 0xSero's DeepSeek-V4.1-Flash build for two Sparks and 0xSero's `local-ai-images` repo (read for GB10 build lessons, no code used), Mia-AiLab's EXL3 2.9 bpw pack and vLLM kit. Their builds, and the 1017 packs of HeNryous, object-oriented-architects and LibertAIDAI, were measured here as baselines; nothing of theirs is in these weights.
-- This repo (scripts, patches 0000, 0002 and 0004-0038, the plugin): Apache-2.0.
+- This repo (scripts, patches 0000, 0002 and 0004-0039, the plugin): Apache-2.0.
 
 ---
 

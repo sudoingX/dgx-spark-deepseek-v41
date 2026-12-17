@@ -1,0 +1,30 @@
+{
+ "a": "vqa_rad_test_native.jsonl",
+ "b": "mia_tf_1214_vqa_rad_test.jsonl",
+ "paired": 13,
+ "only_in_a": 438,
+ "only_in_b": 0,
+ "closed": {
+  "n": 12,
+  "right_a": 9,
+  "right_b": 3,
+  "acc_a": 75.0,
+  "acc_b": 25.0,
+  "only_a": 6,
+  "only_b": 0,
+  "mcnemar_p": 0.0312,
+  "same_word": 41.67
+ },
+ "open": {
+  "n": 1,
+  "right_a": 1,
+  "right_b": 0,
+  "acc_a": 100.0,
+  "acc_b": 0.0,
+  "only_a": 1,
+  "only_b": 0,
+  "mcnemar_p": 1.0,
+  "recall_a": 1.0,
+  "recall_b": 0.0
+ }
+}

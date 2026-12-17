@@ -15,7 +15,7 @@ TOKENS=${TOKENS:-128}
 PROMPT=${PROMPT:-code}                            # kit_bench set b prompt: code, prose or structured
 KIT=${KIT:-$HOME/Projects/benchmarks/kit_bench/kit_bench.py}
 OUT=${OUT:-${DSV41_RESULTS:-$(cd "$(dirname "$0")/../.." && pwd)/results}/profiles/$NAME}
-export MODEL_DIR=${MODEL_DIR:-/home/spark/models/dsv41-recipe-exl3-v2.1}
+export MODEL_DIR=${MODEL_DIR:?set MODEL_DIR (same path on both nodes)}
 export DOCKER_ENV=${DOCKER_ENV-"VLLM_EXL3_MOE_PARALLEL_GROUPS=1 EXL3_MOE_COOP_WIDE=1 EXL3_INT8_GEMV=0"}
 export MAX_LEN=${MAX_LEN:-131072} SPEC=${SPEC-'{"method":"dspark","num_speculative_tokens":3}'}
 PROF_DIR=/root/.cache/prof_$NAME                  # the launcher mounts ~/.cache/dsv41-serve as /root/.cache

@@ -13,7 +13,7 @@ it there; the part files may then hold experts the new plan does not take (one p
 Runs as root in a container when the source dir has root-owned files (hardlinks need ownership); no GPU. Writes
 ~4.6 GB per changed layer.
 
-  python3 p4_overlay_variant.py /models/dsv41-recipe-exl3-v2.1-dk5 /runs/p1_v3 plan_v3.json /models/<variant>
+  python3 p4_overlay_variant.py /models/<base build> /runs/p1_v3 plan_v3.json /models/<variant>
   python3 p4_overlay_variant.py /models/q280r /runs/p1_q310 plan_305.json /models/<variant> --extra /models/1017-asm
 """
 import argparse

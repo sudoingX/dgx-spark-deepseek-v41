@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Domain-weighted pass-0 statistics for p4_allocate.py: the allocator's importance is alpha_l * tshare_e / tokens_l, a
 per-token average over the calibration tokens, so a code-heavy token mix makes it a code-heavy average (plan v2: 42% of
-the calibration tokens were code, 1.2% writing; build v2.1 then trailed Mia's pack on chat / writing / multilingual KLD
+the calibration tokens were code, 1.2% writing; build v2-dense then trailed Mia's pack on chat / writing / multilingual KLD
 and on IFEval). This writes stats whose per-token averages are a chosen mix of domains instead:
 
   x_merged[e] / tokens_merged = sum_d w_d * x_d[e] / tokens_d          (x = count, sum_g, sum_g2, out_energy, tshare)

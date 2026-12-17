@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Host-to-device copy for checkpoint tensors that may be views of a safetensors mmap (torch only).
 
-Two GB10 traps, both hit while loading v2.1 (Oct 9):
+Two GB10 traps, both hit while loading build v2-dense (Oct 9):
 1. vLLM's lazy safetensors loader hands out views of each file mapped private and writable, and DeepSeek-V4.1's VL
    wrapper sorts (so holds) every view until the load ends. A host-to-device copy_ straight from those pages turns
    them into anonymous memory (copy-on-write) that stays until the load returns: ~30 GiB per rank, enough to swap both

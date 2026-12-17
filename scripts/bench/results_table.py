@@ -2,7 +2,7 @@
 """Markdown result tables straight from the raw files, so no number in the README is typed by hand.
 
   python3 results_table.py --kld ours=data/kld/ours_v3_ship_on_our_panel.json --kld mia=<its kld.json> --kld 0xsero=<its kld.json> \
-      --speed ours=<assets>/speed/sweep_v21_k3_pw --speed mia=<assets>/speed/mia_kit_k3
+      --speed ours=<assets>/speed/sweep_<row> --speed mia=<assets>/speed/mia_kit_k3
 
 --kld NAME=kld.json (p4_kld.py output; head variants inside it, if any, become their own rows), --speed NAME=dir (a
 serve_speed_suite.sh output dir: kit_decode_b.json, acceptance.txt, kit_prefill.json, kit_depth.json, kit_conc.json when

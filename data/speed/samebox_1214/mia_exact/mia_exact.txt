@@ -1,0 +1,4 @@
+wrote /tmp/mia_exact_topp085.json: 31 cases, 0 errors [], 4 failed checks ['solo_2 == conc_2', 'solo_3 == conc_3', 'resume_2 cache hit (cached_tokens>0)', 'resume_3 cache hit (cached_tokens>0)']
+EXACT_RC=1
+wrote /tmp/mia_exact_exact.json: 31 cases, 0 errors [], 6 failed checks ['repeat_2048 == len_2048', 'solo_2 == conc_2', 'solo_3 == conc_3', 'solo_4 == conc_4', 'resume_2 cache hit (cached_tokens>0)', 'resume_3 cache hit (cached_tokens>0)']
+EXACT_RC=1

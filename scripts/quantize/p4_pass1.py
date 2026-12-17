@@ -28,7 +28,7 @@ hold only the re-encoded experts (a resume or an assembly takes the rest from CK
 Domain-weighted Hessians (--index cal_index.json --domain-weights code=1,chat=1,...): every token's rows enter the
 Hessians (and the all-token prior) with weight w_d / n_d of its domain, scaled to mean 1, so an encode is fitted to a
 chosen domain mix instead of the token mix of the calibration set (plan v2: 42% code; an EXL3 encode fits its
-Hessian's input statistics, and build v2.1's KLD gap to Mia's pack grew with how thin a domain was in calibration).
+Hessian's input statistics, and build v2-dense's KLD gap to Mia's pack grew with how thin a domain was in calibration).
 The down projection's prior tokens are drawn with the same weights. Reported errors stay unweighted.
 """
 import argparse

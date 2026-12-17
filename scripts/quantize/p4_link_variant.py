@@ -9,7 +9,7 @@ p4_assemble.py's ~185 GB; the part files must stay on the same filesystem (hardl
 Checks before writing: each layer's part files hold all experts, every trellis has 16 * K words per tile at the plan's K,
 and the old files' dense keys all land in the dense file.
 
-  python3 p4_link_variant.py /models/dsv41-recipe-exl3-v2.1-dk5 /runs/p1_v3 plan_v3.json /models/<variant>
+  python3 p4_link_variant.py /models/<base build> /runs/p1_v3 plan_v3.json /models/<variant>
 Runs as root in a container when files are root-owned (hardlinks need ownership); no GPU.
 """
 import argparse

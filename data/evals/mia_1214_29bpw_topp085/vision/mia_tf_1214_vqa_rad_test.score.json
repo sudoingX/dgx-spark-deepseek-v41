@@ -1,0 +1,150 @@
+{
+ "run": "mia_tf_1214_vqa_rad_test.jsonl",
+ "pack": "vqa_rad_test",
+ "model": "dsv41",
+ "thinking": "off",
+ "conc": 6,
+ "cases": 13,
+ "cases_in_pack": 451,
+ "closed": {
+  "n": 12,
+  "right": 3,
+  "acc": 25.0,
+  "no_yes_no": 2
+ },
+ "open": {
+  "n": 1,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "word_recall_pct": 0.0
+ },
+ "by_group": {
+  "region:abdomen": {
+   "n": 1,
+   "closed_acc": 0.0,
+   "open_exact": null
+  },
+  "region:chest": {
+   "n": 10,
+   "closed_acc": 33.3,
+   "open_exact": 0.0
+  },
+  "region:head": {
+   "n": 2,
+   "closed_acc": 0.0,
+   "open_exact": null
+  }
+ },
+ "timing": {
+  "first_token_ms_median": 3302.8,
+  "first_token_ms_p90": 6959.3,
+  "decode_tok_s_median": 8.09,
+  "completion_tokens_total": 246,
+  "wall_s": 14.3
+ },
+ "per_case": {
+  "vqarad-0012": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no airspace consolidation on the left side. The left lung field appears uniformly radiolucent with normal vascular markings and no focal opacity.",
+   "gt": "Yes"
+  },
+  "vqarad-0021": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no vascular pathology visible. The image shows only a gray, text-like pattern with no discernible anatomical or vascular structures.",
+   "gt": "yes"
+  },
+  "vqarad-0013": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not an axial plane.\n\nThe image is a coronal MRI slice showing the vertical left-right symmetry of the brain hemispheres and the superior-inferior orientation, rather than a horizontal cross-section.",
+   "gt": "yes"
+  },
+  "vqarad-0010": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No evidence of an aortic aneurysm. The mediastinal and aortic contours appear normal without focal widening or dilatation.",
+   "gt": "yes"
+  },
+  "vqarad-0019": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The patient is oriented upright (standing or sitting), facing the viewer.\n\nThe image shows the chest and upper abdomen in an erect frontal view, with the rib cage and lung fields arranged symmetrically and the diaphragm at the bottom, consistent with an upright frontal projection.",
+   "gt": "Posterior-Anterior"
+  },
+  "vqarad-0023": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, no cardiomyopathy is evident. The chest X-ray shows a normal cardiac silhouette without cardiomegaly, and the lung fields and pulmonary vasculature appear unremarkable.",
+   "gt": "yes"
+  },
+  "vqarad-0031": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, 12 ribs are not present. The chest radiograph shows only 11 pairs of ribs, with the 12th ribs absent.",
+   "gt": "Yes"
+  },
+  "vqarad-0035": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No intraparenchymal",
+   "gt": "No"
+  },
+  "vqarad-0034": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No evidence of rib fractures.",
+   "gt": "No"
+  },
+  "vqarad-0036": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "",
+   "gt": "No"
+  },
+  "vqarad-0032": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not adequate. The diaphragmatic domes are flattened and the lung fields appear",
+   "gt": "Yes"
+  },
+  "vqarad-0033": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No rib fracture is visible. The ribs appear continuous and symmetric without a clear cortical",
+   "gt": "No"
+  },
+  "vqarad-0039": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "",
+   "gt": "Yes"
+  }
+ }
+}

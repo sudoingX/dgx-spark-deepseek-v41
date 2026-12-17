@@ -1,0 +1,13 @@
+dsv41 on slake_en_test: 1061/1061 cases, thinking off, conc 6
+  yes/no   310/355 = 87.3%  (1 answers had no yes or no)
+  open     exact 393/706 = 55.7%   word recall 67.0%
+    modality:ct            n  472   yes/no 87.6%   open exact 57.0%
+    modality:mri           n  228   yes/no 93.2%   open exact 49.7%
+    modality:x-ray         n  361   yes/no 82.3%   open exact 57.7%
+    region:abdomen         n  313   yes/no 90.2%   open exact 60.7%
+    region:brain           n  208   yes/no 92.1%   open exact 45.5%
+    region:chest           n  429   yes/no 82.9%   open exact 58.5%
+    region:head            n   29   yes/no 100.0%   open exact 58.8%
+    region:neck            n   35   yes/no 81.2%   open exact 47.4%
+    region:pelvis          n   47   yes/no 78.9%   open exact 46.4%
+  first token median 3565.8 ms (p90 4042.4), decode median 30.82 tok/s, 34758 tokens, wall 818.3 s

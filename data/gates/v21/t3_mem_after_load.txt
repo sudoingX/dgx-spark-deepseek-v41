@@ -1,0 +1,4 @@
+spark MemAvailable after load 6 GiB
+spark2 MemAvailable after load 7 GiB
+spark MemAvailable after the ladder 5 GiB
+spark2 MemAvailable after the ladder 6 GiB

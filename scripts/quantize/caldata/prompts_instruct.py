@@ -2,7 +2,7 @@
 """Calibration supplement (v3): instruction following, chat, writing and multilingual conversations, the domains our
 first calibration set was thin on (prompts.py: 42% code tokens, chat 4.5%, writing 1.2%, multilingual 5%).
 
-Why: build v2.1 lost IFEval prompt-strict against native (86.9 vs 89.5, case control worst) while Mia's 2.9 bpw pack
+Why: build v2-dense lost IFEval prompt-strict against native (86.9 vs 89.5, case control worst) while Mia's 2.9 bpw pack
 kept it; the bit allocation weighted experts by a code-heavy panel. This set gives the allocator the experts that
 format-, case- and language-constrained replies use.
 
@@ -204,7 +204,7 @@ def _compatible(chosen, cand):
     return True
 
 
-# weights of constraint names when drawing: case control is where build v2.1 lost, so it is drawn most often
+# weights of constraint names when drawing: case control is where build v2-dense lost, so it is drawn most often
 WEIGHT = {"caps_all": 6, "lower_all": 5, "caps_words": 4, "language": 3}
 
 CHAT = [

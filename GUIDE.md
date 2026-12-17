@@ -43,9 +43,9 @@ It runs, in order (each script also runs alone):
 2. the vLLM wheel for `sm_121` (`scripts/build/run_build_gb10.sh`, a memory-capped CPU compile in the pinned
    build-environment image) and the exllamav3 1.6.0 wheel (`scripts/build/run_build_exllamav3.sh`), each skipped when
    its wheel is already in `wheels/` (`FORCE=1` rebuilds);
-3. `dsv41-recipe:dev`: the wheel + every patch in `patches/` (0001-0008, 0010-0021, 0023-0038), each verified in the image by a
+3. `dsv41-recipe:dev`: the wheel + every patch in `patches/` (0001-0008, 0010-0021, 0023-0039), each verified in the image by a
    reverse apply (`scripts/image/build_image.sh`); `dsv41-quant:dev`: + exllamav3 (`build_quant_image.sh`);
-   `dsv41-serve:v5`: + the `vllm_exl3_moe` plugin (`build_serve_image.sh`), the image the launcher runs by default;
+   `dsv41-serve:v6`: + the `vllm_exl3_moe` plugin (`build_serve_image.sh`), the image the launcher runs by default;
 4. the serving image to `PEER` (`docker save | ssh docker load`); it stops if the two image ids differ.
 
 It refuses to start while a GPU container runs on either box: heavy builds and image copies beside GPU work have hung a

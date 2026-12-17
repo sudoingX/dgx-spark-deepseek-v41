@@ -1,0 +1,7 @@
+deepseek/deepseek-v4.1-flash-1214 on vqa_rad_test: 451/451 cases, thinking off, conc 6
+  yes/no   206/251 = 82.1%  (1 answers had no yes or no)
+  open     exact 85/200 = 42.5%   word recall 63.4%
+    region:abdomen         n  158   yes/no 84.4%   open exact 38.7%
+    region:chest           n  174   yes/no 80.7%   open exact 43.1%
+    region:head            n  119   yes/no 80.4%   open exact 45.2%
+  first token median 1755.5 ms (p90 3636.9), decode median 49.53 tok/s, 15842 tokens, wall 219.3 s

@@ -1,12 +1,12 @@
 # DeepSeek-V4.1-Flash on 2x DGX Spark: the recipe, step by step
 
 How the published builds were made: v3 on the launch checkpoint (v1, Oct 12 2026), the same pipeline on
-DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), and the v2.0 build on 1017 (Oct 22). Every step names the script that does it and what it writes. Paths assume both Sparks mirror
+DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), the v2.0 build on 1017 (Oct 22), and the 1214 build (v2.1, Dec 16). Every step names the script that does it and what it writes. Paths assume both Sparks mirror
 `~/dsv41_recipe/` (this repo's `scripts/` and `patches/`) and hold the official checkpoint at the same path.
 
 ## 0. What you get
 
-- Upstream vLLM (main @ 6e517b15) + our patches (the release image applies 0001-0008, 0010-0021 and 0023-0038; 0009 and 0022 are measured experiments in `patches/experimental/`) + one plugin
+- Upstream vLLM (main @ 6e517b15) + our patches (the release image applies 0001-0008, 0010-0021 and 0023-0039; 0009 and 0022 are measured experiments in `patches/experimental/`) + one plugin
   (`vllm_exl3_moe`) carrying our own CUDA kernels (`exl3_mrow`, `exl3_smoe`, the router GEMV) and TensorFold's RDMA ring
   and paced L2 prefetch (Apache-2.0, credited), no fork.
 - Our own weights from the official `deepseek-ai/DeepSeek-V4.1-Flash` @ 2cba9e42 (build v3): routed experts in EXL3 at a
@@ -15,6 +15,8 @@ DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), and the v2.0 build on 1017 (Oct 22). Ev
 - v2.0: our weights from `deepseek-ai/DeepSeek-V4.1-Flash-1017` @ 1bae0e10: routed experts at 2.80 bpw with a cap of
   3.10 bpw per decoded token, the dense linears in EXL3 K5 (`wq_b` K4), the head in EXL3 K5, the drafter's dense layers
   (K5), routed experts (K3) and its own K4 head, and a depth model fitted to the pair (section 3, "Build v2.0").
+- v2.1: v2.0's recipe re-run on `deepseek-ai/DeepSeek-V4.1-Flash-1214` @ 1589ebaa, the same budget and composition
+  with every statistic, plan and weight measured again on 1214 (section 3, "Build 1214").
 - A calibration set of native V4.1 conversations and separate KLD panels: the conversations themselves
   (`data/caldata/`), their generator, and the sha256 of the token sets.
 
@@ -42,7 +44,7 @@ The patches (each file starts with what it does and why):
 | 0009 | ours, `patches/experimental/`, not in the image | FULL CUDA graphs split only at the TP all-reduces, which run eagerly (`VLLM_FULL_GRAPH_EAGER_ALLREDUCE=1`); measured slower on 2x GB10 (no in-graph NCCL penalty in the serve), kept with its test as a record |
 | 0010 | ours (TensorFold's depth rule, Apache-2.0) | per-round DSpark verify depth from the confidence head (`VLLM_DSPARK_DEPTH_POLICY=conf`): rows past the depth are MoE padding (no expert bytes; exl3_smoe reads `is_padding` itself, since vLLM's `dsv4_topk` ignores it) and invalid drafts, the window keeps its shape; greedy text unchanged at every depth; prose +18% vs k=5, code +5% |
 | 0011 | ours (TensorFold's idea, Apache-2.0) | Markov bias rows of the 4096 most frequent tokens cached at load (`VLLM_DSPARK_MARKOV_CACHE=<token list>`, `data/dspark/markov_top_tokens.json`): ~+2% on code |
-| 0012-0038 | ours, 0024 / 0025 after HeNryous's, 0028 after TensorFold's layout | the README's patch table: one line each with whether the defaults turn it on; v2.0 adds 0023-0038 |
+| 0012-0039 | ours, 0024 / 0025 after HeNryous's, 0028 after TensorFold's layout | the README's patch table: one line each with whether the defaults turn it on; v2.0 adds 0023-0038, v2.1 adds 0039 |
 
 The plugin's own kernels (JIT-built for sm_121 on first use, cached under `~/.cache`):
 
@@ -88,7 +90,7 @@ Panel: 199 conversations, 316,944 tokens, 254,846 scored assistant positions, sh
 providers use their defaults: rerunning it gives new conversations, not these hashes. `build.py`'s `std_dir` is exllamav3's own standard calibration text in its v1.6.0 tree (`exllamav3/conversion/standard_cal_data`, MIT, turboderp-org @ 151539c7): read from a clone, not copied here.
 
 **Calibration v3 (build v3).** The first set is 42% code tokens (chat 4.5%, writing 1.2%, multilingual 5%), and an EXL3
-encode fits the input statistics of its Hessians: build v2.1's KLD gap to Mia's pack grew as a domain thinned in this
+encode fits the input statistics of its Hessians: build v2-dense's KLD gap to Mia's pack grew as a domain thinned in this
 set (code 0.58x Mia, multilingual 1.34x). `caldata/prompts_instruct.py` + `generate.py --set instruct` add 392 held-out
 conversations (236 instruction-following with format / case / length / language constraints on 76 topics written for
 it, 48 chat, 48 writing, 60 multilingual in 30 languages; no prompt shares an 8-gram with IFEval's 541, and IFEval's
@@ -171,7 +173,7 @@ composition and the depth model change. Each step was gated on the three panels 
 | pass 1 | `p4_pass1.py --reuse <2.80/3.00 build>,<v1.2 dir> --old-plan <their plans>` | 893 experts encoded; the rest from a 2.80 / 3.00 build (whose run encoded the 1,536 experts that gained a bit over v1.2's plan) and from v1.2's full encode, each expert from the first build holding it at its new K |
 | dense and head | `p4_dense_mix.py` (the K5 set with `attn.wq_b` from the K4 set, both from the 1017 rebuild's one capture) + `p4_dense_variant.py`; the K5 head from the 1017 rebuild + `p4_head_variant.py` | KLD 0.0198 on our panel; the K5 set with the K6 head measured 0.0194, `wq_b` K4 0.0196, the K5 head 0.0197 |
 | drafter | v1.2's drafter dense (K5) and experts (K3); `p4_drafter_head_variant.py` with v1.2's K4 head as `mtp.head.*` | the drafter reads a 331 MB head instead of the target's 414 MB; the target's outputs do not change |
-| depth table | `scripts/bench/depth_sweep.sh` at fixed depths 0-5 | 27.6 / 31.9 / 35.6 / 38.9 / 42.2 / 44.8 ms (`data/speed/depth_v20`), the launcher's default |
+| depth table | `scripts/bench/depth_sweep.sh` at fixed depths 0-5 | 27.6 / 31.9 / 35.6 / 38.9 / 42.2 / 44.8 ms (`data/speed/depth_v20`), the launcher's default in v2.0 |
 | depth model | a `fixed:5` serve with `VLLM_DSPARK_CONF_LOG` and `VLLM_DSPARK_CONF_LOG_FEATURES=1` (30 prompts a domain, 11,357 rounds: `data/dspark/conflog_1017_28bpw_fixed5.jsonl`), then `scripts/dspark/fit_draft_features.py --export` | `dspark_conf_feat_head.npz` (`data/dspark/conf_feat_head_1017_28bpw.npz`); the fitter reproduces it from the log, max difference 0 |
 | gates | `p4_kld.py` on three panels, the suites against native 1017, set b against TensorFold in one session | 0.0198 / 0.0213 / 0.0980; suites p 0.61-1.00; 103.8 / 57.8 / 144.1 against 98.5 / 58.2 / 141.1 tok/s |
 
@@ -179,6 +181,26 @@ A full pass 1 at `plan_1017_280_310` encodes every expert on one stream; ours ca
 differs from it in bits, not in method. Gate for the build: KLD at or under 0.0200 on our panel and the lowest on the
 native-1017 panel, every suite within noise of native 1017, set b ahead of TensorFold in the same session outside noise
 (code and structured cleared it; prose is 0.6% short), and 262,144 tokens a request with 5 GiB or more MemAvailable.
+
+**Build 1214 (Dec 15-16, v2.1).** `deepseek-ai/DeepSeek-V4.1-Flash-1214` @ 1589ebaa keeps 1017's config, tokenizer
+and tensor layout, so the image, patches, kernels, launcher, `cal_v3` and our panel carry over. Every weight changed,
+the Engram shards included, so v2.0's pipeline ran again in full, statistics first:
+
+| step | script | what it wrote or measured |
+|---|---|---|
+| source check | sha256 of every file on both boxes against `data/official_1589ebaa_manifest.json` | no mismatch on either box |
+| pass 0 + sensitivity | `p4_pass0.py`, `p4_sensitivity.py` (one box each) | 39 min; statistics in `data/p0_stats_1214/merged_bal`, mean alpha 1.806 against 1017's 1.855 (`data/alpha_sensitivity_1214.json`) |
+| allocation | `p4_allocate.py` with v2.0's settings (2.80 bpw, decode cap 3.10, its eps, protect share and floor layers) | `data/plans/plan_1214_280_310.json`: K2 / K3 / K4 / K5 = 5,703 / 7,068 / 2,547 / 42 experts, 88.91 GiB a rank; 693 of 15,360 experts on a different K than v2.0's plan |
+| pass 1 | `p4_pass1.py` via `run_pass1_2box.sh`, a full encode on `cal_v3` | 14.0 h on two boxes (18-27 min a layer), then the drafter's K4 head (rel err 0.0272 over 853,106 tokens) |
+| dense pass | `p4_dense.py`: K5 + head K6 and K4 (`wo_a` K5) + head K5 from one stream | 85 min |
+| assemble + composition | `p4_assemble.py`, `p4_link_variant.py`, `p4_dense_mix.py --from-b attn.wq_b --head-from-b` | 16.8 min; dense K5 with `wq_b` K4 and the K5 head, v2.0's composition |
+| drafter | a capture (30 Hessian files), `p4_drafter_experts.py` at K3, dense K5, `p4_drafter_head_variant.py` with the K4 head | 33 min encode; output rel err per drafter layer 0.0724 / 0.0618 / 0.0525 (1017: 0.077 / 0.065 / 0.056) |
+| depth table | `scripts/bench/depth_sweep.sh` at fixed depths 0-5, both GPUs at 2,000 MHz | 29.86 / 33.07 / 36.24 / 39.41 / 42.53 / 45.66 ms (`data/speed/depth_1214`), the launcher's default since v2.1 |
+| depth model | a `fixed:5` serve with the round log (30 panel prompts a domain), then `fit_draft_features.py` | `data/dspark/dspark_conf_feat_head_1214.npz` (fit data `data/dspark/conflog_1214.jsonl`), +0.5% to +2.1% by domain over fixed:5 in the replay |
+| gates | `p4_kld.py` on three panels against native 1214, the suites and vision paired against native 1214, set b and the context ladder against Mia-AiLab's 1214 recipe in one session | BENCHMARKS.md, the v2.1 sections |
+
+What came out: KLD 0.0158 / 0.0168 / 0.0726 on our panel, the native-1214 panel and the IFEval-reply panel, every suite
+and both vision sets within noise of native 1214, and set b 100.5 / 54.3 / 142.9 tok/s at 2,000 MHz.
 
 ## 4. Serve
 

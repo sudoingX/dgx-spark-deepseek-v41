@@ -1,0 +1,137 @@
+{
+ "cmd": "decode",
+ "base": "http://localhost:8888",
+ "model": "dsv41",
+ "unix": 1797408478.5363681,
+ "result": [
+  {
+   "set": "b",
+   "prompt": "code",
+   "max_tokens": 384,
+   "reps": 9,
+   "decode_tps_median": 89.96729073771817,
+   "decode_tps_all": [
+    89.877,
+    97.86,
+    89.862,
+    97.983,
+    89.956,
+    98.173,
+    89.891,
+    97.587,
+    89.967
+   ],
+   "tokens_all": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+   ],
+   "chunks_all": [
+    112,
+    95,
+    112,
+    95,
+    112,
+    95,
+    112,
+    95,
+    112
+   ],
+   "ttft_s_median": 0.2301320849946933,
+   "identical_texts": true,
+   "sample": "# LRU Cache Implementation\n\n```python\nclass _Node:\n    \"\"\"Doubly linked list node.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key=None, value=None):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    \"\"\"\n    Least Recently Used (LRU) cache with O(1) get and put.\n\n    Uses a dict for O(1) key loo"
+  },
+  {
+   "set": "b",
+   "prompt": "prose",
+   "max_tokens": 384,
+   "reps": 9,
+   "decode_tps_median": 55.90707950036155,
+   "decode_tps_all": [
+    55.556,
+    56.054,
+    56.088,
+    55.907,
+    55.923,
+    56.006,
+    55.897,
+    55.883,
+    55.794
+   ],
+   "tokens_all": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+   ],
+   "chunks_all": [
+    203,
+    203,
+    204,
+    204,
+    204,
+    204,
+    204,
+    204,
+    204
+   ],
+   "ttft_s_median": 0.18209870500140823,
+   "identical_texts": true,
+   "sample": "The invention of the printing press in the mid-15th century by Johannes Gutenberg was a watershed moment in European history, fundamentally transforming the fabric of society. Before its advent, books were meticulously copied by hand, often by monks in monasteries, making them scarce, expensive, and accessible only to the clergy and the very wealthy. Gutenberg\u2019s movable metal type, combined with a"
+  },
+  {
+   "set": "b",
+   "prompt": "structured",
+   "max_tokens": 384,
+   "reps": 9,
+   "decode_tps_median": 138.63346311804267,
+   "decode_tps_all": [
+    137.163,
+    138.484,
+    138.633,
+    138.746,
+    138.904,
+    138.834,
+    138.485,
+    138.365,
+    139.437
+   ],
+   "tokens_all": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+   ],
+   "chunks_all": [
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66
+   ],
+   "ttft_s_median": 0.1786365139996633,
+   "identical_texts": true,
+   "sample": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n"
+  }
+ ]
+}

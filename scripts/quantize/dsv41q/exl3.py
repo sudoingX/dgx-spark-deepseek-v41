@@ -53,10 +53,20 @@ def encode_expert(w1, w3, w2, H_gu: dict, H_d: dict, K_gu: float, K_d: float, se
     return {"w1": t1, "w3": t3, "w2": t2}, {"w1": float(pe1), "w3": float(pe3), "w2": float(pe2)}
 
 
+def rejoin_trellis(trellis: torch.Tensor) -> torch.Tensor:
+    """A 4D trellis [S, in/16, out/(16 S), 16K] -> the unsplit [in/16, out/16, 16K]; a 3D one is returned as is.
+    drinkme packs (Avifenesh's 1214 2.8 bpw) store routed gate/up as S output-channel slices, the TP=S channel split.
+    Every 16x16 tile is coded on its own and svh stays full length, so joining the slices along the tile columns gives
+    the canonical tensor (docs/exl3_moe_design.md section 5). Checked Dec 16 on that pack's layer-3 experts: joined
+    this way, cos 0.90-0.98 against this repo's own coding of the same experts, level with the unsplit w2's; a plain
+    reshape gives 0.003."""
+    return torch.cat(trellis.unbind(0), dim=1).contiguous() if trellis.dim() == 4 else trellis
+
+
 def reconstruct(t: dict, in_features: int, out_features: int) -> torch.Tensor:
     """Stored EXL3 tensors -> fp16 [out, in] (nn.Linear orientation), the same reconstruction the serving kernels use."""
     from exllamav3.modules.quant.exl3 import LinearEXL3
-    lin = LinearEXL3(None, in_features, out_features, suh=t["suh"], svh=t["svh"], trellis=t["trellis"],
+    lin = LinearEXL3(None, in_features, out_features, suh=t["suh"], svh=t["svh"], trellis=rejoin_trellis(t["trellis"]),
                      mcg=t.get("mcg"), mul1=t.get("mul1"))
     return lin.get_weight_tensor().t()
 

@@ -1,0 +1,3 @@
+ready after 595 s
+spark: used 115 GiB, available 6 GiB
+spark2: used 114 GiB, available 7 GiB

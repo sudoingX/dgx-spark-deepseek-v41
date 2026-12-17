@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Served decode / prefill logits vs the reference harness on one Spark (scripts/bench/served_vs_harness.py): panel from a
 # kit_bench oracle file, the native reference (p4_kld.py --mode ref), our weights through the same harness (--mode quant
-# with the pass 1 experts + the dense pass, the build v2.1 weights the published KLD was measured on, --dump-top 20),
+# with the pass 1 experts + the dense pass, the build v2-dense weights the published KLD was measured on, --dump-top 20),
 # then the table. ~30 min of GPU time on an idle box. Run from the control machine:
-#   BOX=spark2 ./served_vs_harness_run.sh <assets>/speed/sweep_v21_k3_pw/kit_oracle.jsonl
+#   BOX=spark2 ./served_vs_harness_run.sh <assets>/speed/sweep_<row>/kit_oracle.jsonl
 set -uo pipefail
 ORACLE=${1:?kit_bench oracle jsonl}
 BOX=${BOX:-spark2}; IMAGE=${IMAGE:-dsv41-serve:dev}

@@ -1,0 +1,9 @@
+{ "suite": "humaneval", "serve": "ours", "n": 164, "base_pass@1": 0.9695121951219512, "plus_pass@1": 0.9085365853658537, "gen_errors": 0, "truncated": 1, "mean_completion_tokens": 547.2073170731708}
+{ "suite": "mbpp", "serve": "ours", "n": 378, "base_pass@1": 0.8968253968253969, "plus_pass@1": 0.7619047619047619, "gen_errors": 0, "truncated": 5, "mean_completion_tokens": 454.67195767195767}
+{ "suite": "ifeval", "serve": "ours", "n": 541, "prompt_strict": 0.8835489833641405, "prompt_loose": 0.9057301293900185, "inst_strict": 0.9232613908872902, "gen_errors": 0, "truncated": 4, "mean_completion_tokens": 375.7781885397412}
+humaneval plus vs native-1214: n 164, native 0.9207, this 0.9085, delta -0.0122, McNemar p 0.625, within noise
+humaneval base vs native-1214: n 164, native 0.9756, this 0.9695, delta -0.0061, McNemar p 1.000, within noise
+mbpp plus vs native-1214: n 378, native 0.7751, this 0.7619, delta -0.0132, McNemar p 0.332, within noise
+mbpp base vs native-1214: n 378, native 0.9206, this 0.8968, delta -0.0238, McNemar p 0.035, significant
+ifeval prompt_strict vs native-1214: n 541, native 0.8725, this 0.8835, delta +0.0111, McNemar p 0.392, within noise
+ifeval prompt_loose vs native-1214: n 541, native 0.8965, this 0.9057, delta +0.0092, McNemar p 0.487, within noise

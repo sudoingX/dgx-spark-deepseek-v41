@@ -1,0 +1,18 @@
+spark available after boot 5 GiB
+spark2 available after boot 7 GiB
+depth 8192: prompt 7812 tok, ttft 6.878915484063327, prefill 1135.6441314184465, needles 3/3, decode 71.63271109828008 tok/s, errors []
+depth 32768: prompt 31656 tok, ttft 21.822722182958387, prefill 1450.5981304532454, needles 3/3, decode 77.7369293881905 tok/s, errors []
+depth 131072: prompt 126552 tok, ttft 86.98814553697594, prefill 1454.8189206563407, needles 3/3, decode 71.55766099939075 tok/s, errors []
+depth 262144: prompt 255709 tok, ttft 178.7026077019982, prefill 1430.9192422441674, needles 3/3, decode 72.72696558843134 tok/s, errors []
+   ours_r1214_vision min MemAvailable 3966 MiB (spark, 23:25:48)
+spark available after boot (Mia) 4 GiB
+spark2 available after boot (Mia) 6 GiB
+depth 8192: prompt 7812 tok, ttft 3.7540054069831967, prefill 2080.977290407767, needles 3/3, decode 72.62130006692522 tok/s, errors []
+depth 32768: prompt 31656 tok, ttft 14.15377451304812, prefill 2236.576537998177, needles 3/3, decode 87.12012682938688 tok/s, errors []
+depth 131072: prompt 126552 tok, ttft 60.891670643002726, prefill 2078.313809814028, needles 3/3, decode 75.22502892415852 tok/s, errors []
+depth 262144: prompt 255709 tok, ttft 139.4137224139413, prefill 1834.173821431722, needles 3/3, decode 70.79178041354481 tok/s, errors []
+depth 524288: prompt 506636 tok, ttft 337.9900096360361, prefill 1498.9673823364483, needles 3/3, decode 60.63989730936092 tok/s, errors []
+depth 1024000: prompt 991276 tok, ttft 895.6099148910725, prefill 1106.8166882906412, needles 3/3, decode 53.94274261804767 tok/s, errors []
+   mia_tf_1214 min MemAvailable 3206 MiB (spark, 00:09:16)
+spark MemAvailable after the 1M boot 5078 MiB
+spark2 MemAvailable after the 1M boot 5875 MiB

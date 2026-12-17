@@ -12,11 +12,156 @@ Every number with its method and its raw file. Two DGX Sparks (GB10), tensor par
   384-token replies, median of 3 reps (9 where a row says so). Set a: the client's other prompt set, same settings.
 - **Speculative decoding:** DSpark on unless a row says off. Ours: k = 5 with per-round depth from the measured cost
   table; TensorFold: its exact drafting (`--mtp-drafts 5`); Mia-AiLab's kit: k = 3 as shipped.
-- **Our build:** the recipe defaults (`dsv41_tp2.sh up`), the page-cache guard in serve mode (`guards.sh serve`). v2.0:
+- **Clocks:** the v2.1 sessions ran with both GPUs locked at 2,000 MHz (`nvidia-smi -lgc 0,2000`, applied before every
+  boot) to keep spark cool after it stopped from heat during the Dec 15 encode at full clocks. The v2.0 and earlier
+  sessions ran at default clocks, so the two don't compare one to one.
+- **Our build:** the recipe defaults (`dsv41_tp2.sh up`), the page-cache guard in serve mode (`guards.sh serve`). v2.1:
+  image `dsv41-serve:v6`, the 1214 build, text only unless a row says vision. v2.0:
   image `dsv41-serve:v5`, the v2.0 build, vision on (`TEXT_ONLY=0`); the sections from "Earlier builds" down: image
   `dsv41-serve:v4`, builds v3 (launch checkpoint) and v1.2 (1017).
 - **Fidelity:** KL(native || quantized) over scored assistant positions, every pack scored by DeepSeek's own
   `inference/model.py` with its own tensors loaded (README, "Quality method").
+
+## v2.1 (1214): decode, same boxes and client
+
+One session, Dec 16 14:45-15:25 ICT, fresh boots with the same memory preparation, set b with a 64-token warm-up and 9
+reps a prompt. Mia-AiLab's 1214 recipe ran on TensorFold `83b5b7f1` with her `config.sh`, first as shipped
+(`EXPERT_TOPP=0.85`, the expert pruning TensorFold's own source files under `experimental` and labels lossy), then with
+`EXPERT_TOPP=` (pruning off; her config then sets `ADAPT_BYPASS=4`, which never engages at one stream). Raw files:
+`data/speed/samebox_1214/`.
+
+| build | code | prose | structured | raw |
+|---|---|---|---|---|
+| **1214 build** | **100.5** (100.2-101.1) | 54.3 (54.2-54.5) | **142.9** (142.4-143.8) | `sb_ours.json` |
+| Mia-AiLab 1214 recipe, as shipped | 90.0 (89.9-98.2) | **55.9** (55.6-56.1) | 138.6 (137.2-139.4) | `sb_tf_topp085.json` |
+| Mia-AiLab 1214 recipe, pruning off | 80.1 (68.8-87.4) | 50.8 (49.1-52.3) | 131.2 (114.0-132.1) | `sb_tf_exact.json` |
+
+- Against the recipe as shipped: code +11.7%, structured +3.1%, prose -2.8%. Against it with the pruning off: +25.5%,
+  +8.9%, +6.9%. The pruning buys that recipe 12.3% on code, 10.0% on prose and 5.6% on structured output.
+- Tokens a verify round (384 tokens over the streamed chunks) and milliseconds a round, ours against the recipe as
+  shipped: code 4.41 vs 3.43 at 43.9 vs 38.1 ms, prose 2.04 vs 1.88 at 37.6 vs 33.7 ms, structured 5.91 vs 5.82 at 41.3
+  vs 42.0 ms. Ours commits more tokens a round, TensorFold's rounds are shorter on code and prose.
+- Every rep's text was identical within each run for ours and for the recipe as shipped. With the pruning off, the
+  code and prose replies changed between identical reps.
+- Prefill (`kit_bench.py prefill --lengths 2048,8192,32768 --reps 3`, median): ours 1,771 / 1,878 / 1,865 tok/s, the
+  recipe as shipped 2,213 / 2,505 / 2,588, pruning off 2,243 / 2,528 / 2,411. TensorFold prefills 25-39% faster.
+
+## v2.1: fidelity on three panels
+
+Our panel: the 199 conversations the first V4.1 Flash release wrote (254,846 scored positions). The native-1214 panel:
+the same 199 prompts answered by native 1214 through OpenRouter (246,855 positions;
+`data/caldata/conversations_1214_panel.jsonl`, `data/caldata/panel_1214/`). The IFEval-reply panel: 300 IFEval prompts
+with the first release's replies (116,318 positions). Every pack is scored against native 1214's logits with every EXL3
+tensor it ships loaded.
+
+| pack | routed experts, bpw | our panel KLD / p99 / top-1 | native-1214 panel KLD / p99 / top-1 | IFEval-reply KLD / p99 / top-1 |
+|---|---|---|---|---|
+| 1214 build | 2.80 (3.10 per decoded token) | 0.0158 / 0.213 / 96.25% | 0.0168 / 0.255 / 96.46% | 0.0726 / 1.062 / 92.85% |
+| [Avifenesh 2.8 bpw](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) @ `0226e702` | 2.794 | **0.0146** / **0.200** / **96.43%** | **0.0158** / **0.236** / **96.61%** | **0.0711** / **1.050** / **92.91%** |
+| [Mia-AiLab v3 2.9 bpw](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) @ `d6b31baf` | 2.92 | 0.0216 / 0.277 / 95.52% | 0.0225 / 0.332 / 95.83% | 0.0829 / 1.156 / 92.09% |
+
+Perplexity on the three panels (native 1.6891 / 1.5188 / 1.6385): ours 1.6974 / 1.5317 / 1.7040, Avifenesh 1.6977 /
+1.5303 / 1.7035, Mia-AiLab 1.7028 / 1.5390 / 1.7148.
+
+By domain, KLD on our panel / the native-1214 panel:
+
+| domain (share of positions) | 1214 build | Avifenesh 2.8 bpw | Mia-AiLab 2.9 bpw |
+|---|---|---|---|
+| code (65% / 66%) | 0.0100 / 0.0083 | **0.0088** / **0.0073** | 0.0149 / 0.0120 |
+| agentic (7% / 7%) | 0.0149 / 0.0178 | **0.0141** / **0.0166** | 0.0214 / 0.0235 |
+| math (4% / 4%) | **0.0123** / **0.0143** | 0.0139 / 0.0156 | 0.0153 / 0.0181 |
+| long (6% / 7%) | 0.0195 / 0.0217 | **0.0186** / **0.0203** | 0.0248 / 0.0287 |
+| knowledge (6% / 6%) | 0.0299 / **0.0378** | **0.0293** / 0.0382 | 0.0376 / 0.0462 |
+| writing (2% / 1%) | 0.0348 / 0.0487 | **0.0344** / **0.0452** | 0.0440 / 0.0678 |
+| multilingual (3% / 4%) | 0.0492 / 0.0626 | **0.0440** / **0.0599** | 0.0462 / 0.0609 |
+| chat (7% / 7%) | 0.0364 / 0.0468 | **0.0342** / **0.0458** | 0.0542 / 0.0705 |
+| 8 domains weighted equally | 0.0259 / 0.0323 | **0.0246** / **0.0311** | 0.0323 / 0.0410 |
+
+Raw: `data/kld/{ours_1214_28bpw,avi_1214_28bpw,mia_1214_29bpw}_on_{our,n1214,ifeval}_panel.json`. Avifenesh's pack,
+built with their drinkme quantizer in this engine's format, is the closest on all three panels (KLD 7.7%, 5.7% and 2.1%
+under ours) and on 7 of the 8 domains of our panel and 6 of the native-1214 panel; ours is closest on math, and on
+knowledge in the native-1214 panel. Ours is 26.8%, 25.3% and 12.3% closer than Mia-AiLab's, which leads ours only on
+multilingual.
+
+## v2.1: suites
+
+Greedy, thinking off, 2,048 max tokens, 4 at a time, paired per item (McNemar) against native 1214 on OpenRouter's FP8
+providers (`data/evals/native_1214_openrouter/`). Mia-AiLab's recipe ran the same suites through its own server with the
+same client (`data/evals/ours_1214_28bpw/`, `mia_1214_29bpw_topp085/`, `mia_1214_29bpw_pruning_off/`, each with its
+`suites_vs_native_1214.txt`).
+
+| suite | native 1214 | 1214 build (p) | Mia-AiLab, as shipped (p) | Mia-AiLab, pruning off (p) |
+|---|---|---|---|---|
+| HumanEval+ (164), base | 97.56 | 96.95 (1.000) | 96.34 (0.625) | 96.95 (1.000) |
+| HumanEval+, plus | 92.07 | 91.46 (1.000) | 90.24 (0.453) | 90.85 (0.625) |
+| MBPP+ (378), base | 92.06 | 92.06 (1.000) | 91.27 (0.549) | **89.68 (0.035)** |
+| MBPP+, plus | 77.51 | 76.98 (0.832) | 76.98 (0.804) | 76.19 (0.332) |
+| IFEval (541), prompt strict | 87.25 | 87.62 (0.871) | 87.80 (0.749) | 88.35 (0.392) |
+| IFEval, prompt loose | 89.65 | 90.02 (0.868) | 90.39 (0.627) | 90.57 (0.487) |
+| replies cut at 2,048 tokens (HumanEval+ / MBPP+ / IFEval) | | 2 / 4 / 5 | 3 / 7 / 8 | 1 / 5 / 4 |
+
+The 1214 build and Mia-AiLab's recipe as shipped are within noise of native 1214 on every score, so the expert pruning
+shows no measurable cost on these suites. The one significant difference is the pruning-off run's MBPP+ base, 9 problems
+under native.
+
+## v2.1: vision
+
+VQA-RAD (451) and SLAKE English (1,061), greedy, thinking off, 512 max tokens, 6 at a time, every answer compared with
+native 1214's on the same question (`data/evals/ours_1214_28bpw/vision/`).
+
+| set | native 1214 | 1214 build | paired p |
+|---|---|---|---|
+| VQA-RAD, yes/no (251) | 82.07% | 82.07% | 1.000 |
+| VQA-RAD, open exact (200) | 42.50% | 42.50% | 1.000 |
+| SLAKE English, yes/no (355) | 88.17% | 87.32% | 0.453 |
+| SLAKE English, open exact (706) | 54.96% | 55.67% | 0.522 |
+
+Overall 64.5% against 64.5% on VQA-RAD and 66.3% against 66.1% on SLAKE. Native 1214 asked a second time on the same
+providers (`data/evals/native_1214_openrouter/vision/`, the `_r2` files) gives 81.27% / 41.00% on VQA-RAD and 87.89% /
+55.10% on SLAKE English (yes/no / open exact; McNemar p 0.51-1.00 against its first run), so two native runs differ by
+up to 1.5 points; this build's largest difference from native is 0.85 points. Mia-AiLab's recipe did not finish either set
+with this client: at 6 requests at a time its memory guard stopped the engine after 13 (as shipped) and 10 (pruning off)
+VQA-RAD questions, so it has no vision row here (`data/evals/mia_1214_29bpw_*/vision/`).
+
+## v2.1: release gates
+
+The release image with the launcher's defaults, text only, on the release folder, Dec 16 15:25-15:38 ICT. Raw:
+`data/gates/v21/`.
+
+| gate | result |
+|---|---|
+| OpenAI API check (models, chat, streaming, usage, stop, max_tokens, seed, thinking on / off, tool calls) | 14 of 14 |
+| needles 8K / 32K / 64K / 128K (three needles at 10 / 50 / 90%) | 3/3 at each; prefill 1,593 / 1,554 / 1,625 / 1,587 tok/s on the ladder's documents, decode after the prompt 76.9 / 85.5 / 80.1 / 76.5 tok/s |
+| MemAvailable, head / worker | 6 / 7 GiB after load, 5 / 6 after the 128K rung |
+
+## v2.1: context ladder, both engines
+
+Same client (`ctx_ladder.py`): at each depth a cold prompt with three needles and a question that retrieves them, then a
+second question on the same document with a 512-token reply. Ours with vision on at its 262,144 window, Mia-AiLab's
+recipe as shipped at its 1M window, Dec 16 23:15-00:24 ICT (`data/gates/v21/ctx_ladder_*`).
+
+| depth (prompt tokens) | 1214 build: needles, prefill, decode | Mia-AiLab, as shipped: needles, prefill, decode |
+|---|---|---|
+| 8K (7,812) | 3/3, 1,136 tok/s, 71.6 tok/s | 3/3, 2,081 tok/s, 72.6 tok/s |
+| 32K (31,656) | 3/3, 1,451 tok/s, 77.7 tok/s | 3/3, 2,237 tok/s, 87.1 tok/s |
+| 128K (126,552) | 3/3, 1,455 tok/s, 71.6 tok/s | 3/3, 2,078 tok/s, 75.2 tok/s |
+| 256K (255,709) | 3/3, 1,431 tok/s, 72.7 tok/s | 3/3, 1,834 tok/s, 70.8 tok/s |
+| 512K (506,636) | past the window | 3/3, 1,499 tok/s, 60.6 tok/s |
+| 1M (991,276) | past the window | 3/3, 1,107 tok/s, 53.9 tok/s |
+
+- One reply a depth, so gaps of a few percent are noise. The 8K row is each serve's first request after boot.
+- MemAvailable, head / worker: ours with vision on 5 / 7 GiB after boot and 4,310 / 5,618 MiB after the 256K rung, the
+  run's lowest reading 3,966 MiB on the head node at the end of boot; Mia-AiLab's recipe 4 / 6 GiB after boot and
+  3,206 MiB at the lowest (`ctx_runs.txt`, the `mem` field of each rung).
+- With vision on, ours runs below the text-only gates at the same depths (128K: 71.6 against 76.5 tok/s decode, 1,455
+  against 1,587 tok/s prefill). This ladder doesn't separate the vision tower's memory from run-to-run spread.
+- The second question: ours started its reply in 0.67-1.42 s at every depth from the prefix cache. TensorFold reported
+  0 cached tokens and took as long as the first question, 139 s at 256K and 895 s at 1M. It keeps prompt states at
+  points it picks (a chat's history, a shared system prompt, a prompt's end), and with the document and the question in
+  one user message there was none to resume. A shared system prompt, the layout its own fan-out test uses, wasn't tested.
+- The 1M window on ours: it boots text-only with one sequence and a 3.75 GiB KV pool a rank, and leaves 5,078 MiB free
+  on the head node. That is under the 5 GiB this build keeps since a 512K prefill at that margin hung a Spark in October,
+  so no 1M prompt was sent and v2.1 supports 262,144 tokens.
 
 ## v2.0: decode, same boxes and client
 
@@ -43,11 +188,11 @@ other), set b with a 64-token warm-up and 9 reps a prompt. Raw files and setup: 
   `TF_DS_*` environment, the path MTU set to 1024 for our fabric; the full launch is in `data/speed/samebox_v20/README.md`.
 - A second session, the release gates (Oct 22 12:21-13:00, one fresh boot each with the same memory preparation, the
   release image `dsv41-serve:v5` and the launcher's defaults): TensorFold 97.7 (94.3-98.1) / 57.5 (54.6-58.2) / 140.4
-  (123.4-140.6), the v2.0 build 103.7 (103.0-104.5) / 57.8 (57.5-58.0) / 144.4 (143.6-144.7): +6.1%, +0.5%, +2.8%. Raw:
+  (123.4-140.6), the v2.0 build 103.7 (103.0-104.5) / 57.8 (57.5-58.0) / 144.4 (143.6-144.7): +6.2%, +0.4%, +2.8%. Raw:
   `sb2_tf.json`, `sb2_ours.json`.
 - v1.2's 2.7 bpw build on the v2.0 engine, the same session, its own round table (`27.3,31.3,34.7,38.1,41.1,43.8`, depth
   policy `conf`: no depth model for that pack): **106.4** (105.8-107.4) / **61.8** (60.0-62.1) / **149.1** (148.5-149.4),
-  +8.9% / +7.5% / +6.2% over TensorFold and +5.7% / +4.4% / +5.5% over v1.2's own engine; 4.36 / 2.11 / 5.91 tokens a
+  +9.0% / +7.5% / +6.1% over TensorFold and +5.7% / +4.4% / +5.5% over v1.2's own engine; 4.36 / 2.11 / 5.91 tokens a
   round at 41.0 / 34.1 / 39.6 ms (`sb2_v12.json`). Its code and structured replies match v1.2's first 400 characters;
   prose departs at character 387 (Engram's row-parallel sums, patch 0028).
 - A third session, TensorFold's newest DeepSeek TP2 commit (Oct 22 13:18-14:08): `af26d42b` (its v0.6 release of Oct 18,
@@ -271,7 +416,7 @@ rep finds Engram's rows cold.
 
 | when (Oct 2026) | code / prose / structured | what changed |
 |---|---|---|
-| Oct 9 | 59.3 / 38.7 / 73.7 | first full serve of our EXL3 weights (build v2.1, DSpark k = 3) |
+| Oct 9 | 59.3 / 38.7 / 73.7 | first full serve of our EXL3 weights (build v2-dense, DSpark k = 3) |
 | Oct 10 | 85.6 / 47.1 / 121.4 | our routed-expert decode kernel (`exl3_smoe`), k = 5 with per-round depth (patch 0010), Markov bias cache (0011), the paced L2 prefetch and the RDMA ring, the drafter's dense on EXL3 |
 | Oct 11 05:11 | 89.6 / 50.6 / 127.0 | build v3 experts, local draft argmax (0012), smoe run flags, mHC overlap (0014), Engram spin reader (0015) |
 | Oct 11 08:18 | 95.3 / 52.9 / 132.2 | smoe evict-first, short-context graph twins (0019), our router with its gate in L2 |

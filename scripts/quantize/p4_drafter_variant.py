@@ -4,7 +4,7 @@ dir hardlinked, except the shards holding the converted FP8 drafter tensors, rew
 added as model-exl3-mtp.safetensors; the index and config.json (exl3_moe.dense.drafter) updated. Runs on one node, no
 GPU; ~10 GB of new files (three ~3 GB shards rewritten).
 
-  python3 p4_drafter_variant.py /models/dsv41-recipe-exl3-v2.1 /runs/drafter/mtp_exl3.safetensors /models/<variant>
+  python3 p4_drafter_variant.py /models/<build> /runs/drafter/mtp_exl3.safetensors /models/<variant>
 A source whose drafter is already partly EXL3 (e.g. v3-dk5, main_proj still FP8) works too: its model-exl3-mtp file and
 index entries are replaced by the new file's (e.g. mtp_exl3_k5.safetensors with main_proj: one shard rewritten).
 """

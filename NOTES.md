@@ -8,11 +8,12 @@ DGX Sparks unless a line says otherwise.
 - **The 256K rung on the v2.0 build.** Needles pass 3/3 at 8K-128K; the 255,709-token prompt has not run on it (the
   launch build passed it at v1.1 with 6.5 GiB at the lowest). It starts with 6 / 6 GiB free after load with vision on,
   against v1.2's 8 / 9, and had 4 / 4 after the 128K rung: for long prompts serve text-only (the default) and try the
-  opt-in `INDEXER_LOGITS_MB=128`, neither measured at 256K on this build yet.
-- **A long agent soak.** A 2-hour agent run with restarts is the last stability gate.
+  opt-in `INDEXER_LOGITS_MB=128`, neither measured at 256K on this build yet. v2.1 passed it: 3/3 at 255,709 tokens with
+  vision on, decode 72.7 tok/s after the prompt.
+- **A long agent soak.** A 2-hour agent run with restarts is the last stability gate, not run on v2.0 or v2.1.
 - **Image input.** `TEXT_ONLY=0` loads the vision tower, and v2.0's numbers were measured with it loaded. One basic
-  test on the 1017 build (Oct 19): a generated PNG, left half red and right half blue, answered "Red, blue." No image
-  benchmark or broader test yet.
+  test on the 1017 build (Oct 19): a generated PNG, left half red and right half blue, answered "Red, blue." v2.1 has
+  two image sets paired against native 1214 (VQA-RAD 64.5% both, SLAKE English 66.3% against 66.1%; README).
 - **Power and efficiency.** Not measured.
 - **A from-scratch `install.sh` of v2.0.** The measured image (`dsv41-serve:v5`) is patches 0023-0038 and the plugin
   layered on v1.1's image. `install.sh` applies the same patch files in order to a fresh wheel: in v5 every patch
@@ -20,13 +21,17 @@ DGX Sparks unless a line says otherwise.
   byte-identical to this repo's except `csrc/NOTICE.tensorfold` (credit lines added after the build). A full
   `install.sh` run of v2.0 has not been timed or benched; for v1.1 it gave the measured numbers (set b 102.2 / 58.2 /
   141.5 tok/s, greedy output identical on 24 of 24 oracle prompts).
+- **A from-scratch `install.sh` of v2.1.** The measured image (`dsv41-serve:v6`) is v5 + patch 0039 as an overlay
+  (`build_serve_overlay.sh`); `install.sh` builds the same patches in order from a fresh wheel. That run has not been
+  timed or benched for v2.1. 0039 changes no token ids on 2,174 real prompts, so v5's measurements carry to v6 on
+  ordinary text.
 
 ## Weaker than the best build we measured
 
 - **Prose decode:** 57.8 tok/s against TensorFold's 58.2 in the same session (-0.6%). TensorFold's prose rounds are
   about 2 ms shorter (34.1-34.3 against 36.3 ms) and ours accept more drafts (2.10 against 1.99 tokens a round). The
-  v2.0 build carries more bytes a round than TensorFold's pack for its KLD. The other two sessions read +0.5% (57.8
-  against 57.5) and -0.3% against TensorFold's newest commit: level within the ~1% between boots. v1.2's lighter weights
+  v2.0 build carries more bytes a round than TensorFold's pack for its KLD. The other two sessions read +0.4% (57.77
+  against 57.55) and -0.3% against TensorFold's newest commit: level within the ~1% between boots. v1.2's lighter weights
   on the v2.0 engine read 61.8-62.0.
 - **Instruction-reply text:** on the IFEval-reply panel HeNryous's 2.75 bpw pack sits a little closer to native,
   0.0974 against 0.0980 KLD, with top-1 level on both main panels (95.96% against 95.94%). IFEval itself is within noise

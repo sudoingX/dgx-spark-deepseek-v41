@@ -3,7 +3,7 @@
 plan's K, three Hessians: "v2like" (the original calibration sequences as they come, token-weighted: plan v2's encode,
 42% code), "tokw_all" (plus the v3 supplement, token-weighted) and "bal" (calibration + supplement re-weighted so every
 domain counts equally); then each encode's relative output error on HELD-OUT tokens, per domain. If the token-weighted encode is much worse on chat / writing / multilingual tokens than on code and the
-balanced one evens that out, the fix for build v2.1's domain gap is a re-encode with balanced Hessians, not only a
+balanced one evens that out, the fix for build v2-dense's domain gap is a re-encode with balanced Hessians, not only a
 re-allocation (the allocator's eps(K) is one number per K, measured on the calibration mix).
 
 Native stream (reference implementation) up to the layer; sequences split per domain into a Hessian half and a held-out

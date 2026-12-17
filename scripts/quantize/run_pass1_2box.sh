@@ -4,7 +4,7 @@
 #   PLAN=~/dsv41_recipe/plans/plan.json ./run_pass1_2box.sh [first_layer-last_layer]
 # Partial re-encode (only experts whose K changed; the rest from an assembled checkpoint, or the first of a comma list
 # REUSE=a,b OLD_PLAN=pa,pb that holds them at their new K), own run dir and token set:
-#   PLAN=.../plan_v3.json OLD_PLAN=.../plan_v2_270.json REUSE=/home/spark/models/dsv41-recipe-exl3-v2.1 \
+#   PLAN=.../plan_v3.json OLD_PLAN=.../plan_v2_270.json REUSE=/home/spark/models/<assembled build> \
 #   RUN=/home/spark/dsv41_recipe/runs/p1_v3 CALF=cal_v3.safetensors ./run_pass1_2box.sh
 # Domain-weighted Hessians: P1_EXTRA="--index /cal/cal_v3_index.json --domain-weights code=1,chat=1,..." (any extra
 # p4_pass1.py arguments; paths as the container sees them: /cal, /plan, /out).

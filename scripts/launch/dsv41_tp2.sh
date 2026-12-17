@@ -14,7 +14,7 @@
 set -euo pipefail
 HEAD=${HEAD:-spark}; WORKER=${WORKER:-spark2}
 FAB_IF=${FAB_IF:-enp1s0f0np0}; FAB_HCA=${FAB_HCA:-rocep1s0f0}
-IMAGE=${IMAGE:-dsv41-serve:v5}   # the release image: patches 0001-0008, 0010-0021 and 0023-0038 + the plugin (README quickstart)
+IMAGE=${IMAGE:-dsv41-serve:v6}   # the release image: patches 0001-0008, 0010-0021 and 0023-0039 + the plugin (README quickstart)
 SERVED=${SERVED:-dsv41}; PORT=${PORT:-8000}
 MAX_LEN=${MAX_LEN:-262144}; MAX_SEQS=${MAX_SEQS:-2}; MAX_BATCH=${MAX_BATCH:-2048}; UTIL=${UTIL:-0.88}
 # KV pool pinned per rank instead of sized from UTIL: 2.5 GiB, as Mia-AiLab's kit ships (KV_CACHE_MEMORY_BYTES, her README:
@@ -52,10 +52,11 @@ EXTRA=${EXTRA:-}
 # metadata build in one launch (0037), all-reduces up to 1 MB on the ring, and the conf+feat depth policy (0036: the
 # confidence head's logit plus each draft's margin and top-1 probability, through a head fitted to the pack's own
 # target, `dspark_conf_feat_head.npz` in the model dir, see below). The round-cost table is the one measured on the
-# v2.0 weights with all of this on (scripts/bench/depth_sweep.sh at fixed depths, Oct 21); re-measure it after changing
-# weights, image or knobs. RECIPE_ENV= (empty) runs without them; DOCKER_ENV comes after it, so a knob there overrides
+# v2.1 weights (1214) with all of this on and both GPUs locked at 2,000 MHz (scripts/bench/depth_sweep.sh at fixed depths,
+# Dec 16; v2.0's 1017 table was 27.6,31.9,35.6,38.9,42.2,44.8); re-measure it after changing weights, image, knobs or
+# clocks. RECIPE_ENV= (empty) runs without them; DOCKER_ENV comes after it, so a knob there overrides
 # the same knob here.
-RECIPE_ENV=${RECIPE_ENV-"VLLM_EXL3_MOE_PARALLEL_GROUPS=1 EXL3_MOE_COOP_WIDE=1 EXL3_INT8_GEMV=0 VLLM_DSPARK_DEPTH_POLICY=conf+feat VLLM_DSPARK_ROUND_MS=27.6,31.9,35.6,38.9,42.2,44.8 VLLM_DSPARK_DRAFT_MS=0 VLLM_DSPARK_MARKOV_CACHE=/root/.cache/markov_top_tokens.json EXL3_L2PF=attn,moe,next EXL3_RDMA_AR=1 VLLM_SHORT_CTX_BOUNDS=512,1025 EXL3_ROUTER=1 EXL3_L2PF_HC=1 VLLM_DSPARK_LOCAL_ARGMAX=1 EXL3_SMOE_FLAGS=-DSMOE_RUNFLAGS=1 VLLM_DSV41_MHC_OVERLAP=1 VLLM_ENGRAM_DISK_SPIN_MS=1000 EXL3_MROW_GROUPED=1 VLLM_EXL3_MOE_TF_PROMPT=1 TORCH_EXTENSIONS_DIR=/root/.cache/torch_extensions EXL3_L2PF_ORDER=1 VLLM_GREEDY_LOCAL_ARGMAX=1 VLLM_DSPARK_OWN_HEAD=1 VLLM_EXL3_HEAD_MROW=1 VLLM_ENGRAM_WKV_ROWPAR=1 EXL3_RDMA_AR_MAX_KB=1024 EXL3_ROWMM=1 VLLM_DSPARK_MAIN_PROJ_ROWPAR=1 VLLM_DSPARK_MARKOV_FUSED=1 VLLM_SM12X_BMM_STREAMS=1 VLLM_DSPARK_CONTEXT_KV_GROUPED=1 EXL3_L2PF_DRAFTER=1 VLLM_DSPARK_DEPTH_FUSED=1 VLLM_DSV41_SWA_BATCH=1"}
+RECIPE_ENV=${RECIPE_ENV-"VLLM_EXL3_MOE_PARALLEL_GROUPS=1 EXL3_MOE_COOP_WIDE=1 EXL3_INT8_GEMV=0 VLLM_DSPARK_DEPTH_POLICY=conf+feat VLLM_DSPARK_ROUND_MS=29.86,33.07,36.24,39.41,42.53,45.66 VLLM_DSPARK_DRAFT_MS=0 VLLM_DSPARK_MARKOV_CACHE=/root/.cache/markov_top_tokens.json EXL3_L2PF=attn,moe,next EXL3_RDMA_AR=1 VLLM_SHORT_CTX_BOUNDS=512,1025 EXL3_ROUTER=1 EXL3_L2PF_HC=1 VLLM_DSPARK_LOCAL_ARGMAX=1 EXL3_SMOE_FLAGS=-DSMOE_RUNFLAGS=1 VLLM_DSV41_MHC_OVERLAP=1 VLLM_ENGRAM_DISK_SPIN_MS=1000 EXL3_MROW_GROUPED=1 VLLM_EXL3_MOE_TF_PROMPT=1 TORCH_EXTENSIONS_DIR=/root/.cache/torch_extensions EXL3_L2PF_ORDER=1 VLLM_GREEDY_LOCAL_ARGMAX=1 VLLM_DSPARK_OWN_HEAD=1 VLLM_EXL3_HEAD_MROW=1 VLLM_ENGRAM_WKV_ROWPAR=1 EXL3_RDMA_AR_MAX_KB=1024 EXL3_ROWMM=1 VLLM_DSPARK_MAIN_PROJ_ROWPAR=1 VLLM_DSPARK_MARKOV_FUSED=1 VLLM_SM12X_BMM_STREAMS=1 VLLM_DSPARK_CONTEXT_KV_GROUPED=1 EXL3_L2PF_DRAFTER=1 VLLM_DSPARK_DEPTH_FUSED=1 VLLM_DSV41_SWA_BATCH=1"}
 # Memory, opt-in: both knobs off by default, effects per rank at MAX_LEN 262144 / MAX_BATCH 2048 estimated from the
 # code, not measured. INDEXER_LOGITS_MB=128 sets VLLM_SPARSE_INDEXER_MAX_LOGITS_MB (vLLM's default 512), the largest
 # logits block the sparse indexer takes in a prefill: a 2,048-token chunk reaches 512 MiB at 64K of context and the

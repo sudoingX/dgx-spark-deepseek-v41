@@ -1,0 +1,60 @@
+record: label='topp085' url=http://127.0.0.1:8888 salt=0e89ef44bd68 like=None
+  shape len_1: 0 words (target 1 tokens)
+  shape len_100: 66 words (target 100 tokens)
+  shape len_2048: 1856 words (target 2048 tokens)
+  shape len_2049: 1857 words (target 2049 tokens)
+  shape len_4096: 3716 words (target 4096 tokens)
+  shape len_8000: 7276 words (target 8000 tokens)
+  shape len_20000: 18215 words (target 20000 tokens)
+  shape len_30000: 27455 words (target 30000 tokens)
+  shape len_50000: 45768 words (target 50000 tokens)
+  shape len_64000: 58586 words (target 64000 tokens)
+  shape len_100000: 91549 words (target 100000 tokens)
+  shape resume: 7279 words (target 8000 tokens)
+  shape conc_1: 524 words (target 600 tokens)
+  shape conc_2: 1075 words (target 1200 tokens)
+  shape conc_3: 1623 words (target 1800 tokens)
+  shape conc_4: 2170 words (target 2400 tokens)
+  shape convsys: 5451 words (target 6000 tokens)
+  len_1: prompt=5 out=6 stop cached=0 sha=674bdd301425(server) 0.231s
+  len_100: prompt=101 out=33 stop cached=0 sha=b8473b591e69(server) 0.797s
+  len_2048: prompt=2049 out=40 stop cached=0 sha=eff795bcf787(server) 1.661s
+  len_2049: prompt=2050 out=43 stop cached=0 sha=6c4226c8df8b(server) 1.614s
+  len_4096: prompt=4078 out=45 stop cached=0 sha=9be1059c8d14(server) 2.487s
+  len_8000: prompt=7964 out=69 stop cached=0 sha=1c1fc3aec0ab(server) 4.344s
+  len_20000: prompt=19909 out=42 stop cached=0 sha=063a622439de(server) 8.405s
+  len_30000: prompt=29991 out=40 stop cached=0 sha=752e44242e6c(server) 12.523s
+  len_50000: prompt=49960 out=53 stop cached=0 sha=7818589627e9(server) 20.773s
+  len_64000: prompt=63944 out=26 stop cached=0 sha=59905a0ba701(server) 26.278s
+  len_100000: prompt=99884 out=28 stop cached=0 sha=e5ddc985dd22(server) 42.518s
+  repeat_2048: prompt=2049 out=40 stop cached=0 sha=eff795bcf787(server) 1.612s
+  resume_1: prompt=7964 out=55 stop cached=0 sha=3452c95798cd(server) 4.181s
+  resume_2: prompt=7966 out=26 stop cached=0 sha=1ce5e73862d2(server) 3.534s
+  resume_3: prompt=7967 out=12 stop cached=0 sha=fd866d1301b4(server) 3.434s
+  resume_1_again: prompt=7964 out=55 stop cached=0 sha=3452c95798cd(server) 4.162s
+  conc_1 (4 at once): prompt=599 out=41 sha=f22cbb5923fe 3.942s
+  conc_2 (4 at once): prompt=1195 out=42 sha=bc639de3f5d2 3.942s
+  conc_3 (4 at once): prompt=1794 out=41 sha=4aec52260cff 3.997s
+  conc_4 (4 at once): prompt=2388 out=55 sha=98c82993b3c1 4.248s
+  solo_1: prompt=599 out=41 stop cached=0 sha=f22cbb5923fe(server) 1.09s
+  solo_2: prompt=1195 out=44 stop cached=0 sha=99b50bfc1f80(server) 1.352s
+  solo_3: prompt=1794 out=24 stop cached=0 sha=982aed1946d2(server) 1.205s
+  solo_4: prompt=2388 out=55 stop cached=0 sha=98c82993b3c1(server) 2.007s
+  conv_A1: prompt=5973 out=11 cached=0 sha=86305c66bc51 2.623s
+  conv_B1: prompt=5970 out=7 cached=0 sha=ec32636cb5df 2.64s
+  conv_C1: prompt=5967 out=57 cached=0 sha=b4b9f8693caa 3.554s
+  conv_A2: prompt=5996 out=16 cached=0 sha=c4548a9edcb2 2.826s
+  conv_B2: prompt=5988 out=11 cached=0 sha=d591b4c80687 2.706s
+  conv_C2: prompt=6034 out=16 cached=0 sha=97691d0a886c 2.907s
+  conv_A3: prompt=6023 out=9 cached=0 sha=c0d2b25ad2f3 2.735s
+  check repeat_2048 == len_2048: ok 
+  check resume_1_again == resume_1: ok 
+  check solo_1 == conc_1: ok 
+  check solo_2 == conc_2: FAIL 
+  check solo_3 == conc_3: FAIL 
+  check solo_4 == conc_4: ok 
+  info: repeat_2048 cached_tokens=0 (informational: a 2048-token prompt may keep no snapshot)
+  check resume_2 cache hit (cached_tokens>0): FAIL cached=0
+  check resume_3 cache hit (cached_tokens>0): FAIL cached=0
+wrote /tmp/mia_exact_topp085.json: 31 cases, 0 errors [], 4 failed checks ['solo_2 == conc_2', 'solo_3 == conc_3', 'resume_2 cache hit (cached_tokens>0)', 'resume_3 cache hit (cached_tokens>0)']
+EXACT_RC=1
