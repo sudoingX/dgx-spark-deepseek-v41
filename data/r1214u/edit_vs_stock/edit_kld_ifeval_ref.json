@@ -1,0 +1,12 @@
+{
+ "positions": 116318,
+ "top1_agreement": 0.9370346807888719,
+ "kl_low": 0.05514033840273088,
+ "kl_high": 0.056033324244857116,
+ "nll_a": 0.49377776109596927,
+ "nll_b": 0.5110337509571005,
+ "ppl_a": 1.6384943831320673,
+ "ppl_b": 1.6670135814184603,
+ "a": "stock 1214 BF16 reference logits",
+ "b": "spellbreak BF16 reference logits"
+}

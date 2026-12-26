@@ -1,0 +1,8 @@
+{"prompt": "code", "decode_tps_median": 100.01540991891166, "decode_tps_all": [100.422, 99.524, 100.824, 100.45, 99.802, 100.015, 100.453, 99.811, 99.474], "tokens_all": [384, 384, 384, 384, 384, 384, 384, 384, 384], "identical_texts": true}
+{"prompt": "prose", "decode_tps_median": 57.054412563260655, "decode_tps_all": [56.911, 57.079, 57.054, 57.26, 56.96, 57.314, 57.04, 57.271, 57.032], "tokens_all": [384, 384, 384, 384, 384, 384, 384, 384, 384], "identical_texts": true}
+{"prompt": "structured", "decode_tps_median": 144.29305433595493, "decode_tps_all": [144.53, 144.008, 144.137, 144.492, 143.415, 144.202, 144.365, 144.293, 144.469], "tokens_all": [384, 384, 384, 384, 384, 384, 384, 384, 384], "identical_texts": true}
+
+{"length": 32768, "rep": 0, "prompt_tokens": 32768, "ttft_s": 17.121311269002035, "prefill_tps": 1913.872102735854}
+{"length": 32768, "rep": 1, "prompt_tokens": 32768, "ttft_s": 16.670531347044744, "prefill_tps": 1965.624209441226}
+{"length": 32768, "rep": 2, "prompt_tokens": 32768, "ttft_s": 16.71646356000565, "prefill_tps": 1960.2232184083393}
+

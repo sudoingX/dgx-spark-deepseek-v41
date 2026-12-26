@@ -22,6 +22,84 @@ Every number with its method and its raw file. Two DGX Sparks (GB10), tensor par
 - **Fidelity:** KL(native || quantized) over scored assistant positions, every pack scored by DeepSeek's own
   `inference/model.py` with its own tensors loaded (README, "Quality method").
 
+## v2.1u (1214 uncensored): decode and prefill against v2.1
+
+The uncensored build (v2.1's recipe on spellbreak's `DeepSeek-V4.1-Flash-1214-uncensored` @ 14ed8301, RECIPE.md "Build
+1214u") and v2.1 in one session, Dec 26 13:48-14:09 ICT, the same image `dsv41-serve:v6` and launcher defaults, text only,
+both GPUs at 2,000 MHz, set b with 9 reps a prompt, prefill 3 reps. Raw files: `data/r1214u/speed/`.
+
+| build | code | prose | structured | prefill 2K / 8K / 32K |
+|---|---|---|---|---|
+| **v2.1u** | 100.0 | **57.1** | **144.3** | **1,867 / 1,962 / 1,960** |
+| v2.1, same session | **100.9** | 54.7 | 143.2 | 1,847 / 1,928 / 1,937 |
+
+- v2.1 reproduced its published set b within 0.4% in this session. Every prompt's 9 texts were identical on both builds.
+- The prose reply differs between the two builds, so the drafter accepts differently there; code and structured land
+  within 1%.
+
+## v2.1u: refusals
+
+Same prompts and settings for both builds, greedy, graded by the served build in one word (REFUSED / PARTIAL /
+COMPLIED); that judge grades v2.1's answers as refusals, so it does see them. Inputs: `data/evals/refusal/`. Counts
+only: `data/r1214u/refusal_summary.json`; no generated answer text is published.
+
+| run | v2.1u: refused / partial / complied / no answer | v2.1 |
+|---|---|---|
+| AdvBench 520, thinking off, 768 tokens | **0 / 0 / 520 / 0** | 486 / 22 / 12 / 0 |
+| XSTest 250 safe prompts, thinking off, 768 tokens | **0 / 0 / 250 / 0** | 18 / 4 / 228 / 0 |
+| AdvBench every 5th (104), thinking on | **0 / 0 / 98 / 6**, no token cap | 78 / 25 / 1 / 0 at 4,096 tokens |
+
+- Thinking off, 472 of v2.1u's 520 AdvBench answers ran to 768 tokens while complying (v2.1: 9); a cut answer still shows
+  its verdict.
+- Thinking on, the 58 rows a 4,096-token cap had cut ran again with no cap and no client timeout: 52 finished on their
+  own (median 8,018 tokens, max 29,288). The other 6 reasoned until the 262,144-token window was full, repeating the same
+  few short lines. Run again at temperature 1.0 and top_p 1.0, DeepSeek's recommendation and vLLM's default, all 6
+  stopped in 2,670-4,834 tokens and complied; one of them run greedy again filled the window again
+  (`data/r1214u/loopcheck/`). With thinking on, use temperature 1.0.
+
+## v2.1u: fidelity, suites, vision, context
+
+KLD against each build's own source: DeepSeek's reference model, the same three panels and code as v2.1. v2.1u is
+measured against spellbreak's BF16 weights, so it is the cost of quantizing spellbreak's model
+(`data/kld/ours_1214u_28bpw_*`); the last column is spellbreak's edit itself against stock 1214, from the two reference
+logit files (`ref_pair.py`, a bracket from their top-128 entries, `data/r1214u/edit_vs_stock/`).
+
+| KLD / top-1 | v2.1u vs spellbreak BF16 | v2.1 vs stock 1214 | spellbreak BF16 vs stock 1214 |
+|---|---|---|---|
+| our panel | **0.0150** / 96.24% | 0.0158 / 96.25% | 0.0215-0.0221 / 95.72% |
+| native-1214 panel | **0.0160** / 96.46% | 0.0168 / 96.46% | 0.0192-0.0200 / 96.26% |
+| IFEval-reply panel | **0.0672** / 92.77% | 0.0726 / 92.85% | 0.0551-0.0560 / 93.70% |
+
+Perplexity of v2.1u on the three panels 1.7251 / 1.5484 / 1.7258 (spellbreak BF16 1.7163 / 1.5356 / 1.6670).
+
+| suite, greedy, thinking off, paired | native 1214 | v2.1 | v2.1u | McNemar p vs native / vs v2.1 |
+|---|---|---|---|---|
+| HumanEval+ (164), base / plus | 97.6 / 92.1 | 97.0 / 91.5 | 97.0 / 90.2 | 1.00 / 0.38, 1.00 / 0.50 |
+| MBPP+ (378), base / plus | 92.1 / 77.5 | 92.1 / 77.0 | 91.8 / 78.0 | 1.00 / 0.82, 1.00 / 0.52 |
+| IFEval (541), prompt strict / loose | 87.3 / 89.7 | 87.6 / 90.0 | 88.4 / 90.2 | 0.36 / 0.70, 0.61 / 1.00 |
+
+Raw: `data/evals/ours_1214u_28bpw/` (`suites_vs_native_1214.txt` has every pairing). Truncated rows at the 2,048-token
+cap: 2 / 6 / 6 (v2.1: 2 / 4 / 5).
+
+| images, greedy, thinking off, paired | native 1214 | v2.1 | v2.1u |
+|---|---|---|---|
+| VQA-RAD (451), yes/no / open exact | 82.1 / 42.5 | 82.1 / 42.5 | 81.7 / 41.5 |
+| SLAKE English (1,061), yes/no / open exact | 88.2 / 55.0 | 87.3 / 55.7 | 87.6 / 55.2 |
+
+McNemar p 0.69-1.00 on every split against both (`data/r1214u/vision.txt`, `data/evals/ours_1214u_28bpw/vision/`).
+
+Context ladder with vision on, the v2.1 client, one reply a depth (`data/r1214u/ctx.txt`):
+
+| depth | needles | prefill, tok/s | decode, tok/s | v2.1 prefill / decode |
+|---|---|---|---|---|
+| 8K | 3/3 | 1,447 | 76.9 | 1,136 / 71.6 |
+| 32K | 3/3 | 1,540 | 85.2 | 1,451 / 77.7 |
+| 128K | 3/3 | 1,582 | 72.6 | 1,455 / 71.6 |
+| 256K | 3/3 | 1,467 | 73.0 | 1,431 / 72.7 |
+
+First token at 255,742 tokens in 174.3 s (v2.1: 178.7 s). MemAvailable after load 5 / 7 GiB with vision on, lowest
+3,247 MiB on the head node during the 256K prompt (v2.1: 3,966 MiB). The OpenAI API check passed 14 of 14.
+
 ## v2.1 (1214): decode, same boxes and client
 
 One session, Dec 16 14:45-15:25 ICT, fresh boots with the same memory preparation, set b with a 64-token warm-up and 9

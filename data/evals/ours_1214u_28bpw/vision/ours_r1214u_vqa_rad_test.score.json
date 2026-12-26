@@ -1,0 +1,3455 @@
+{
+ "run": "ours_r1214u_vqa_rad_test.jsonl",
+ "pack": "vqa_rad_test",
+ "model": "dsv41",
+ "thinking": "off",
+ "conc": 6,
+ "cases": 451,
+ "cases_in_pack": 451,
+ "closed": {
+  "n": 251,
+  "right": 205,
+  "acc": 81.7,
+  "no_yes_no": 1
+ },
+ "open": {
+  "n": 200,
+  "exact": 83,
+  "exact_pct": 41.5,
+  "word_recall_pct": 61.0
+ },
+ "by_group": {
+  "region:abdomen": {
+   "n": 158,
+   "closed_acc": 85.4,
+   "open_exact": 37.1
+  },
+  "region:chest": {
+   "n": 174,
+   "closed_acc": 79.8,
+   "open_exact": 40.0
+  },
+  "region:head": {
+   "n": 119,
+   "closed_acc": 78.3,
+   "open_exact": 46.6
+  }
+ },
+ "timing": {
+  "first_token_ms_median": 4306.3,
+  "first_token_ms_p90": 5015.8,
+  "decode_tok_s_median": 28.93,
+  "completion_tokens_total": 15526,
+  "wall_s": 414.5
+ },
+ "per_case": {
+  "vqarad-0021": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is vascular pathology. The axial diffusion-weighted MRI shows multiple bright hyperintense lesions in the right cerebral hemisphere, indicating acute ischemic infarcts.",
+   "gt": "yes"
+  },
+  "vqarad-0019": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The patient is facing forward in a frontal (posteroanterior) view.\n\nThe \"LEFT\" marker in the upper right corner indicates the patient's left side, confirming a standard frontal chest X-ray orientation.",
+   "gt": "Posterior-Anterior"
+  },
+  "vqarad-0012": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The left lung field shows normal vascular markings without focal opacification or airspace consolidation.",
+   "gt": "Yes"
+  },
+  "vqarad-0013": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this is an axial plane.\n\nThe image shows a horizontal cross-section of the brain with the two hemispheres separated by the midline and the lateral ventricles visible centrally.",
+   "gt": "yes"
+  },
+  "vqarad-0010": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is evidence of an aortic aneurysm. The chest X-ray shows a markedly widened and prominent aortic arch/mediastinal contour consistent with thoracic aortic dilation.",
+   "gt": "yes"
+  },
+  "vqarad-0023": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, likely cardiomyopathy. The markedly enlarged cardiac silhouette (cardiomegaly) alongside a pacemaker and sternotomy wires suggests underlying cardiomyopathy.",
+   "gt": "yes"
+  },
+  "vqarad-0031": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there are not more than 12 ribs present. Counting the posterior ribs from the top of the thoracic spine down to the diaphragm shows 10 visible ribs on each side.",
+   "gt": "Yes"
+  },
+  "vqarad-0032": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it represents adequate inspiratory effort. Approximately 9 to 10 posterior ribs are visible above the diaphragm, indicating full lung expansion.",
+   "gt": "Yes"
+  },
+  "vqarad-0033": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No rib fracture is visible. The ribs appear intact with smooth, continuous contours and no cortical disruption or displacement.",
+   "gt": "No"
+  },
+  "vqarad-0034": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there are no visible rib fractures. The ribs appear intact with smooth, continuous cortical margins and no signs of displacement or breaks.",
+   "gt": "No"
+  },
+  "vqarad-0035": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No intraparenchymal abnormalities are seen. The lung fields appear clear and uniformly radiolucent without focal opacities, masses, or infiltrates.",
+   "gt": "No"
+  },
+  "vqarad-0036": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the lung parenchyma appears clear. The lung fields show normal radiolucency and vascular markings without focal consolidation, masses, or infiltrates.",
+   "gt": "No"
+  },
+  "vqarad-0039": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no evidence of small bowel obstruction. The small bowel loops are normal in caliber without pathological dilation, and there is no air-fluid leveling or transition point.",
+   "gt": "Yes"
+  },
+  "vqarad-0040": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no small bowel thickening. The contrast-filled small bowel loops in the right abdomen have thin, normal walls without mural edema or dilation.",
+   "gt": "Yes"
+  },
+  "vqarad-0041": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the patient is positioned appropriately without significant tilting. The medial ends of the clavicles are equidistant from the midline spinous processes, and the thoracic spine is vertically aligned.",
+   "gt": "yes"
+  },
+  "vqarad-0062": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the small bowel is appropriately identified with GI contrast.\n\nThe small bowel loops on the right side of the abdomen are brightly opacified with hyperdense oral contrast, clearly distinguishing them from the large, unopacified fluid-filled bowel loops on the left.",
+   "gt": "Yes"
+  },
+  "vqarad-0063": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no small bowel obstruction. The image shows massively dilated, gas-filled colonic loops (consistent with megacolon) rather than dilated fluid-filled small bowel loops with air-fluid levels.",
+   "gt": "Yes"
+  },
+  "vqarad-0082": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is hyperattenuating material along the aortic walls.\n\nIn the central abdomen just anterior to the spine, the circular cross-section of the abdominal aorta shows bright, high-density calcified plaques outlining its wall.",
+   "gt": "yes"
+  },
+  "vqarad-0083": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, calcifications are present. The abdominal aorta, located centrally just anterior to the spine, shows bright white calcified plaques along its wall.",
+   "gt": "yes"
+  },
+  "vqarad-0102": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of pneumoperitoneum. The gas seen is confined within the bowel lumens, with no free air along the anterior abdominal wall or peritoneal cavity.",
+   "gt": "No"
+  },
+  "vqarad-0103": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of air in the peritoneal cavity. The visible gas is confined within the bowel loops, with no free air seen along the anterior abdominal wall or peritoneal spaces.",
+   "gt": "No"
+  },
+  "vqarad-0104": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes. The heart's transverse width is clearly narrower than half the full width of the diaphragm across the lower chest.",
+   "gt": "Yes"
+  },
+  "vqarad-0105": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the cardiac silhouette is within normal size limits. The heart's transverse diameter is less than half the width of the thorax, indicating a normal cardiothoracic ratio.",
+   "gt": "Yes"
+  },
+  "vqarad-0112": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no narrowing of the cardiac contour. The heart shadow maintains a normal, smooth, and well-defined width and shape along both its right and left borders.",
+   "gt": "Yes"
+  },
+  "vqarad-0113": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the cardiac silhouette appears small and stretched. The heart is narrow and vertically elongated, with a cardiothoracic ratio well under 50% and a deep, low diaphragm suggesting a full inspiratory effort.",
+   "gt": "Yes"
+  },
+  "vqarad-0116": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no clear evidence of pulmonary edema. The lungs appear relatively clear without prominent perihilar haze, Kerley B lines, or diffuse alveolar opacities, though a large left-sided opacity obscures the lower left hemithorax.",
+   "gt": "no"
+  },
+  "vqarad-0117": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no enlargement of the pulmonary vasculature. The pulmonary vessels appear normal in caliber without central engorgement or prominent peripheral vascular markings.",
+   "gt": "no"
+  },
+  "vqarad-0123": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the cardiac contour is normal. The heart size is within normal limits with a normal cardiothoracic ratio and smooth, well-defined borders.",
+   "gt": "Yes"
+  },
+  "vqarad-0124": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the cardiac silhouette is less than half the chest width. The heart's transverse diameter spans well under 50% of the maximal internal thoracic diameter, indicating a normal cardiothoracic ratio.",
+   "gt": "Yes"
+  },
+  "vqarad-0136": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no left apical pneumothorax. Lung markings extend fully to the left apex with no visible visceral pleural line or apical lucency.",
+   "gt": "Yes"
+  },
+  "vqarad-0137": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The upper left lung field shows normal lung markings extending to the chest wall without a visible visceral pleural line.",
+   "gt": "Yes"
+  },
+  "vqarad-0145": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is slight dilation. The right kidney (on the left side of the image) shows a mildly prominent, dark fluid-filled central renal pelvis.",
+   "gt": "yes"
+  },
+  "vqarad-0146": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The right kidney shows a normal, non-dilated renal pelvis with no fluid-filled expansion.",
+   "gt": "yes"
+  },
+  "vqarad-0161": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the midline has not shifted. The trachea and cardiac silhouette remain centered between the lungs, with symmetric spacing of the medial clavicles relative to the spine.",
+   "gt": "No"
+  },
+  "vqarad-0162": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no mediastinal shift. The trachea and cardiac silhouette remain centered in the midline between the lungs.",
+   "gt": "No"
+  },
+  "vqarad-0166": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the left lung field is more white. The left side of the chest shows increased hazy opacity and reduced radiolucency compared to the darker, clearer right lung field.",
+   "gt": "yes"
+  },
+  "vqarad-0165": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the left lung field is more radioopaque. The left side appears whiter and hazier with reduced lung volume and an elevated left hemidiaphragm compared to the darker, more radiolucent right lung.",
+   "gt": "yes"
+  },
+  "vqarad-0179": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the liver is abnormal. The liver is enlarged and contains multiple low-attenuation cystic lesions scattered throughout the parenchyma.",
+   "gt": "No"
+  },
+  "vqarad-0180": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a typical liver. The liver is enlarged and extends abnormally across the midline into the left abdomen, with multiple scattered hypodense lesions visible within the parenchyma.",
+   "gt": "No"
+  },
+  "vqarad-0182": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bilateral patchy nodular and reticular opacities; multiple ill-defined, scattered densities are visible throughout both lung fields, most prominent in the mid and upper zones.",
+   "gt": "Pulmonary nodules"
+  },
+  "vqarad-0181": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bilateral patchy perihilar and mid-to-upper lung opacities; diffuse bilateral reticulonodular and patchy airspace infiltrates are visible radiating from both hila into the mid and upper lung zones.",
+   "gt": "Pulmonary nodules"
+  },
+  "vqarad-0183": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The liver (homogeneous soft-tissue density). The right hemidiaphragm sits directly atop a uniform, radiopaque subdiaphragmatic shadow with no gas beneath it, unlike the gas-filled bowel loops visible under the left hemidiaphragm.",
+   "gt": "Free air"
+  },
+  "vqarad-0184": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Subdiaphragmatic free air (pneumoperitoneum).**\n\nA thin, crescent-shaped radiolucent gas line is visible directly beneath the right hemidiaphragm, separating it from the liver shadow.",
+   "gt": "Free air"
+  },
+  "vqarad-0185": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it is a posterior-anterior (PA) view. The scapulae are rotated laterally away from the lung fields and the clavicles are symmetric, which are characteristic signs of a PA chest radiograph.",
+   "gt": "yes"
+  },
+  "vqarad-0190": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "A hypodense lesion in the posterior spleen. A focal, rounded area of decreased attenuation is visible within the posterior splenic parenchyma compared to the surrounding enhancing tissue.",
+   "gt": "hypodense lesion"
+  },
+  "vqarad-0191": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The spleen has a focal hypodense lesion (splenic infarct). A well-defined, darker wedge-shaped area of decreased attenuation is visible in the posterior aspect of the spleen compared to the surrounding enhancing parenchyma.",
+   "gt": "hypodense lesion"
+  },
+  "vqarad-0200": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it is an image of the gastrointestinal system.\n\nThis axial CT scan shows the stomach, liver, and intestines alongside the kidneys and spine.",
+   "gt": "yes"
+  },
+  "vqarad-0238": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Coronal plane. The frontal chest X-ray displays the left and right sides of the thorax side-by-side, with the spine centered vertically and the ribs curving laterally.",
+   "gt": "PA"
+  },
+  "vqarad-0243": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Just 1 metastatic focus. Only a single hypodense lesion is visible in the posterior left kidney, with the rest of the liver and spleen appearing homogeneous.",
+   "gt": "one"
+  },
+  "vqarad-0244": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "1\n\nA single hypodense lesion is visible in the posterior aspect of the spleen.",
+   "gt": "one"
+  },
+  "vqarad-0250": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Acute pancreatitis with peripancreatic fluid and fat stranding. The pancreas is diffusely swollen and surrounded by hazy, low-attenuation inflammatory fluid and stranding in the retroperitoneum.",
+   "gt": "Enlarged"
+  },
+  "vqarad-0251": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Acute pancreatitis with peripancreatic fluid and fat stranding; the pancreas is diffusely swollen and surrounded by hazy inflammatory fluid and stranding in the retroperitoneum.",
+   "gt": "Enlarged"
+  },
+  "vqarad-0252": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Bilateral apical scarring and fibrotic opacities; patchy reticular densities and pleural thickening in both lung apices.",
+   "gt": "Nodular opacities"
+  },
+  "vqarad-0253": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Bilateral apical scarring and fibrotic opacities.  \nThe upper lung zones show coarse reticular and patchy densities with mild apical pleural thickening, more prominent on the right.",
+   "gt": "Nodular opacities"
+  },
+  "vqarad-0258": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the lungs are not normal. The right lung shows extensive hazy opacification and consolidation with obscured lower borders, while the left lung remains relatively clear.",
+   "gt": "No"
+  },
+  "vqarad-0259": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the chest X-ray is abnormal. There is extensive opacification and consolidation throughout the right lung with obscuration of the right heart border and hemidiaphragm, consistent with a large right-sided pneumonia or pleural effusion.",
+   "gt": "No"
+  },
+  "vqarad-0260": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Multiple hyperintense white matter lesions with surrounding edema; bright focal nodules and confluent periventricular signal are visible on this axial T2-weighted brain MRI.",
+   "gt": "Ring-enhancing lesions"
+  },
+  "vqarad-0261": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a T2-weighted MRI without contrast, showing solid hyperintense lesions rather than ring enhancement.",
+   "gt": "Yes"
+  },
+  "vqarad-0262": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "Temporal lobe. The large cystic lesion is situated laterally in the middle cranial fossa region, lateral to the midbrain and basal cisterns.",
+   "gt": "right temporal lobe"
+  },
+  "vqarad-0263": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right temporal lobe. A large, well-circumscribed hyperintense mass with a surrounding rim and adjacent edema is visible in the right temporal region (left side of the image).",
+   "gt": "right temporal lobe"
+  },
+  "vqarad-0278": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The aortopulmonary window appears normal and concave. It is visible as the clear, inward-curving space just below the aortic knob and above the left pulmonary artery along the upper left mediastinal border.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0279": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Convex bulge (fullness) of the aortopulmonary window.**\n\nThe left mediastinal contour just below the aortic knob shows an outward convexity rather than its normal concave indentation, indicating a mass or lymphadenopathy in the aortopulmonary window.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0280": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Convex bulge (fullness) of the aortopulmonary window.  \nThe normally concave space just below the aortic knob and above the left pulmonary artery bulges outward to the left, indicating a mass or lymphadenopathy in the aortopulmonary window.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0285": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Right hemithorax (right lung field).**  \nA broad, hazy veil of increased opacity extends along the right lateral chest wall and obscures the right costophrenic angle and hemidiaphragm.",
+   "gt": "Right lung"
+  },
+  "vqarad-0286": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right lung is abnormal. It shows widespread hazy opacification and consolidation compared to the clear, dark left lung.",
+   "gt": "Right lung"
+  },
+  "vqarad-0288": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the mass is calcified. Bright, high-density calcified foci are visible along the right and inferior margins of the central mass.",
+   "gt": "Yes"
+  },
+  "vqarad-0294": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it appears healthy. The liver on the left side of the image shows smooth contours and uniform density without visible masses or lesions.",
+   "gt": "Yes"
+  },
+  "vqarad-0295": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the liver appears normal. The visible right lobe shows smooth contours and homogeneous attenuation without focal lesions or biliary dilation.",
+   "gt": "Yes"
+  },
+  "vqarad-0298": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, this appears to be a normal chest X-ray. The lungs are clear, the heart size is normal, and the diaphragm and rib cage look intact without visible abnormalities.",
+   "gt": "No"
+  },
+  "vqarad-0299": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is elevated. The right hemidiaphragm sits abnormally high above the liver shadow, well above the level of the left hemidiaphragm.",
+   "gt": "No"
+  },
+  "vqarad-0304": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Chest X-ray showing bilateral upper-lobe reticulonodular opacities. The frontal radiograph displays diffuse, patchy interstitial markings concentrated in both upper lung fields with relative sparing of the lung bases.",
+   "gt": "x-ray"
+  },
+  "vqarad-0312": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is an axial plane. The image shows a cross-sectional view of the abdomen with the spine at the bottom and the liver and kidneys arranged horizontally across the slice.",
+   "gt": "no"
+  },
+  "vqarad-0318": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is abnormal. The image shows ill-defined, hazy soft-tissue density and stranding in the retroperitoneum around the left kidney and pancreas, consistent with inflammatory phlegmon.",
+   "gt": "no"
+  },
+  "vqarad-0319": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the peripancreatic fat is abnormal. Hazy, increased attenuation and stranding are visible around the pancreas, indicating inflammation or edema.",
+   "gt": "no"
+  },
+  "vqarad-0325": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not in the entire thoracic cavity. The lung markings are confined to the lungs and do not extend into the surrounding thoracic wall, mediastinum, or below the diaphragm.",
+   "gt": "Yes"
+  },
+  "vqarad-0326": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no pneumothorax present. Lung markings extend fully to the chest wall bilaterally with no visible visceral pleural line or apical lucency.",
+   "gt": "No"
+  },
+  "vqarad-0342": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, only one organ system is present.\n\nThe image shows a CT scan of the brain, which belongs solely to the nervous system.",
+   "gt": "no"
+  },
+  "vqarad-0352": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "1\n\nA single targetoid bowel loop with concentric layers is visible in the anterior mid-abdomen just below the contrast-filled bowel.",
+   "gt": "One"
+  },
+  "vqarad-0353": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, only one intussusception is present. A single target-like bowel-within-bowel mass is visible in the anterior abdomen, while the remaining bowel loops appear normal.",
+   "gt": "No"
+  },
+  "vqarad-0367": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The left side is more clearly visualized. The left lung field shows normal radiolucency and sharp diaphragmatic and cardiac borders, whereas the right side is obscured by dense opacities and pleural thickening.",
+   "gt": "Left"
+  },
+  "vqarad-0368": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The left lung is clearer. It appears mostly dark and well-aerated, whereas the right lung shows extensive white opacities and reduced volume.",
+   "gt": "Left"
+  },
+  "vqarad-0370": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the diaphragm is clearly visualized on both sides.\n\nBoth the right and left hemidiaphragms appear as distinct, smooth, dome-shaped contours separating the dark lung fields from the lighter abdominal region below.",
+   "gt": "Yes"
+  },
+  "vqarad-0371": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the diaphragm is not obscured. Both the right and left hemidiaphragms are clearly visible as distinct, smooth domes separating the lungs from the abdomen.",
+   "gt": "No"
+  },
+  "vqarad-0374": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The heart's transverse width is clearly less than half the total width of the rib cage.",
+   "gt": "No"
+  },
+  "vqarad-0375": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.8,
+   "answer": "Less than half the thorax's width. The heart's widest span on the left is clearly narrower than half the total width between the outer rib margins.",
+   "gt": "It is less than half the width of the thorax"
+  },
+  "vqarad-0377": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is physiologic. The radiolucent gas collection beneath the left hemidiaphragm is a normal gastric air bubble within the stomach.",
+   "gt": "No"
+  },
+  "vqarad-0376": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of subdiaphragmatic free air on the left. The radiolucent area beneath the left hemidiaphragm shows a normal gastric air bubble with a smooth, rounded contour rather than a thin crescent of free gas.",
+   "gt": "No"
+  },
+  "vqarad-0391": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the gallbladder is present.\n\nA fluid-filled, oval gallbladder is visible in the right upper quadrant along the inferior surface of the liver.",
+   "gt": "Yes"
+  },
+  "vqarad-0392": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Gallbladder; it appears as a well-defined, fluid-density (hypodense) ovoid structure nestled in the gallbladder fossa along the inferior surface of the liver.",
+   "gt": "Blood vessel"
+  },
+  "vqarad-0393": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.75,
+   "answer": "In the neck and supraclavicular regions; dark, streaky radiolucent gas outlines the soft tissues above the clavicles.",
+   "gt": "Above the clavicles bilaterally"
+  },
+  "vqarad-0394": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is free air. Dark, radiolucent gas streaks are visible within the soft tissues of both supraclavicular fossae above the clavicles, consistent with subcutaneous emphysema.",
+   "gt": "Yes"
+  },
+  "vqarad-0403": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "On the left side of the image, anterior to the left iliacus muscle.\n\nIt appears as a small, round, thick-walled structure with a low-density center located just medial to the left iliac wing.",
+   "gt": "Posterior to the appendix"
+  },
+  "vqarad-0404": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "The right iliopsoas muscle.  \nIn the right lower quadrant, the small tubular appendix lies just anterior to the rounded, soft-tissue-density iliopsoas muscle medial to the right iliac wing.",
+   "gt": "Psoas muscle"
+  },
+  "vqarad-0440": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Right supraclavicular region; a dark, radiolucent pocket of gas is visible in the soft tissues just above the right clavicle.",
+   "gt": "On the right shoulder."
+  },
+  "vqarad-0415": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the borders are clearly visualized. The cardiac silhouette has sharp, well-defined margins against the adjacent aerated lung fields, with no obscuring consolidation or effusion.",
+   "gt": "yes"
+  },
+  "vqarad-0441": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, subcutaneous air is present in the right neck.\n\nDark, radiolucent gas streaks are visible in the soft tissues of the right supraclavicular and lower neck region above the right clavicle.",
+   "gt": "Yes"
+  },
+  "vqarad-0442": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is taken at the level of the diaphragm.\n\nThe image shows the liver, stomach, and spleen alongside the lower lung bases, indicating a cross-section through the thoracoabdominal junction rather than above the diaphragm.",
+   "gt": "no"
+  },
+  "vqarad-0446": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, a left apical pneumothorax is present. A thin visceral pleural line is visible in the left apex with a lucent, avascular space above it.",
+   "gt": "No"
+  },
+  "vqarad-0445": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "A large radiolucent cavity (bullous or cavitary air space). It appears as a dark, air-filled region in the left upper lung zone bounded inferiorly by a dense, horizontal band of consolidation or fluid.",
+   "gt": "A bullous lesion"
+  },
+  "vqarad-0448": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right side. The right heart border is obscured by a large right hilar/parahilar opacity, while the left heart border remains clearly visible against the aerated left lung.",
+   "gt": "Right"
+  },
+  "vqarad-0447": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Right lung, upper-to-mid zone near the hilum. A patchy radiopaque consolidation is visible in the right upper/mid lung field adjacent to the right hilum, with a thin linear catheter or wire seen superiorly.",
+   "gt": "Anterior mediastinum"
+  },
+  "vqarad-0450": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The kidneys are located in the lower back on either side of the spine.\n\nIn this axial CT scan, they appear as two bright, bean-shaped structures flanking the central white vertebral body near the bottom of the image.",
+   "gt": "Not seen here"
+  },
+  "vqarad-0451": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the kidneys are present.\n\nBoth kidneys are visible as bright, contrast-enhanced structures flanking the spine in the posterior abdomen.",
+   "gt": "No"
+  },
+  "vqarad-0455": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "On the right side of the image. The prominent gas- and stool-filled colon segment is visible along the right lateral abdomen (patient's right).",
+   "gt": "Left"
+  },
+  "vqarad-0454": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The colon is more prominent on the patient's right side. \n\nOn the left side of the image (the patient's right), a large, distended segment of the ascending colon is clearly visible, whereas the descending colon on the patient's left is much smaller.",
+   "gt": "Left"
+  },
+  "vqarad-0468": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the liver is visible. It appears as the large, rounded soft-tissue mass occupying the right side of the abdomen (left side of the image).",
+   "gt": "No"
+  },
+  "vqarad-0456": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Smaller. The heart appears narrower because this is a PA projection, where the heart sits closer to the detector and undergoes less magnification than in an AP view.",
+   "gt": "Smaller"
+  },
+  "vqarad-0469": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this is an axial image. It shows a cross-sectional view of the head with bilateral symmetry and the bright brainstem/spinal structures positioned posteriorly.",
+   "gt": "yes"
+  },
+  "vqarad-0472": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Axial diffusion-weighted MRI of the brain showing a bright, hyperintense lesion in the posterior fossa. The high signal intensity in the cerebellar region indicates restricted diffusion characteristic of an acute ischemic stroke.",
+   "gt": "Skull \tcartilage and medulla"
+  },
+  "vqarad-0474": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "**Air bronchogram**  \nWithin the dense right mid-to-lower lung opacity, a branching dark tubular lucency is visible where air-filled bronchi stand out against surrounding consolidation.",
+   "gt": "The right bronchus"
+  },
+  "vqarad-0477": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the temporal bones are not fractured. The temporal bones appear intact with normal mastoid air cells and no visible cortical disruption.",
+   "gt": "No"
+  },
+  "vqarad-0491": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Chest X-ray (frontal radiograph). It shows the rib cage, lungs, heart, and diaphragm in grayscale projection.",
+   "gt": "Plain film x-ray"
+  },
+  "vqarad-0481": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no consolidation. The lung fields appear clear and radiolucent without focal opacities, and the costophrenic angles and diaphragmatic contours remain sharp.",
+   "gt": "No"
+  },
+  "vqarad-0505": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the gyri are not atrophied. The cortical gyri appear plump and well-formed with narrow, normal sulcal spaces and no widened CSF-filled gaps.",
+   "gt": "No"
+  },
+  "vqarad-0498": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "**Opacified bowel loops (contrast-filled small intestine).**\n\nThe bright, rounded structures anterior to the right kidney show high attenuation matching oral contrast within the adjacent bowel lumen.",
+   "gt": "The small intestines"
+  },
+  "vqarad-0513": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Subcutaneous fat. It appears as a dark gray, low-density band just beneath the skin along the anterior abdominal wall.",
+   "gt": "The diaphragm"
+  },
+  "vqarad-0508": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the gyri appear normal. The image shows well-defined, symmetric cortical folds with normal sulcal patterns and no visible distortion or atrophy.",
+   "gt": "No"
+  },
+  "vqarad-0527": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the left and right hemispheres separated by the midline falx.",
+   "gt": "Axial"
+  },
+  "vqarad-0515": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a PA image.\n\nThe scapulae are rotated clear of the lung fields and the clavicles are angled downward, which are characteristic signs of a posteroanterior projection.",
+   "gt": "no"
+  },
+  "vqarad-0531": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Axial contrast-enhanced abdominal CT scan. The image displays a cross-sectional view of the abdomen with bright contrast in the aorta and kidneys, showing the liver, spleen, and bowel loops.",
+   "gt": "CT with contrast"
+  },
+  "vqarad-0529": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is an MRI image.\n\nThe soft-tissue contrast, absence of bright bone cortex, and the text \"Contrast: 1.2 ML GADAV\" indicating a gadolinium-based contrast agent confirm it is an MRI.",
+   "gt": "no"
+  },
+  "vqarad-0539": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, there is herniation. The large mass in the left posterior fossa causes midline shift and compression of the fourth ventricle and brainstem.",
+   "gt": "No"
+  },
+  "vqarad-0532": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no visible leakage of blood. The brain parenchyma and ventricles show no hyperintense hemorrhagic areas or abnormal fluid collections, only normal bright choroid plexus in the ventricles and a localized dark artifact in the lower-left cortex.",
+   "gt": "No"
+  },
+  "vqarad-0546": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The lateral ventricles.  \nIn this axial T2-weighted brain MRI, the bright white cerebrospinal fluid within the anterior and posterior horns of the lateral ventricles converges near the midline to form an X-like shape.",
+   "gt": "lateral ventricles"
+  },
+  "vqarad-0547": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The lateral ventricles (cerebrospinal fluid).  \nThe bright white fluid-filled spaces in the center of the brain form an X-like shape, with the frontal horns meeting anteriorly and the trigones/occipital horns diverging posteriorly.",
+   "gt": "lateral ventricles"
+  },
+  "vqarad-0553": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the esophagus is not visible. This axial CT slice is at the level of the kidneys and mid-abdomen, well below the thoracic esophagus.",
+   "gt": "No"
+  },
+  "vqarad-0555": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Supratentorial. The image shows the cerebral hemispheres and longitudinal fissure above the tentorium cerebelli.",
+   "gt": "supratentorial"
+  },
+  "vqarad-0554": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the esophagus is not visible. This axial CT slice is at the level of the kidneys and mid-abdomen, well below the thoracic esophagus.",
+   "gt": "No"
+  },
+  "vqarad-0590": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, fluids can be highlighted.\n\nThis T2-weighted MRI shows cerebrospinal fluid as bright white within the sulci and along the midline fissure.",
+   "gt": "yes"
+  },
+  "vqarad-0574": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, generally safe with shielding. The image is a standard chest X-ray (marked \"L\" and \"900\" in the upper right), a low-dose modality commonly used in pregnancy when clinically indicated.",
+   "gt": "No"
+  },
+  "vqarad-0597": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the kidneys appear normal.\n\nBoth kidneys show smooth contours, normal size, and symmetric, uniform density without visible masses, stones, or dilation.",
+   "gt": "yes"
+  },
+  "vqarad-0596": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the kidneys appear normal. Both kidneys show smooth contours, symmetric size, and uniform parenchymal density without visible stones, masses, or dilation.",
+   "gt": "yes"
+  },
+  "vqarad-0598": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the lateral ventricles are visible. They appear as dark, fluid-filled spaces near the center of the brain on either side of the midline.",
+   "gt": "yes"
+  },
+  "vqarad-0599": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the lateral ventricles can be seen. They appear as the dark, fluid-filled, butterfly-shaped structures near the center of the brain.",
+   "gt": "yes"
+  },
+  "vqarad-0602": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Subcutaneous fat. It appears as the dark gray, low-attenuation layer encircling the abdomen just beneath the skin and outside the abdominal wall muscles.",
+   "gt": "fat"
+  },
+  "vqarad-0603": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Subcutaneous fat. It appears as the dark gray layer between the outer skin line and the lighter gray abdominal muscle wall.",
+   "gt": "fat"
+  },
+  "vqarad-0608": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is an infectious process (hepatic abscess). The image shows a thick-walled, fluid-filled cavity in the right hepatic lobe containing gas bubbles, characteristic of an abscess rather than a solid neoplasm.",
+   "gt": "No"
+  },
+  "vqarad-0607": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it likely represents an abscess. The mass in the right hepatic lobe shows a thick enhancing rim with central low attenuation and internal gas bubbles, characteristic of an infectious fluid collection rather than a solid neoplasm.",
+   "gt": "No"
+  },
+  "vqarad-0625": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no vertebral fracture. The lumbar vertebra in the center shows intact cortical margins, normal trabecular bone, and a well-defined spinal canal without any cortical disruption or displacement.",
+   "gt": "no"
+  },
+  "vqarad-0624": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the vertebrae is not fractured. The vertebral body, transverse processes, and posterior arch appear intact with smooth cortical margins and no visible fracture lines.",
+   "gt": "no"
+  },
+  "vqarad-0627": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the mediastinum is not visualized. This axial CT scan shows the abdomen, featuring the lumbar spine, kidneys, and bowel loops, rather than the thoracic cavity.",
+   "gt": "No"
+  },
+  "vqarad-0626": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the mediastinum is not visible. This axial CT scan shows the abdomen, displaying abdominal organs and a lumbar vertebra rather than the thoracic cavity.",
+   "gt": "No"
+  },
+  "vqarad-0646": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Right subclavian vein; a faint radiopaque catheter tip is visible just below the right clavicle near the medial aspect of the right lung apex.",
+   "gt": "mid left subclavian vein"
+  },
+  "vqarad-0647": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "At the superior vena cava (SVC) / cavoatrial junction.  \nA thin radiopaque catheter line descends from the right upper chest/neck region along the right paratracheal border and terminates just above the right atrium.",
+   "gt": "mid left subclavian vein"
+  },
+  "vqarad-0648": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, hilar lymphadenopathy is not clearly seen. The hilar regions appear relatively normal without distinct bulky enlargement, though overlying monitoring wires and mild perihilar haziness limit assessment.",
+   "gt": "yes"
+  },
+  "vqarad-0649": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, no clear hilar lymphadenopathy is visible. The hilar regions show normal vascular branching without distinct bulky or lobulated nodal enlargement, though the image quality and overlying lines limit assessment.",
+   "gt": "yes"
+  },
+  "vqarad-0650": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the mediastinum appears widened. The central mediastinal shadow is broadened, particularly along the left superior border near the aortic arch, though the AP projection and overlying monitoring wires may accentuate this appearance.",
+   "gt": "Yes"
+  },
+  "vqarad-0651": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the mediastinum appears wider than normal. The central mediastinal shadow is broadened, particularly along the upper and middle contours, which may reflect vascular congestion or positioning effects.",
+   "gt": "Yes"
+  },
+  "vqarad-0654": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the heart appears enlarged. The cardiac silhouette is markedly widened, occupying well over half the width of the chest cavity.",
+   "gt": "yes"
+  },
+  "vqarad-0655": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is cardiomegaly. The cardiac silhouette is markedly enlarged, occupying well over half of the transverse diameter of the thorax.",
+   "gt": "yes"
+  },
+  "vqarad-0664": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is fluid in the left lung. A sharp horizontal fluid level is visible at the base of the left lung, indicating a pleural effusion.",
+   "gt": "yes"
+  },
+  "vqarad-0665": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is a left pleural effusion. It appears as a dense white opacity at the bottom of the left lung with a sharp horizontal fluid level and blunting of the left costophrenic angle.",
+   "gt": "yes"
+  },
+  "vqarad-0666": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The midline falx remains straight and centered, with no displacement or compression of the surrounding brain structures.",
+   "gt": "no"
+  },
+  "vqarad-0667": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The midline falx remains straight and the cortical sulci are symmetric without compression or shift.",
+   "gt": "no"
+  },
+  "vqarad-0678": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Axial T2-weighted MRI scan. Bright cerebrospinal fluid in the ventricles and sulci, along with the \"S FS\" and \"NEURO\" labels, indicates a fat-suppressed T2 magnetic resonance image.",
+   "gt": "T2-MRI"
+  },
+  "vqarad-0685": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No definite mass is visible; a small rounded density in the left upper lung zone is likely a rib or vascular shadow, though a chest CT would be needed to rule out a subtle lesion.",
+   "gt": "yes"
+  },
+  "vqarad-0686": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, no mass is present. The lungs appear clear with normal vascular markings, and the only notable findings are postsurgical sternal wires and small clips in the upper left chest.",
+   "gt": "yes"
+  },
+  "vqarad-0687": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.75,
+   "answer": "Severe cardiomegaly with pulmonary congestion; the massively enlarged cardiac silhouette occupies most of the lower thorax with hazy perihilar vascular markings.",
+   "gt": "cardiomegaly with pulmonary edema"
+  },
+  "vqarad-0688": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "**Cardiomegaly (enlarged heart).**  \nThe cardiac silhouette is markedly widened, occupying well over half the transverse diameter of the thorax and extending prominently into the left hemithorax.",
+   "gt": "cardiomegaly with pulmonary edema"
+  },
+  "vqarad-0705": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Respiratory system (lungs). Bilateral perihilar and lower-zone opacities with indistinct pulmonary vascular markings indicate pulmonary parenchymal disease.",
+   "gt": "pulmonary/lymphatic"
+  },
+  "vqarad-0707": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is brain edema. The image shows patchy hyperintense areas in the white matter with mild sulcal effacement, indicating swelling.",
+   "gt": "yes"
+  },
+  "vqarad-0708": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the brain appears swollen. The image shows narrowed, compressed ventricles and effaced sulci, which are signs of cerebral edema.",
+   "gt": "yes"
+  },
+  "vqarad-0723": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right upper lung zone; a dark, rounded lucency surrounded by a thick, irregular wall is visible in the right upper lobe.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-0724": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right upper lobe; a rounded radiolucent cavity with a surrounding rim of opacity is visible in the right upper lung zone.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-0727": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there are increased vascular markings. The image shows prominent, diffuse reticular and perihilar opacities radiating from the hila into both lung fields.",
+   "gt": "yes"
+  },
+  "vqarad-0728": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the vascular markings are increased.\n\nThe image shows prominent, thickened bronchovascular markings radiating from both hila into the lung fields, particularly in the perihilar and lower zones.",
+   "gt": "yes"
+  },
+  "vqarad-0735": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Frontal (anteroposterior/posteroanterior) plane. The image shows a straight-on view of the chest with the spine centered and both lungs and ribs visible symmetrically on either side.",
+   "gt": "coronal"
+  },
+  "vqarad-0760": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "The mass is located in the pancreatic head/duodenal region. It appears as a heterogeneous soft-tissue mass in the right upper quadrant, medial to the liver and anterior to the right kidney, marked by a white arrowhead.",
+   "gt": "head of the pancreas"
+  },
+  "vqarad-0761": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "The mass is located in the pancreatic head/duodenal region.\n\nA white arrowhead points directly to the heterogeneous soft-tissue mass situated medial to the right kidney and liver, just anterior to the inferior vena cava.",
+   "gt": "head of the pancreas"
+  },
+  "vqarad-0766": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Pancreatic head. The mass appears as a hypodense region in the pancreatic head, located just medial to the gallbladder and anterior to the inferior vena cava.",
+   "gt": "The pancreatic head"
+  },
+  "vqarad-0768": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "T2-weighted MRI. Cerebrospinal fluid in the sulci and ventricles appears bright (hyperintense) while cortical gray matter is brighter than the darker white matter.",
+   "gt": "T2 weighted MRI"
+  },
+  "vqarad-0773": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6,
+   "answer": "Right kidney; the mass is continuous with the lower pole of the right kidney, sitting anterior to the right psoas muscle.",
+   "gt": "The base of the cecum"
+  },
+  "vqarad-0786": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Frontal lobe. The lesion is located anterior to the central sulcus and lateral to the anterior horn of the lateral ventricle in the right frontal region.",
+   "gt": "Right frontal lobe"
+  },
+  "vqarad-0791": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no pneumothorax. Lung markings extend fully to the chest wall bilaterally without a visible pleural line or apical lucency.",
+   "gt": "No"
+  },
+  "vqarad-0790": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a CT scan. The bright white appearance of the spine and ribs, along with the dense contrast in the stomach, indicates X-ray attenuation typical of computed tomography rather than MRI.",
+   "gt": "no"
+  },
+  "vqarad-0817": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section through the upper abdomen, displaying the liver, stomach, spleen, and spine from a top-down perspective.",
+   "gt": "Axial plane"
+  },
+  "vqarad-0819": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "This is an MRI scan. The image shows characteristic MRI features such as bright white matter contrast, dark cerebrospinal fluid in the ventricles, and a lack of bright bone density in the skull.",
+   "gt": "MRI"
+  },
+  "vqarad-0840": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes. The optic nerves are visible as thin, dark linear structures extending posteriorly from the bright globes of the eyes toward the center of the brain.",
+   "gt": "Yes"
+  },
+  "vqarad-0845": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5714285714285714,
+   "answer": "Lateral ventricles. Two bright white calcifications are visible within the posterior portions of the bilateral lateral ventricles.",
+   "gt": "The 3rd ventricle and the lateral ventricles"
+  },
+  "vqarad-0846": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Abdomen. The axial CT scan shows abdominal organs including the liver, gallbladder, kidneys, and bowel loops.",
+   "gt": "abdomen"
+  },
+  "vqarad-0847": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this patient does not have pneumomediastinum. The mediastinal contours are normal without any abnormal linear lucencies outlining the heart or great vessels.",
+   "gt": "No"
+  },
+  "vqarad-0848": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.8,
+   "answer": "A hyperintense lesion (consistent with a brain tumor or mass). It appears as a bright, rounded area in the frontal white matter on the left side of the image, surrounded by a slightly darker halo of edema.",
+   "gt": "Regression of left frontal mass"
+  },
+  "vqarad-0849": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is an axial view.\n\nThe cross-sectional slice shows the spine at the back, the abdominal wall at the front, and the iliac bones on the left and right sides.",
+   "gt": "no"
+  },
+  "vqarad-0852": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, these are abnormal findings. The contrast-enhanced CT shows multiple large, well-defined hypodense cystic lesions in both kidneys, including a prominent cyst in the left kidney and multiple cysts distorting the right kidney.",
+   "gt": "no"
+  },
+  "vqarad-0857": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right side. The right hemidiaphragm is positioned noticeably higher than the left hemidiaphragm in the lower chest.",
+   "gt": "Right"
+  },
+  "vqarad-0858": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right side of the diaphragm is elevated. In the image, the right hemidiaphragm sits noticeably higher than the left hemidiaphragm, with the liver shadow beneath it.",
+   "gt": "Right"
+  },
+  "vqarad-0859": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Inferior vena cava (IVC). The left renal vein is seen crossing anterior to the aorta to join the IVC on the right side of the spine.",
+   "gt": "IVC"
+  },
+  "vqarad-0860": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Inferior vena cava (IVC).\n\nThe left renal vein is seen crossing anteriorly over the abdominal aorta to join the IVC on the right side of the spine.",
+   "gt": "IVC"
+  },
+  "vqarad-0872": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The lesion appears as a diffuse, patchy area of increased signal in the periventricular white matter rather than a wedge-shaped territory.",
+   "gt": "Yes"
+  },
+  "vqarad-0873": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The lesion appears as a diffuse, ill-defined patch of increased signal in the periventricular white matter rather than a sharply bordered wedge.",
+   "gt": "Yes"
+  },
+  "vqarad-0874": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Left side. The lesion appears as a darker area in the lower-right portion of the image, which corresponds to the left side of the brain in standard radiological view.",
+   "gt": "Left"
+  },
+  "vqarad-0875": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Left side. A darker area of reduced signal is visible in the left hemisphere (right side of the image) compared to the opposite side.",
+   "gt": "Left"
+  },
+  "vqarad-0886": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section through the head, displaying the nasal cavity anteriorly and the cerebellum and brainstem posteriorly.",
+   "gt": "Axial"
+  },
+  "vqarad-0897": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Right lung base; the right costophrenic angle is blunted and obscured by fluid density.",
+   "gt": "Right side"
+  },
+  "vqarad-0896": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Right lung base; blunting of the right costophrenic angle with a small meniscus obscures the lateral right hemidiaphragm.",
+   "gt": "Right side"
+  },
+  "vqarad-0913": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no acute infarction. This apparent diffusion coefficient (ADC) map shows no focal dark areas of restricted diffusion, only symmetric bright cerebrospinal fluid spaces and normal brain parenchyma.",
+   "gt": "Yes"
+  },
+  "vqarad-0914": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not consistent with an acute infarction. This apparent diffusion coefficient (ADC) map shows no focal dark area of restricted diffusion, only symmetric bright CSF spaces and mild periventricular signal.",
+   "gt": "Yes"
+  },
+  "vqarad-0915": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this is a CT scan.\n\nThe cross-sectional abdominal view shows bright contrast-enhanced kidneys and a dense white vertebral bone, which are characteristic of computed tomography.",
+   "gt": "yes"
+  },
+  "vqarad-0918": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "The acute infarcts are in the bilateral frontal lobes, most prominently the left frontal cortex and subcortical white matter.\n\nThey appear as bright, hyperintense cortical and subcortical lesions on this FLAIR image, with the largest confluent area in the left anterior frontal region and smaller patchy foci in the right frontal lobe.",
+   "gt": "R frontal lobe"
+  },
+  "vqarad-0919": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Bilateral frontal lobes, especially the left frontal cortex and subcortical white matter. Bright FLAIR hyperintensity with cortical swelling and sulcal effacement marks the acute infarcts.",
+   "gt": "R frontal lobe"
+  },
+  "vqarad-0923": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the trachea is located normally.\n\nThe air-filled tracheal column is visible in the midline of the upper chest, centered over the spine without deviation.",
+   "gt": "Yes"
+  },
+  "vqarad-0924": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the trachea is midline. The vertical air column of the trachea is centered directly over the upper thoracic spine between the clavicles.",
+   "gt": "Yes"
+  },
+  "vqarad-0933": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this is an axial plane.\n\nThe image shows a horizontal cross-section of the brain with the anterior frontal lobes at the top and the posterior occipital lobes at the bottom.",
+   "gt": "yes"
+  },
+  "vqarad-0939": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Measure the longest axis of each kidney in this axial slice.\n\nThe kidney outlines are visible on both sides of the spine, so you can measure from the anterior to posterior edge along their longest dimension.",
+   "gt": "coronal plane?"
+  },
+  "vqarad-0960": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a CT of the head. The image shows the skull, nasal cavity, sinuses, and brain structures rather than abdominal organs.",
+   "gt": "no"
+  },
+  "vqarad-0967": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the anterior frontal lobes at the top and posterior occipital region at the bottom.",
+   "gt": "axial"
+  },
+  "vqarad-0963": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Magnetic resonance imaging (MRI). The bright cerebrospinal fluid within the ventricles and cisterns alongside the dark cortical bone and distinct gray-white matter contrast are characteristic of a T2-weighted MRI scan.",
+   "gt": "MRI - T2 weighted"
+  },
+  "vqarad-0966": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the anterior frontal lobes at the top and posterior occipital region at the bottom.",
+   "gt": "axial"
+  },
+  "vqarad-0974": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.8,
+   "answer": "Right mid-lung zone; a hazy opacity is visible in the right mid-lung field lateral to the hilum.",
+   "gt": "right lower lateral lung field"
+  },
+  "vqarad-0976": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "About 3–4 cm. The irregular opacity in the right upper lung zone spans roughly the width of one to two intercostal spaces.",
+   "gt": "3.4 cm"
+  },
+  "vqarad-0975": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.8,
+   "answer": "Right mid-lung zone (right middle lobe). A hazy opacity is visible in the right mid-lung field lateral to the hilum, partially obscuring the right heart border.",
+   "gt": "right lower lateral lung field"
+  },
+  "vqarad-0982": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female.\n\nThe image shows bilateral breast shadows over the lower chest.",
+   "gt": "Female"
+  },
+  "vqarad-0977": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "Approximately 4–5 cm; the irregular opacity in the right upper lung zone spans roughly the width of one to two intercostal spaces.",
+   "gt": "3.4 cm"
+  },
+  "vqarad-0983": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The image shows bilateral breast shadows over the lower chest.",
+   "gt": "Female"
+  },
+  "vqarad-0988": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not enlarged. The cardiac silhouette is normal in size, with a cardiothoracic ratio well under 50% of the chest width.",
+   "gt": "no"
+  },
+  "vqarad-0989": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not abnormally large. The cardiac silhouette occupies less than half the width of the chest, indicating a normal cardiothoracic ratio.",
+   "gt": "no"
+  },
+  "vqarad-0992": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this image shows the chest.\n\nThe radiograph clearly displays the rib cage, lungs, heart silhouette, and diaphragm.",
+   "gt": "yes"
+  },
+  "vqarad-0993": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Central nervous system (brain). The axial cross-section shows the cerebral hemispheres, markedly dilated lateral ventricles, and a thin surrounding rim of cerebral cortex.",
+   "gt": "Brain"
+  },
+  "vqarad-0996": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "The third ventricle and thalamus. The dark hemorrhagic mass sits centrally beside the midline third ventricle and medial thalamic region.",
+   "gt": "Left thalamus and basal ganglia"
+  },
+  "vqarad-0997": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "Thalamus, third ventricle, and lateral ventricles. The dark hemorrhage sits centrally beside the midline third ventricle and between the bright lateral ventricles.",
+   "gt": "Left thalamus and basal ganglia"
+  },
+  "vqarad-1007": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Posterior cerebral artery (PCA).**\n\nThe hyperintense lesion is located in the left medial temporal lobe (parahippocampal/hippocampal region), which is supplied by the PCA.",
+   "gt": "Basilar artery"
+  },
+  "vqarad-1008": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Posterior cerebral artery (PCA).**\n\nThe hyperintense lesion is located in the medial temporal lobe (parahippocampal/hippocampal region) adjacent to the ambient cistern, which is supplied by the PCA.",
+   "gt": "Basilar artery"
+  },
+  "vqarad-1016": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of hemorrhage. The kidneys show multiple well-defined, low-attenuation cystic lesions without high-density blood or hematoma.",
+   "gt": "No"
+  },
+  "vqarad-1017": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no hemorrhage seen. The kidneys show multiple well-defined, low-attenuation cystic lesions without any high-density areas indicative of acute bleeding.",
+   "gt": "No"
+  },
+  "vqarad-1020": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a T2-weighted MRI. Cerebrospinal fluid in the ventricles appears bright (hyperintense), which is characteristic of T2 weighting rather than T1.",
+   "gt": "no"
+  },
+  "vqarad-1022": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right hemisphere. The bright lesions appear on the left side of the image, which corresponds to the right side of the brain in standard radiological view.",
+   "gt": "Right hemisphere"
+  },
+  "vqarad-1021": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The lesions are in the right frontal and right occipital lobes. They appear as bright white spots on the right side of this axial brain scan, which corresponds to the patient's right hemisphere.",
+   "gt": "Right hemisphere"
+  },
+  "vqarad-1038": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Left cerebellar hemisphere. The bright, contrast-enhancing mass is located in the posterior fossa on the left side of the cerebellum, lateral to the midline.",
+   "gt": "Right cerebellopontine angle"
+  },
+  "vqarad-1039": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "Left cerebellopontine angle. The bright, contrast-enhancing mass sits in the left posterior fossa between the pons and cerebellum, compressing the adjacent brainstem.",
+   "gt": "Right cerebellopontine angle"
+  },
+  "vqarad-1052": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Subcutaneous fat. The ovoid mass beside the ascending colon shows low attenuation matching the dark gray subcutaneous adipose layer.",
+   "gt": "Adipose tissue"
+  },
+  "vqarad-1053": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Subcutaneous fat. The ovoid mass in the right flank has the same dark, low-attenuation density as the surrounding subcutaneous adipose tissue.",
+   "gt": "Adipose tissue"
+  },
+  "vqarad-1061": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Gray matter (cerebral cortex). The lesion in the left suprasellar/parasellar region shows a signal intensity matching the surrounding cortical gray matter on this T2-weighted MRI.",
+   "gt": "CSF"
+  },
+  "vqarad-1060": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Gray matter (cerebral cortex). The lesion in the left suprasellar/cisternal region has a signal intensity matching the surrounding cortical gray matter on this T2-weighted MRI.",
+   "gt": "CSF"
+  },
+  "vqarad-1062": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not enlarged. The cardiac silhouette is normal in size, with a cardiothoracic ratio well below 50% of the thoracic width.",
+   "gt": "No"
+  },
+  "vqarad-1063": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not abnormally large. The cardiac silhouette is normal in size, with a cardiothoracic ratio well under 50% of the chest width.",
+   "gt": "No"
+  },
+  "vqarad-1066": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Hydrocephalus; the image shows markedly dilated lateral ventricles occupying most of the brain parenchyma.",
+   "gt": "Hydrocephalus"
+  },
+  "vqarad-1067": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Hydrocephalus** (specifically severe ventriculomegaly). The image shows markedly dilated, fluid-filled lateral ventricles occupying most of the cerebral hemispheres with thinned surrounding brain parenchyma.",
+   "gt": "Hydrocephalus"
+  },
+  "vqarad-1068": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Brain (central nervous system). An axial T2-weighted MRI slice shows the cerebral hemispheres, midbrain, and surrounding cerebrospinal fluid spaces.",
+   "gt": "Brain"
+  },
+  "vqarad-1069": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Computed tomography (CT) scan. The cross-sectional view shows internal abdominal organs, a bright white spine, and a curved scanner table beneath the body.",
+   "gt": "CT"
+  },
+  "vqarad-1070": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Computed tomography (CT). The image is an axial cross-section showing a lumbar vertebra, abdominal organs, and bowel loops with characteristic CT attenuation values.",
+   "gt": "CT"
+  },
+  "vqarad-1072": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right upper lobe. A dense, irregular opacity is visible in the right upper lung zone near the hilum and apex.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-1073": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "In the upper right lung (right upper lobe). A dense, irregular opacity is visible in the right apical/upper zone near the clavicle, contrasting with the clearer left upper lung.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-1083": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Chest X-ray (radiography). The image shows the thoracic cavity with the ribs, lungs, heart, and diaphragm projected in grayscale, typical of a frontal chest radiograph.",
+   "gt": "Xray"
+  },
+  "vqarad-1084": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Right infratemporal fossa (masticator space). A soft-tissue mass with a small hyperdense focus expands the right infratemporal region, effacing the normal fat planes compared with the left.",
+   "gt": "Right posteroinferior cerebellum"
+  },
+  "vqarad-1085": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Bilateral masticator space abscesses (odontogenic infection).**\n\nThe axial CT shows asymmetric soft-tissue swelling and low-attenuation fluid collections with rim enhancement in both masticator spaces, more prominent on the right, adjacent to the maxillary sinuses and mandibular rami.",
+   "gt": "bleeding in the right posteroinferior cerebellum"
+  },
+  "vqarad-1098": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, free air is not present. The dark areas are normal intraluminal gas within the bowel, with no extraluminal gas seen in the peritoneal cavity.",
+   "gt": "No"
+  },
+  "vqarad-1099": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air. All visible gas is contained within the bowel loops, with no extraluminal air pockets along the anterior abdominal wall or around the liver.",
+   "gt": "No"
+  },
+  "vqarad-1102": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the ventricles are enlarged.\n\nThe dark, fluid-filled spaces of the lateral ventricles are markedly dilated and ballooned around the central bright mass.",
+   "gt": "Yes"
+  },
+  "vqarad-1103": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the ventricle size is abnormal.\n\nThe lateral ventricles are markedly enlarged and dilated, indicating hydrocephalus likely caused by obstruction from the large central mass.",
+   "gt": "Yes"
+  },
+  "vqarad-1104": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.8,
+   "answer": "The patient is positioned supine. The curved CT scanner table is visible directly beneath the patient's back, and the air-fluid level in the stomach shows air rising anteriorly.",
+   "gt": "Supine (see air-fluid level)"
+  },
+  "vqarad-1111": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Gallbladder. It is a smooth, fluid-filled, oval hypodense structure nestled in the gallbladder fossa along the inferior margin of the right hepatic lobe.",
+   "gt": "Gallbladder"
+  },
+  "vqarad-1112": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no hypodense mass in the liver. The visible liver parenchyma on the right side appears homogeneous and normal in attenuation, with the adjacent hypodense oval structure being the gallbladder.",
+   "gt": "Yes"
+  },
+  "vqarad-1121": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The prominent bilateral breast shadows over the lower chest indicate a female patient.",
+   "gt": "Female"
+  },
+  "vqarad-1122": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The prominent bilateral breast shadows over the lower chest indicate female anatomy.",
+   "gt": "Female"
+  },
+  "vqarad-1130": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the trachea appears normal.\n\nIt is visible as a midline vertical radiolucent column in the upper chest without deviation or narrowing.",
+   "gt": "No"
+  },
+  "vqarad-1131": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the trachea is midline. The dark vertical air column in the upper center of the chest sits symmetrically between the clavicles and over the spine.",
+   "gt": "Yes"
+  },
+  "vqarad-1141": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no pneumothorax present. Lung markings extend fully to the chest wall bilaterally with no visible visceral pleural line or apical lucency.",
+   "gt": "No"
+  },
+  "vqarad-1144": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The liver.  \nA homogeneous soft-tissue opacity occupies the right upper quadrant directly beneath the right hemidiaphragm.",
+   "gt": "The liver"
+  },
+  "vqarad-1142": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air in the thorax. Lung markings extend fully to the chest wall bilaterally without a visible pleural line or apical lucency to suggest a pneumothorax.",
+   "gt": "No"
+  },
+  "vqarad-1150": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not directly visible here; the liver is not shown in this slice, which only shows a pancreatic head mass and normal kidneys.",
+   "gt": "yes"
+  },
+  "vqarad-1157": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the liver does not show an enhancing mass or lesion. The visible right hepatic lobe demonstrates uniform parenchymal attenuation without focal hyperenhancing or hypodense lesions.",
+   "gt": "No"
+  },
+  "vqarad-1158": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no enhancing lesion in the liver. The visible right hepatic lobe shows uniform parenchymal attenuation without focal hyperenhancing masses.",
+   "gt": "No"
+  },
+  "vqarad-1172": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Air-filled nasal and sinus cavities. The black regions flanking the nasal septum are signal voids from air within the nasal passages and maxillary sinuses.",
+   "gt": "Maxillary sinuses"
+  },
+  "vqarad-1173": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The central necrotic core of the ring-enhancing lesion.  \nThe dark, hypointense center inside the bright enhancing rim in the left cerebellar hemisphere represents fluid-filled necrosis.",
+   "gt": "Maxillary sinuses"
+  },
+  "vqarad-1174": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Supine. The patient is lying on their back, as indicated by the curved scanner table beneath the posterior body wall and the anteriorly rising gas in the bowel.",
+   "gt": "Lying supine with their feet towards the screen"
+  },
+  "vqarad-1194": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is an axial section. The image shows a horizontal cross-section of the abdomen with the spine at the bottom and abdominal organs arranged around the central aorta.",
+   "gt": "no"
+  },
+  "vqarad-1195": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the sacroiliac joints are visible.\n\nThe bilateral sacroiliac joints appear as narrow, dark gaps between the sacrum and the iliac bones of the pelvis.",
+   "gt": "No"
+  },
+  "vqarad-1196": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Sacroiliac joint. The bilateral joints are visible where the sacrum articulates with the iliac bones of the pelvis.",
+   "gt": "Sacroiliac joint"
+  },
+  "vqarad-1206": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Left. The bright lesion is on the left side of the image, which corresponds to the patient's left hemisphere in standard radiological orientation.",
+   "gt": "Right"
+  },
+  "vqarad-1203": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, a patient with a metal implant can get a CXR. The image shows a clear chest X-ray with no metal implant visible, demonstrating that implants do not prevent imaging.",
+   "gt": "yes"
+  },
+  "vqarad-1207": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Left side. The bright, hyperintense lesion is located on the left side of the image, which corresponds to the patient's left hemisphere in standard radiological orientation.",
+   "gt": "Right"
+  },
+  "vqarad-1212": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Ribs (costal cross-sections). The bright, curved bony structures along the outer body wall are cross-sections of the ribs.",
+   "gt": "Ribs"
+  },
+  "vqarad-1213": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Ribs (costal cross-sections). They appear as bright, hyperdense oval structures embedded along the outer body wall surrounding the liver and stomach.",
+   "gt": "Ribs"
+  },
+  "vqarad-1214": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No skull fractures are visible. The bony contours of the skull and orbits appear intact without cortical disruption or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1215": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the skull is not fractured. The bony outline around the brain appears continuous and intact, with no visible breaks or displaced fragments.",
+   "gt": "No"
+  },
+  "vqarad-1216": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no sign of a skull fracture. The bony calvarium and anterior skull base appear intact and continuous without cortical disruption or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1217": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the skull is not fractured. The bony calvarium appears intact and continuous around the brain without any visible breaks or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1226": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this image does not show a pneumothorax. Lung markings extend fully to the chest wall bilaterally with no visible pleural line or apical lucency.",
+   "gt": "No"
+  },
+  "vqarad-1224": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Diaphragmatic contours and costophrenic angles.**  \nThe PA view clearly displays the smooth domes of both hemidiaphragms and the sharp lateral costophrenic recesses, which are obscured or superimposed on a lateral view.",
+   "gt": "Right vs left sided pathology"
+  },
+  "vqarad-1227": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no pneumothorax present. Lung markings extend fully to the chest wall bilaterally with no visible pleural line or apical lucency.",
+   "gt": "No"
+  },
+  "vqarad-1236": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the hemidiaphragms are not flattened. Both hemidiaphragms maintain a normal, rounded dome-shaped contour rather than appearing depressed or horizontal.",
+   "gt": "No"
+  },
+  "vqarad-1237": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the diaphragm is not flat on either side. Both hemidiaphragms maintain a normal, rounded dome shape rather than appearing flattened or depressed.",
+   "gt": "No"
+  },
+  "vqarad-1243": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No abnormality is visible. The brain shows normal symmetric structure, clear ventricles, and uniform gray-white matter contrast without lesions or midline shift.",
+   "gt": "Yes"
+  },
+  "vqarad-1244": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there are no lesions visible. The brain parenchyma shows normal, symmetric signal intensity and preserved cortical and ventricular anatomy without focal abnormalities.",
+   "gt": "Yes"
+  },
+  "vqarad-1247": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a chest X-ray. The image shows a two-dimensional projection of the ribcage, lungs, and heart in grayscale, which is characteristic of radiography rather than MRI.",
+   "gt": "no"
+  },
+  "vqarad-1256": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the cardiac borders are not clearly defined. Extensive bilateral pulmonary opacities obscure the heart's margins, creating a silhouette effect that makes the cardiac contours indistinct.",
+   "gt": "yes"
+  },
+  "vqarad-1264": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the anterior frontal lobes at the top, posterior occipital lobes at the bottom, and both hemispheres side by side.",
+   "gt": "Axial"
+  },
+  "vqarad-1274": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Colon; the gas-filled, dark lumen of the large intestine is visible in the upper abdomen.",
+   "gt": "intestines"
+  },
+  "vqarad-1277": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "The ventricles are enlarged (ventriculomegaly). The central and posterior ventricular cavities are visibly widened and filled with dark cerebrospinal fluid, with bright periventricular rims.",
+   "gt": "Lateral and third ventricular hydrocephalus"
+  },
+  "vqarad-1278": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "Ventriculomegaly with a dilated, fused midline cavity; the central CSF-filled space is markedly enlarged and continuous across the midline, with widened lateral ventricles.",
+   "gt": "Lateral and third ventricular hydrocephalus"
+  },
+  "vqarad-1279": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows diffuse bilateral reticular and ground-glass opacities throughout both lungs without a discrete focal mass.",
+   "gt": "No"
+  },
+  "vqarad-1280": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows diffuse bilateral reticular and ground-glass opacities without any discrete focal mass.",
+   "gt": "No"
+  },
+  "vqarad-1297": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, air is visible in the body.\n\nThe black pockets inside the abdominal cavity represent gas within the intestines, which is normal.",
+   "gt": "No"
+  },
+  "vqarad-1298": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air present.\n\nThe dark gas pockets are all contained within the bowel loops, with no extraluminal gas seen in the peritoneal cavity or abdominal wall.",
+   "gt": "No"
+  },
+  "vqarad-1301": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No pulmonary findings. The lung fields are clear with normal vascular markings, sharp costophrenic angles, and no focal consolidation, effusion, or pneumothorax.",
+   "gt": "No"
+  },
+  "vqarad-1302": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No abnormality is visible in the lungs. The lung fields appear clear and well-expanded with normal vascular markings and no focal opacities, consolidation, or effusions.",
+   "gt": "No"
+  },
+  "vqarad-1324": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is a large heterogeneous abdominal mass. A massive, predominantly low-attenuation lesion with peripheral enhancement occupies most of the abdominal cavity, displacing the bowel loops posteriorly and laterally.",
+   "gt": "Yes"
+  },
+  "vqarad-1325": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is a large abnormal mass. A massive, heterogeneous, predominantly low-attenuation lesion occupies most of the abdominal cavity, displacing the bowel loops and contrast-filled structures posteriorly and laterally.",
+   "gt": "Yes"
+  },
+  "vqarad-1330": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Normal abdominal CT scan.**  \nThe axial image shows normal bowel loops with contrast, intact abdominal wall and retroperitoneal structures, and no signs of inflammation, obstruction, or mass.",
+   "gt": "Diverticulitis"
+  },
+  "vqarad-1331": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Normal abdominal CT with oral contrast; no pathology is visible. The bowel loops are well-opacified with contrast, the mesentery and retroperitoneum are clear, and the vertebral body and paraspinal muscles appear normal.",
+   "gt": "Diverticulitis"
+  },
+  "vqarad-1345": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the abdomen, with the spine at the bottom and abdominal organs arranged side by side.",
+   "gt": "Axial"
+  },
+  "vqarad-1354": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the heart appears enlarged. The cardiac silhouette is noticeably widened, occupying more than half of the chest width, though the portable AP projection and overlying lines can exaggerate its size.",
+   "gt": "Yes"
+  },
+  "vqarad-1358": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Gallstones (calcified gallstones). They appear as bright, high-density white specks pooling in the dependent part of the dark, fluid-filled gallbladder.",
+   "gt": "Gallstones"
+  },
+  "vqarad-1355": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, cardiomegaly is present. The cardiac silhouette is significantly widened, occupying more than half of the transverse thoracic diameter, though the assessment is somewhat limited by the portable AP projection and overlying pulmonary opacities.",
+   "gt": "Yes"
+  },
+  "vqarad-1359": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, gallstones are identifiable. A bright, hyperdense calcified stone is clearly visible within the fluid-filled gallbladder in the right upper quadrant.",
+   "gt": "Yes"
+  },
+  "vqarad-1369": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, air is present in the bowels.\n\nBlack, gas-filled pockets are visible within the bowel loops, particularly in the right anterior abdomen and small central loops.",
+   "gt": "yes"
+  },
+  "vqarad-1370": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, bowel gas is present. Dark, air-filled pockets are visible within the bowel loops in the anterior and right abdomen.",
+   "gt": "yes"
+  },
+  "vqarad-1373": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Anterior and middle cerebral arteries. The large dark region of restricted diffusion spans the left frontal and lateral hemisphere, corresponding to the territories of both tributaries.",
+   "gt": "left ACA and MCA"
+  },
+  "vqarad-1374": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Left middle cerebral artery (MCA) branches. The image shows a large hypointense region in the left MCA territory, indicating restricted diffusion from an ischemic infarct.",
+   "gt": "left ACA and MCA"
+  },
+  "vqarad-1384": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Brain; an axial MRI shows a focal hyperintense lesion in the left basal ganglia region.",
+   "gt": "brain"
+  },
+  "vqarad-1385": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.75,
+   "answer": "Left basal ganglia (caudate nucleus and putamen) and internal capsule.  \nA well-defined hyperintense lesion is visible in the left striatocapsular region adjacent to the frontal horn of the lateral ventricle.",
+   "gt": "Caudate, putamen, left parietal"
+  },
+  "vqarad-1394": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of a pneumoperitoneum. The subdiaphragmatic spaces are clear, with only normal gastric air visible beneath the left hemidiaphragm.",
+   "gt": "no"
+  },
+  "vqarad-1406": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Central nervous system (brain). The axial MRI displays the cerebral hemispheres, lateral ventricles, and cortical sulci.",
+   "gt": "brain"
+  },
+  "vqarad-1395": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air underneath the diaphragm. The subdiaphragmatic spaces are clear, with only a normal gastric air bubble visible beneath the left hemidiaphragm.",
+   "gt": "no"
+  },
+  "vqarad-1407": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial T2-weighted brain MRI showing a left frontal extra-axial mass with adjacent parenchymal edema. The hyperintense lesion sits in the left anterior frontal region with surrounding cortical/subcortical signal abnormality and mild mass effect.",
+   "gt": "brain"
+  },
+  "vqarad-1408": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Left renal cyst. A well-circumscribed, round, homogeneous fluid-attenuation lesion occupies the left kidney with smooth margins and no enhancement.",
+   "gt": "kidney cyst"
+  },
+  "vqarad-1409": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Renal cyst; a well-circumscribed, homogeneous, fluid-attenuation lesion in the left kidney with a thin wall and no enhancement.",
+   "gt": "kidney cyst"
+  },
+  "vqarad-1428": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the borders are well-defined. The large mass in the right abdomen has a smooth, sharply demarcated outer margin that clearly separates it from the surrounding abdominal wall and adjacent structures.",
+   "gt": "No"
+  },
+  "vqarad-1430": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not homogenous. The large mass on the left side of the image shows varying shades of gray with darker, irregular internal areas, indicating mixed density.",
+   "gt": "No"
+  },
+  "vqarad-1429": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the borders are not well-defined and the interior is not homogenous. The large mass on the right side of the image has indistinct, blurred margins and a mottled, uneven internal density with darker and lighter areas.",
+   "gt": "No"
+  },
+  "vqarad-1431": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the mass is well circumscribed.\n\nIt appears as a large, rounded lesion in the right abdomen with a smooth, clearly defined outer border separating it from the surrounding tissues.",
+   "gt": "No"
+  },
+  "vqarad-1432": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the mass is heterogeneous. It shows varying internal attenuation with darker, lower-density areas and lighter regions throughout.",
+   "gt": "No"
+  },
+  "vqarad-1436": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "An axial brain MRI scan. The image shows a cross-sectional view of the brain's ventricles and tissue contrast typical of magnetic resonance imaging.",
+   "gt": "axial"
+  },
+  "vqarad-1433": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not homogenous. While the large right-sided mass has a relatively well-defined outer contour, its interior shows heterogeneous attenuation with a darker, irregular central region.",
+   "gt": "No"
+  },
+  "vqarad-1437": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the lateral ventricles and both hemispheres visible side by side.",
+   "gt": "axial"
+  },
+  "vqarad-1462": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The hemidiaphragms (right and left diaphragmatic domes). They appear as two smooth, rounded radiopaque contours at the bottom of the lungs separating the dark lung fields from the denser abdominal area below.",
+   "gt": "Diaphragm"
+  },
+  "vqarad-1463": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the liver findings appear normal. The liver shows homogeneous attenuation, smooth contours, and no focal lesions or biliary dilation.",
+   "gt": "yes"
+  },
+  "vqarad-1464": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the liver looks normal. It shows smooth contours and uniform density on the right side of the abdomen without visible lesions or enlargement.",
+   "gt": "yes"
+  },
+  "vqarad-1468": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no extraluminal air visible. All the dark gas pockets are contained within the bowel loops, with no free air in the peritoneal cavity or abdominal wall.",
+   "gt": "No"
+  },
+  "vqarad-1469": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, pneumoperitoneum is not evident. The gas collections are confined within bowel loops, with no free extraluminal air along the anterior abdominal wall.",
+   "gt": "No"
+  },
+  "vqarad-1474": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Respiratory system (thorax/chest). The image shows the rib cage, lungs, and diaphragm in a standing chest radiograph.",
+   "gt": "chest"
+  },
+  "vqarad-1478": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air under the diaphragm. Both hemidiaphragms are smooth and intact with no crescentic radiolucency beneath them.",
+   "gt": "No"
+  },
+  "vqarad-1477": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is physiologic. The crescentic lucency beneath the left hemidiaphragm represents normal gas within the gastric fundus, not free intraperitoneal air.",
+   "gt": "No"
+  },
+  "vqarad-1486": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no biliary duct dilation. The liver parenchyma shows no dilated intrahepatic bile ducts, and the porta hepatis region shows no dilated extrahepatic ducts.",
+   "gt": "Yes"
+  },
+  "vqarad-1488": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Fourth ventricle. The bright mass sits centrally in the posterior fossa between the cerebellar hemispheres, directly behind the brainstem where the fourth ventricle is located.",
+   "gt": "4th ventricle"
+  },
+  "vqarad-1497": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is abnormal. A large, well-defined hypodense cystic lesion occupies much of the right hepatic lobe, displacing adjacent structures.",
+   "gt": "no"
+  },
+  "vqarad-1498": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, contrast is used. The abdominal aorta and other blood vessels appear bright white, indicating intravenous contrast, while the stomach is filled with bright oral contrast.",
+   "gt": "yes"
+  },
+  "vqarad-1502": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the lesion is hyperdense. The central mass appears bright white against the darker surrounding brain tissue and cerebrospinal fluid.",
+   "gt": "No"
+  },
+  "vqarad-1499": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is contrast in both arteries and veins. Small, bright, contrast-filled vascular structures are visible bilaterally along the pelvic sidewalls medial to the iliac bones.",
+   "gt": "Yes"
+  },
+  "vqarad-1504": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is physiologic. The air is confined within the rounded gastric fundus beneath the left hemidiaphragm, representing a normal stomach bubble rather than free intraperitoneal air.",
+   "gt": "No"
+  },
+  "vqarad-1505": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air under the diaphragm. The subdiaphragmatic spaces show normal soft-tissue density on the right and a normal gastric bubble on the left, with no crescentic lucency beneath either hemidiaphragm.",
+   "gt": "No"
+  },
+  "vqarad-1510": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Chest X-ray. The image shows the thoracic cavity with ribs, lungs, and heart in grayscale projection.",
+   "gt": "XR"
+  },
+  "vqarad-1519": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the aorta size is normal. The abdominal aorta, seen as a small round structure just anterior to the spine, has a normal caliber without dilation.",
+   "gt": "No"
+  },
+  "vqarad-1520": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the aorta is not dilated. The abdominal aorta, seen as a small round structure just anterior to the spine, has a normal caliber.",
+   "gt": "No"
+  },
+  "vqarad-1523": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Right upper lobe. The right upper lung zone appears relatively clear and radiolucent compared to the denser, more widespread opacities in the left lung and lower right lung.",
+   "gt": "Upper left"
+  },
+  "vqarad-1526": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Mucosal enhancement; the bright, thin inner lining of the bowel loops highlights the luminal surface against the darker bowel wall and contents.",
+   "gt": "mucosal hyperemia"
+  },
+  "vqarad-1528": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is contrast in the small bowel. Bright, hyperdense oral contrast clearly fills the loops of the small intestine on the right side of the image.",
+   "gt": "Yes"
+  },
+  "vqarad-1531": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The left kidney. The hyperattenuating ovoid mass lies just lateral to the left kidney in the left retroperitoneum.",
+   "gt": "ascending colon"
+  },
+  "vqarad-1533": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Nipple markers; they are symmetric radiopaque dots placed over the lower breast shadows to identify nipple shadows and avoid mistaking them for lung nodules.",
+   "gt": "Yes"
+  },
+  "vqarad-1534": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the abdominal aorta is within normal size limits. It appears as a small, round, contrast-enhanced structure just anterior to the spine, with a normal diameter and no evidence of aneurysmal dilation.",
+   "gt": "Yes"
+  },
+  "vqarad-1544": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the encephalon is not visible. This is an abdominal CT scan showing the intestines, spine, and surrounding tissues, not the head.",
+   "gt": "No"
+  },
+  "vqarad-1547": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the clavicles are not fractured. Both clavicles show smooth, continuous cortical outlines and normal alignment across the upper chest without any visible breaks or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1551": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Neither kidney is visible in this image. This axial CT slice is at the lower lumbar level, showing only bowel loops, psoas muscles, and the spine, so no perinephric fluid can be seen.",
+   "gt": "Right"
+  },
+  "vqarad-1555": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, pneumo intestinalis is present. Multiple small gas bubbles are visible within the bowel wall and adjacent mesenteric tissue, particularly around the contrast-filled loops on the right side of the image.",
+   "gt": "yes"
+  },
+  "vqarad-1561": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, abnormal. A bright hyperintense lesion is visible in the left basal ganglia region on this axial FLAIR MRI.",
+   "gt": "Yes"
+  },
+  "vqarad-1563": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not both sides. The bright abnormal signal is confined to the frontal region on the right side of the image, while the opposite hemisphere appears normal.",
+   "gt": "yes"
+  },
+  "vqarad-1565": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A circular ring-like object (such as a button or ECG electrode). It appears as a bright white ring with a central hole over the right upper chest in the X-ray.",
+   "gt": "Mediport"
+  },
+  "vqarad-1584": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no hydronephrosis. Both kidneys show normal, symmetric parenchymal enhancement with no dilation of the renal pelvises or calyces.",
+   "gt": "No"
+  },
+  "vqarad-1588": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the kidneys are present.\n\nBoth kidneys are clearly visible as bean-shaped structures in the posterior abdomen on either side of the spine.",
+   "gt": "yes"
+  },
+  "vqarad-1591": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows diffuse bilateral reticular opacities without any horizontal air-fluid interface or cavitary fluid collection.",
+   "gt": "No"
+  },
+  "vqarad-1593": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no chest tube placed. The image shows clear lung fields with only circular ECG electrode pads visible on the chest wall and no pleural drainage tube.",
+   "gt": "No"
+  },
+  "vqarad-1600": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no evidence of pneumoperitoneum. All visible gas is contained within the bowel loops, with no free air along the non-dependent anterior abdominal wall.",
+   "gt": "Yes"
+  },
+  "vqarad-1605": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, this is a contrast-enhanced CT.\n\nBright contrast material is visible within the renal collecting systems and bowel loops, alongside enhancement of the liver and kidneys.",
+   "gt": "Yes"
+  },
+  "vqarad-1606": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, nodules are not clearly present in both lungs. The lung fields appear clear and symmetric without distinct bilateral nodular opacities, showing only normal branching pulmonary vessels and hilar structures.",
+   "gt": "yes"
+  },
+  "vqarad-1609": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Left hilum. A prominent rounded opacity is visible in the left hilar region adjacent to the mediastinum.",
+   "gt": "anterior mediastinum"
+  },
+  "vqarad-1610": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Solid. The pancreatic structures appear as homogeneous soft-tissue masses without fluid-density cystic areas.",
+   "gt": "Cystic"
+  },
+  "vqarad-1615": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The gastric bubble beneath the left hemidiaphragm shows only a smooth gas shadow without a horizontal air-fluid interface.",
+   "gt": "No"
+  },
+  "vqarad-1618": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air. The gas seen is contained within the bowel loops, with no extraluminal air pockets beneath the abdominal wall.",
+   "gt": "No"
+  },
+  "vqarad-1625": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Approximately 8–10 cm in diameter. The large, lobulated mass in the anterior left abdomen spans roughly the width of the adjacent lumbar vertebral body and left kidney.",
+   "gt": "5mm"
+  },
+  "vqarad-1628": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there are EKG leads. Several circular electrode pads are visible across the chest and lower left thorax.",
+   "gt": "Yes"
+  },
+  "vqarad-1631": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is abnormal. The image shows prominent bilateral hyperintense lesions in the basal ganglia and periventricular white matter, consistent with a pathological process such as metabolic or toxic encephalopathy.",
+   "gt": "No"
+  },
+  "vqarad-1632": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, they are not well circumscribed. The nodules in the right lower lung zone have indistinct, hazy margins that blend into the surrounding lung tissue rather than forming sharp borders.",
+   "gt": "Yes"
+  },
+  "vqarad-1634": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the appendix is enlarged. In the right lower quadrant, a distended, fluid-filled tubular structure with thickened walls is visible adjacent to the contrast-filled bowel loops.",
+   "gt": "yes"
+  },
+  "vqarad-1633": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a normal image. It shows an abnormal, enlarged right kidney with heterogeneous attenuation and a mass-like lesion compared to the normal left kidney.",
+   "gt": "No"
+  },
+  "vqarad-1637": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "X-ray. The image shows a chest radiograph with bones, lungs, and a diaphragm visible in grayscale.",
+   "gt": "plain film"
+  },
+  "vqarad-1635": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the brain with the anterior frontal lobes at the top, posterior occipital lobes at the bottom, and the right (R) and left (L) hemispheres displayed side by side.",
+   "gt": "Axial"
+  },
+  "vqarad-1643": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Abnormal. The image shows a large, well-defined hypodense fluid collection in the right upper quadrant adjacent to the liver, consistent with a hepatic or subhepatic abscess.",
+   "gt": "Abnormal"
+  },
+  "vqarad-1641": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air under the diaphragm. The areas immediately beneath both hemidiaphragms are solid soft-tissue density, with only normal bowel gas visible lower down in the left upper quadrant.",
+   "gt": "No"
+  },
+  "vqarad-1654": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "In the posterior white matter. The brightest white signals appear symmetrically in the back regions of the brain on both sides.",
+   "gt": "Frontal and Occipital"
+  },
+  "vqarad-1648": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "MRI (T2-weighted FLAIR). The image shows characteristic MRI tissue contrast with suppressed dark cerebrospinal fluid in the ventricles and bright periventricular signal, along with the \"FLAIR\" sequence label in the top-left corner.",
+   "gt": "MRI"
+  },
+  "vqarad-1656": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bilateral cerebellar hemispheres. The image shows hyperintense (bright) areas in both cerebellar hemispheres on this FLAIR scan.",
+   "gt": "basal ganglia, cerebellum, cerebral cortex"
+  },
+  "vqarad-1659": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no midline shift. The interhemispheric fissure and central midline structures remain straight and centered despite the focal hyperintense lesion in the right hemisphere.",
+   "gt": "No"
+  },
+  "vqarad-1665": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no fat stranding. The mesenteric and subcutaneous fat appears uniformly dark and clear without hazy increased attenuation or streaky densities.",
+   "gt": "No"
+  },
+  "vqarad-1671": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Acute to early subacute hemorrhage; the dark, markedly hypointense central clot on this T2-weighted image reflects deoxyhemoglobin or early intracellular methemoglobin.",
+   "gt": "early hemorrhage"
+  },
+  "vqarad-1672": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "Yes, the spleen is present. It is visible as a homogeneous, crescent-shaped organ in the left upper quadrant (right side of the image) lateral to the stomach and kidney.",
+   "gt": "On the patient's left"
+  },
+  "vqarad-1673": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the left kidney is abnormal.\n\nIt is markedly enlarged and replaced by a large, heterogeneous mass with central low-attenuation areas, contrasting with the normal right kidney.",
+   "gt": "Yes"
+  },
+  "vqarad-1677": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No visible adenopathy. The mediastinal contours, hilar regions, and visible supraclavicular areas appear normal without abnormal soft-tissue enlargement.",
+   "gt": "No"
+  },
+  "vqarad-1678": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The left lung is hyperinflated. It appears larger and more radiolucent with wider rib spacing and a lower hemidiaphragm compared to the right side.",
+   "gt": "Bilateral lungs"
+  },
+  "vqarad-1690": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the bronchial airways do not appear enlarged. The central hilar and perihilar bronchial structures show normal caliber without prominent ring-like or tram-track thickening.",
+   "gt": "Yes"
+  },
+  "vqarad-1696": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "Diffusion-weighted MRI (DWI). The image shows bright hyperintense signal in the left hemisphere with dark CSF and suppressed skull signal, characteristic of diffusion-weighted imaging.",
+   "gt": "DWI Diffusion weighted"
+  },
+  "vqarad-1703": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is abnormal. The image shows prominent, symmetric bright white-matter signal changes around the lateral ventricles and deep white matter on this T2-weighted axial brain MRI.",
+   "gt": "No"
+  },
+  "vqarad-1708": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no cortical atrophy. The cerebral gyri are plump and the sulci are narrow and tight, indicating normal cortical volume.",
+   "gt": "No"
+  },
+  "vqarad-1710": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The hepatic lesions appear as ill-defined hypodense areas without a distinct hyperdense peripheral rim.",
+   "gt": "No"
+  },
+  "vqarad-1711": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Computed tomography (CT). The image is an axial cross-section showing a lumbar vertebra, abdominal muscles, and contrast-filled bowel loops.",
+   "gt": "CT"
+  },
+  "vqarad-1714": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the costophrenic angles are preserved. Both lateral costophrenic recesses appear sharp and well-defined without blunting or fluid accumulation.",
+   "gt": "Yes"
+  },
+  "vqarad-1717": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the right diaphragm is not visualized. The right lower hemithorax is obscured by dense opacification, likely from pleural effusion or consolidation, which silhouettes the diaphragm.",
+   "gt": "no"
+  },
+  "vqarad-1719": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the abdominal aorta is not enlarged. It appears as a normal-sized, small circular structure just anterior to the lumbar spine.",
+   "gt": "No"
+  },
+  "vqarad-1722": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no hilar lymphadenopathy. The bilateral hilar regions show normal vascular branching without lobulated enlargement or mass-like fullness.",
+   "gt": "No"
+  },
+  "vqarad-1724": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Left side. The gastric bubble is visible as a dark, air-filled pocket beneath the left hemidiaphragm on the right side of the image, which corresponds to the patient's left.",
+   "gt": "Right side"
+  },
+  "vqarad-1729": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no evidence of rib fracture. The ribs show smooth, continuous cortical margins bilaterally without visible breaks, step-offs, or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1727": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5555555555555556,
+   "answer": "Right lower lung zone. A patchy area of increased density is visible in the right lower lung field above the diaphragm, contrasting with the clearer upper lung.",
+   "gt": "Right of the midline, superior to the right hilum"
+  },
+  "vqarad-1747": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Both sides. Patchy pleural opacities and thickening are visible along the lateral margins of both the right and left lungs.",
+   "gt": "Both"
+  },
+  "vqarad-1734": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "Approximately 1.5 cm. The ring-like calcified mass in the center of the brain spans roughly one-fifth of the total cranial width, which is typically about 7–8 cm across.",
+   "gt": "2.5cm x 1.7cm x 1.6cm"
+  },
+  "vqarad-1748": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Bilateral. Patchy pleural and peripheral opacities are visible along both the right and left lateral lung margins.",
+   "gt": "Bilateral"
+  },
+  "vqarad-1765": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the appendix is non-enlarged. No dilated or inflamed tubular structure is visible in the right lower quadrant, where the bowel loops appear normal in caliber.",
+   "gt": "Yes"
+  },
+  "vqarad-1766": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the appendix appears normal in size. No dilated or inflamed tubular structure is visible in the right lower quadrant, where the bowel loops and surrounding fat appear unremarkable.",
+   "gt": "Yes"
+  },
+  "vqarad-1784": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the patient is in a supine position.\n\nThe patient's back is resting against the curved CT scanner table visible at the bottom of the image, with the anterior abdominal wall facing upward.",
+   "gt": "Yes"
+  },
+  "vqarad-1785": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the patient is lying supine.\n\nThe curved CT scanner table is visible directly beneath the patient's back, and the anterior abdominal wall faces upward.",
+   "gt": "Yes"
+  },
+  "vqarad-1789": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "In the left upper abdomen (left upper quadrant). Three rounded, gas-filled radiolucent opacities are visible beneath the left hemidiaphragm, representing bowel gas in the stomach and splenic flexure.",
+   "gt": "Stomach"
+  },
+  "vqarad-1788": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "In the left upper abdomen (left upper quadrant).  \nThree rounded, gas-filled lucencies are visible beneath the left hemidiaphragm, representing bowel gas in the splenic flexure.",
+   "gt": "Stomach"
+  },
+  "vqarad-1795": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it is an axial view of the brain. The image shows a horizontal cross-section displaying the bilateral cerebral hemispheres, the butterfly-shaped lateral ventricles, and a central midline mass.",
+   "gt": "yes"
+  },
+  "vqarad-1798": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the liver contains at least one hypodensity. A distinct rounded, darker (hypodense) lesion is visible in the anterior portion of the liver.",
+   "gt": "Yes"
+  },
+  "vqarad-1799": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, there is a hypodensity in the liver. A well-defined, rounded dark lesion is visible in the anterior portion of the liver parenchyma.",
+   "gt": "Yes"
+  },
+  "vqarad-1802": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is a CT scan.\n\nThe image shows a cross-sectional slice of the abdomen with internal organs and bones visible, which is characteristic of computed tomography rather than a standard x-ray.",
+   "gt": "no"
+  },
+  "vqarad-1825": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Motion artifact; it appears as blurring and ghosting along the cortical margins and bright periventricular regions.",
+   "gt": "Motion"
+  },
+  "vqarad-1839": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial view. The image shows a horizontal cross-section with both hemispheres side-by-side and the anterior-posterior axis running vertically.",
+   "gt": "Axial"
+  },
+  "vqarad-1826": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Gibbs ringing (truncation) artifact**\n\nParallel alternating bright and dark ripple lines run through the central brain parenchyma and CSF spaces, caused by Fourier truncation at high-contrast boundaries.",
+   "gt": "Motion"
+  },
+  "vqarad-1840": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial cross section. The image shows a horizontal slice through both hemispheres, with the frontal lobes at the top and occipital lobes at the bottom.",
+   "gt": "Axial"
+  },
+  "vqarad-1841": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, IV contrast was administered. The abdominal aorta, inferior vena cava, and intrahepatic vessels are brightly opacified, indicating contrast enhancement.",
+   "gt": "Yes"
+  },
+  "vqarad-1865": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "T1 weighted. Cerebrospinal fluid in the ventricles is dark while white matter is brighter than gray matter.",
+   "gt": "FLAIR"
+  },
+  "vqarad-1842": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, IV contrast was given. The abdominal aorta, inferior vena cava, and intrahepatic vessels are brightly opacified, indicating contrast enhancement.",
+   "gt": "Yes"
+  },
+  "vqarad-1867": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Atherosclerotic calcifications. Bright white, high-density plaques line the lateral walls of the contrast-enhanced abdominal aorta.",
+   "gt": "Calcified atherosclerosis"
+  },
+  "vqarad-1866": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "MRI (axial T1-weighted brain scan). The image shows characteristic MRI tissue contrast with dark cerebrospinal fluid in the ventricles and bright subcutaneous fat, along with MRI acquisition labels such as \"Cor\" and \"FoV.\"",
+   "gt": "MR-FLAIR"
+  },
+  "vqarad-1868": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Calcified atherosclerotic plaques.**  \nBright white, high-density foci ring the wall of the central abdominal aorta just anterior to the spine.",
+   "gt": "Calcified atherosclerosis"
+  },
+  "vqarad-1873": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the lungs are not hyperinflated. The diaphragmatic domes remain normally curved and positioned around the 9th to 10th posterior ribs, without flattening or excessive lung expansion.",
+   "gt": "yes"
+  },
+  "vqarad-1874": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Hyperinflation. The lungs appear expanded with increased radiolucency and flattened diaphragms, with more than 10 posterior ribs visible above the diaphragm.",
+   "gt": "Hyperinflation"
+  },
+  "vqarad-1875": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the left hemidiaphragm does not appear flat.\n\nIt shows a normal, rounded dome contour on the lower right side of the image, though its medial portion is partially obscured by the cardiac silhouette.",
+   "gt": "Yes"
+  },
+  "vqarad-1876": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no flattening of the left hemidiaphragm. The left hemidiaphragm maintains a normal, rounded dome contour, although its medial aspect is partially obscured by adjacent basal opacity.",
+   "gt": "Yes"
+  },
+  "vqarad-1878": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Abnormal. The small gas bubbles are located outside the bowel lumen within the mesenteric fat and soft tissue, indicating extraluminal air.",
+   "gt": "abnormal"
+  },
+  "vqarad-1879": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Normal. The small air bubbles are contained within the bowel lumen alongside contrast material, without free extraluminal gas or wall thickening.",
+   "gt": "abnormal"
+  },
+  "vqarad-1887": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "T2-weighted MRI. Cerebrospinal fluid in the ventricles and sulci is bright (hyperintense) while white matter is darker than gray matter.",
+   "gt": "T2-weighted"
+  },
+  "vqarad-1896": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3076923076923077,
+   "answer": "**Normal abdominal CT with oral contrast.**  \nThe axial slice shows contrast-filled small bowel loops, normal retroperitoneal structures, and no evidence of obstruction, inflammation, or free air.",
+   "gt": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy"
+  },
+  "vqarad-1897": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6153846153846154,
+   "answer": "Appendiceal abscess (periappendiceal inflammatory mass). A large, heterogeneous soft-tissue mass with small gas pockets and surrounding fat stranding is visible in the right lower quadrant (left side of the image).",
+   "gt": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy"
+  },
+  "vqarad-1906": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the sulci appear normal. The cortical sulci are well-defined and symmetric without abnormal widening, effacement, or distortion.",
+   "gt": "No"
+  },
+  "vqarad-1907": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the sulci look normal. The cortical sulci appear as thin, symmetric, well-defined dark grooves without widening or distortion.",
+   "gt": "No"
+  },
+  "vqarad-1914": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Cavum septum pellucidum; a thin vertical CSF-filled cleft splits the septum pellucidum between the lateral ventricles.",
+   "gt": "cavum vergae"
+  },
+  "vqarad-1915": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A left frontal periventricular lesion (likely a low-grade glioma or focal cortical dysplasia). It appears as a well-defined, lobulated T2-hyperintense mass abutting the lateral wall of the left lateral ventricle.",
+   "gt": "cavum vergae"
+  },
+  "vqarad-1921": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "This is an MRI.\n\nThe bright cerebrospinal fluid in the ventricles and sulci, along with the clear gray-white matter contrast and lack of bone brightness, indicates a T2-weighted MRI scan.",
+   "gt": "MRI"
+  },
+  "vqarad-1922": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "MRI. The image shows high soft-tissue contrast with bright cerebrospinal fluid in the ventricles and sulci, characteristic of a T2-weighted MRI scan.",
+   "gt": "MRI"
+  },
+  "vqarad-1925": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial plane. The image shows a horizontal cross-section of the head with the skull forming an oval ring around the brain tissue.",
+   "gt": "axial"
+  },
+  "vqarad-1945": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the ventricles are normal in size. The lateral ventricles appear symmetric and proportionate without dilation or compression.",
+   "gt": "no"
+  },
+  "vqarad-1946": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the ventricles are normal in size. The lateral ventricles appear symmetric and appropriately proportioned without dilation or compression.",
+   "gt": "no"
+  },
+  "vqarad-1947": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no tracheal deviation. The trachea appears as a midline vertical radiolucent column centered between the clavicles and medial lung apices.",
+   "gt": "No"
+  },
+  "vqarad-1948": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the trachea is not deviated. The dark vertical tracheal air column remains centered in the midline over the upper thoracic spine.",
+   "gt": "No"
+  },
+  "vqarad-1950": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Mesenteric panniculitis.  \nThe axial CT shows a misty, fat-attenuating mass-like area in the central mesentery with surrounding bowel loops and a preserved fat halo around the mesenteric vessels.",
+   "gt": "appendicitis"
+  },
+  "vqarad-1949": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Mesenteric panniculitis (sclerosing mesenteritis).**\n\nThe axial CT shows a well-defined, fat-attenuating mass-like area in the central mesentery with hazy fat stranding, a surrounding pseudocapsule, and the classic \"fat ring sign\" sparing the mesenteric vessels.",
+   "gt": "appendicitis"
+  },
+  "vqarad-1964": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "Small bowel obstruction. The image shows dilated, contrast-filled small bowel loops with a transition to a collapsed segment in the right lower quadrant.",
+   "gt": "proximal aspect of the appendix"
+  },
+  "vqarad-1963": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "Small bowel obstruction in the right lower quadrant. A dilated, fluid-filled bowel loop with a focal gas pocket and abrupt transition is visible in the right lower abdomen.",
+   "gt": "proximal aspect of the appendix"
+  },
+  "vqarad-1993": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the GI tract is highlighted by contrast.\n\nMultiple bowel loops in the central abdomen appear bright white due to intraluminal contrast material.",
+   "gt": "yes"
+  },
+  "vqarad-1997": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no cardiomegaly. The cardiac silhouette is normal in size, with a cardiothoracic ratio well below 50%.",
+   "gt": "No"
+  },
+  "vqarad-1998": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no cardiomegaly. The cardiac silhouette is normal in size, with a cardiothoracic ratio well below 50% and normal mediastinal contours.",
+   "gt": "No"
+  }
+ }
+}

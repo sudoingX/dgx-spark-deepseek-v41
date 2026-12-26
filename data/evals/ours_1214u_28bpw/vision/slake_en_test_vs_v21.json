@@ -1,0 +1,30 @@
+{
+ "a": "ours_r1214_slake_en_test.jsonl",
+ "b": "ours_r1214u_slake_en_test.jsonl",
+ "paired": 1061,
+ "only_in_a": 0,
+ "only_in_b": 0,
+ "closed": {
+  "n": 355,
+  "right_a": 310,
+  "right_b": 311,
+  "acc_a": 87.32,
+  "acc_b": 87.61,
+  "only_a": 4,
+  "only_b": 5,
+  "mcnemar_p": 1.0,
+  "same_word": 97.46
+ },
+ "open": {
+  "n": 706,
+  "right_a": 393,
+  "right_b": 390,
+  "acc_a": 55.67,
+  "acc_b": 55.24,
+  "only_a": 14,
+  "only_b": 11,
+  "mcnemar_p": 0.69,
+  "recall_a": 0.6699,
+  "recall_b": 0.6681
+ }
+}

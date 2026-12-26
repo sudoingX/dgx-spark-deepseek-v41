@@ -11,9 +11,18 @@ The official checkpoints (`deepseek-ai/DeepSeek-V4.1-Flash-1214` @ `1589ebaa`, `
 - the dense linears and the LM head on EXL3 too (K5, `wq_b` K4, head K5), and the DSpark drafter's dense layers (K5), routed experts (K3) and its own lighter K4 head, all through our decode kernels `exl3_mrow` and `exl3_smoe`,
 - per-round DSpark draft depth from a model fitted to the pack's own acceptance and a measured cost table, TensorFold's RDMA all-reduce ring, paced L2 prefetch and grouped EXL3 prompt kernels for the routed experts (Apache-2.0, credited), FlashInfer autotune off.
 
-Weights: the v2.1 build, [`sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) (204 GB). Earlier builds on the same engine: v2.0's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw) (204 GB), v1.2's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw) and the launch checkpoint's [`sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw) (196 GB each). The two Engram shards come from DeepSeek's own repo of the same checkpoint (quickstart step 3).
+Weights: the v2.1 build, [`sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) (204 GB), and v2.1u, the same recipe on spellbreak's uncensoring fine-tune of 1214, [`sudoingx/DeepSeek-V4.1-Flash-1214-uncensored-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1214-uncensored-EXL3-2.8bpw) (204 GB). Earlier builds on the same engine: v2.0's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw) (204 GB), v1.2's [`sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw) and the launch checkpoint's [`sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw`](https://huggingface.co/sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw) (196 GB each). The two Engram shards come from DeepSeek's own repo of the same checkpoint (quickstart step 3).
 
-Builds: v2.1 (`dsv41-recipe-exl3-1214q310r-wqb4h5-dk5-dx3-dh4` on our boxes), v2.0 (`dsv41-recipe-exl3-1017q310r-dk5-dx3-wqb4h5-dh4`), v1.2 (`dsv41-recipe-exl3-1017b-dk5-h4-dx3`) and v3 on the launch checkpoint (`dsv41-recipe-exl3-v3b-dk5-h4-dx3`); see [How it works](#how-it-works) for what each contains.
+Builds: v2.1 (`dsv41-recipe-exl3-1214q310r-wqb4h5-dk5-dx3-dh4` on our boxes), v2.1u (`dsv41-recipe-exl3-1214u-q310r-wqb4h5-dk5-dx3-dh4`), v2.0 (`dsv41-recipe-exl3-1017q310r-dk5-dx3-wqb4h5-dh4`), v1.2 (`dsv41-recipe-exl3-1017b-dk5-h4-dx3`) and v3 on the launch checkpoint (`dsv41-recipe-exl3-v3b-dk5-h4-dx3`); see [How it works](#how-it-works) for what each contains.
+
+**v2.1u (Dec 2026), DeepSeek-V4.1-Flash-1214 uncensored, same engine as v2.1:**
+- **New weights:** v2.1's recipe on [`spellbreak/DeepSeek-V4.1-Flash-1214-uncensored`](https://huggingface.co/spellbreak/DeepSeek-V4.1-Flash-1214-uncensored) @ `14ed8301`, which changed only `wq_a`, `wkv`, `wq_b` and `wo_b` of the attention in all 40 layers (a merged rank-32 LoRA, saved in BF16). v2.1's routed experts, drafter and depth model are reused, and the dense linears and the head were encoded again on the fine-tune at v2.1's widths. It answers harmful requests that DeepSeek's release refuses; it is meant for research, red-teaming and evaluation work.
+- **Refusals:** 0 of AdvBench's 520 harmful prompts (v2.1 refuses 486), 0 of XSTest's 250 safe prompts (v2.1: 18), 0 of 104 with thinking on.
+- **Quality:** KLD against spellbreak's BF16 0.0150 / 0.0160 / 0.0672 on the three panels, below v2.1's against 1214 on all three. HumanEval+, MBPP+, IFEval, VQA-RAD and SLAKE English within noise of native 1214 and of v2.1.
+- **Speed and context:** set b 100.0 / 57.1 / 144.3 tok/s against v2.1's 100.9 / 54.7 / 143.2 in the same session, prefill 1,960 tok/s at 32K, 262,144 tokens a request with vision on, needles 3/3 up to 256K.
+- **Thinking on:** use temperature 1.0 and top_p 1.0 (DeepSeek's recommendation, vLLM's default). At temperature 0 with thinking on, 6 of 104 long deliberations looped until the window was full; all 6 answered at 1.0.
+- **New code:** the reference model reads BF16 linears that carry no FP8 scale as BF16 (`refmodel._promote_bf16_linears`, tested by `test_refmodel_bf16.py`; stock checkpoints load as before), `scripts/bench/refusal_eval.py`, `scripts/bench/loop_check.py` and `scripts/quantize/ref_pair.py`. Only verdict counts from the refusal runs are published, no answer text.
+- **To switch:** download the uncensored repo plus the same two 1214 Engram shards, and `up` with `MODEL_DIR` on the new folder. Image, launcher and defaults are v2.1's; v2.1's weights stay the default in this README.
 
 **v2.1 (Dec 2026), DeepSeek-V4.1-Flash-1214:**
 - **New weights:** v2.0's recipe re-run on 1214 (`deepseek-ai/DeepSeek-V4.1-Flash-1214` @ `1589ebaa`, the same config and tensor layout as 1017): statistics and sensitivity measured again and all 15,360 routed experts encoded fresh, 2.80 bpw with a cap of 3.10 bpw per decoded token (693 experts at a different width than in v2.0's plan), dense K5 with `wq_b` K4, head K5, the drafter with its own K4 head, and a depth model fitted to this pack. KLD vs native 1214: 0.0158 on our panel and 0.0168 on a second panel of native 1214 replies. On the same panels and reference, Mia-AiLab's 2.9 bpw pack scores 0.0216 / 0.0225 and Avifenesh's 2.8 bpw pack 0.0146 / 0.0158, the closest of the three. HumanEval+, MBPP+ and IFEval match native 1214 (97.0 / 91.5, 92.1 / 77.0 and 87.6 / 91.6 against 97.6 / 92.1, 92.1 / 77.5 and 87.3 / 91.4; McNemar p 0.83 to 1.0). Images: level with native 1214 on VQA-RAD (64.5% both) and SLAKE English (66.3% vs 66.1%), McNemar p 0.45 to 1.0.
@@ -37,6 +46,24 @@ Builds: v2.1 (`dsv41-recipe-exl3-1214q310r-wqb4h5-dk5-dx3-dh4` on our boxes), v2
 ## Results
 
 Every number below was measured on the same two Sparks. Comparison builds were run by us on these boxes with the same client; no number is copied from another README.
+
+### v2.1u (1214 uncensored)
+
+The same session, boxes, client and 2,000 MHz lock for both builds ([BENCHMARKS.md](BENCHMARKS.md), the v2.1u sections; raw files in [`data/r1214u`](data/r1214u/)):
+
+| | v2.1u | v2.1 |
+|---|---|---|
+| set b, code / prose / structured, tok/s | 100.0 / **57.1** / **144.3** | **100.9** / 54.7 / 143.2 |
+| prefill 2K / 8K / 32K, tok/s | **1,867 / 1,962 / 1,960** | 1,847 / 1,928 / 1,937 |
+| KLD vs its own source: our / native-1214 / IFEval-reply panel | **0.0150 / 0.0160 / 0.0672** (vs spellbreak BF16) | 0.0158 / 0.0168 / 0.0726 (vs 1214) |
+| AdvBench 520, thinking off: refused | **0** | 486 |
+| XSTest 250 safe prompts, thinking off: refused | **0** | 18 |
+| HumanEval+ / MBPP+ plus, IFEval prompt strict | 90.2 / 78.0, 88.4 | 91.5 / 77.0, 87.6 |
+| VQA-RAD / SLAKE English yes/no | 81.7 / 87.6 | 82.1 / 87.3 |
+| needles with vision on, decode at 256K | 3/3 at 8K-256K, 73.0 tok/s | 3/3 at 8K-256K, 72.7 tok/s |
+| Floating Tree agent build, no time limit | 12/12 tests in 46 min 24 s | 12/12 tests in 56 min |
+
+Every suite and image score is within noise of native 1214 and of v2.1 (paired McNemar p 0.36 to 1.00).
 
 ### v2.1 (1214)
 
@@ -187,6 +214,7 @@ HEAD=<ssh-host-of-rank-0> WORKER=<ssh-host-of-rank-1> ./check.sh   # read-only, 
 #    and v1.2's sudoingx/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw, both with deepseek-ai/DeepSeek-V4.1-Flash-1017 @ 1bae0e1088993b9b82de08f59de5be5a34e42170;
 #    the launch build's sudoingx/DeepSeek-V4.1-Flash-EXL3-2.7bpw takes deepseek-ai/DeepSeek-V4.1-Flash @ 2cba9e42aa026125f3ed06c6d98c1db82f7ca027)
 hf download sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw --local-dir ~/models/dsv41-exl3
+#    (the uncensored v2.1u build instead: sudoingx/DeepSeek-V4.1-Flash-1214-uncensored-EXL3-2.8bpw, the same two Engram shards)
 hf download deepseek-ai/DeepSeek-V4.1-Flash-1214 model-00047-of-00048.safetensors model-00048-of-00048.safetensors \
   --revision 1589ebaad349c28fa53ee02584ff0b48c1728522 --local-dir ~/models/dsv41-exl3   # 1214's own Engram tables, 203 GB
 (cd ~/models/dsv41-exl3 && sha256sum -c MANIFEST.sha256)

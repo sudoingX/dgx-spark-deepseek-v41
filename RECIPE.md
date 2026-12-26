@@ -17,6 +17,9 @@ DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), the v2.0 build on 1017 (Oct 22), and th
   (K5), routed experts (K3) and its own K4 head, and a depth model fitted to the pair (section 3, "Build v2.0").
 - v2.1: v2.0's recipe re-run on `deepseek-ai/DeepSeek-V4.1-Flash-1214` @ 1589ebaa, the same budget and composition
   with every statistic, plan and weight measured again on 1214 (section 3, "Build 1214").
+- v2.1u: v2.1's recipe on spellbreak's uncensoring fine-tune of 1214 (`spellbreak/DeepSeek-V4.1-Flash-1214-uncensored`
+  @ 14ed8301): v2.1's routed experts, drafter and depth model reused, the dense linears and the head encoded again on the
+  fine-tune (section 3, "Build 1214u").
 - A calibration set of native V4.1 conversations and separate KLD panels: the conversations themselves
   (`data/caldata/`), their generator, and the sha256 of the token sets.
 
@@ -201,6 +204,28 @@ the Engram shards included, so v2.0's pipeline ran again in full, statistics fir
 
 What came out: KLD 0.0158 / 0.0168 / 0.0726 on our panel, the native-1214 panel and the IFEval-reply panel, every suite
 and both vision sets within noise of native 1214, and set b 100.5 / 54.3 / 142.9 tok/s at 2,000 MHz.
+
+**Build 1214u (Dec 26, v2.1u).** spellbreak's `DeepSeek-V4.1-Flash-1214-uncensored` @ 14ed8301 is 1214 with a merged
+rank-32 LoRA on four attention weights of every layer (`wq_a`, `wkv`, `wq_b`, `wo_b`: 160 tensors, mean relative change
+0.0077), saved in BF16 with their FP8 scales dropped. Every routed expert, the Engram tables, the drafter, the head and
+the norms are bit-for-bit 1214's (`data/r1214u/same_as_stock.txt`, `data/r1214u/spellbreak_14ed8301_manifest.json`), so
+v2.1's pass-1 experts, drafter encodes, K4 drafter head and depth model carry over and only the dense pass runs again:
+
+| step | script | what it wrote or measured |
+|---|---|---|
+| source check | sha256 of every file on both boxes against spellbreak's revision; the 40 files equal to stock (shards 1, 2 and 43-48, the tokenizer, `inference/`) hardlinked from the 1214 folder | no mismatch on either box |
+| loader check | `test_refmodel_bf16.py`: DeepSeek's reference model reads the BF16 attention weights exactly (`refmodel._promote_bf16_linears`, a no-op on stock checkpoints) | 5 passed on layer 0 and on layer 39 |
+| dense pass | `p4_dense.py` on spellbreak's stream through v2.1's pass-1 experts: K5 + head K6, and K4 (`wo_a` K5) + head K5 | 1 h 38 min; mean rel err per module equal to v2.1's to 3 decimals |
+| assemble | `p4_dense_mix.py --from-b attn.wq_b --head-from-b`, `p4_dense_variant.py`, v2.1's drafter files and depth model | 26 s (hardlinks); no main-model attention weight left outside EXL3, `quantization_config` equal to v2.1's |
+| KLD | `p4_kld.py` on the three panels with spellbreak's BF16 weights as the reference, `ref_pair.py` for spellbreak against stock 1214 | `data/kld/ours_1214u_28bpw_*`, `data/r1214u/edit_vs_stock/` |
+| refusals | `scripts/bench/refusal_eval.py`: AdvBench's 520 and XSTest's 250 safe prompts thinking off, every 5th AdvBench prompt thinking on (rows the 4,096-token cap cut ran again with no cap), graded by the served build | `data/r1214u/refusal_summary.json`, counts only |
+| loops | `scripts/bench/loop_check.py`: the thinking-on rows that filled the window at temperature 0, again at 1.0 / top_p 1.0 | `data/r1214u/loopcheck/`, statistics only |
+| gates | set b and prefill against v2.1 in one session, the suites and vision paired against native 1214 and v2.1, the context ladder with vision on | BENCHMARKS.md, the v2.1u sections |
+
+What came out: KLD against spellbreak's BF16 weights 0.0150 / 0.0160 / 0.0672 on the three panels, below v2.1's against
+1214 on all three; 0 refusals of AdvBench's 520 (v2.1: 486) and 0 of XSTest's 250 safe prompts (v2.1: 18); suites and
+vision within noise of native 1214 and v2.1; set b 100.0 / 57.1 / 144.3 tok/s against v2.1's 100.9 / 54.7 / 143.2 in the
+same session.
 
 ## 4. Serve
 

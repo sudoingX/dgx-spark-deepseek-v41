@@ -1,0 +1,7 @@
+spark available after boot 5 GiB
+spark2 available after boot 7 GiB
+depth 8192: prompt 7812 tok, ttft 5.3976765379920835, prefill 1447.2893929479583, needles 3/3, decode 76.850445339404 tok/s, errors []
+depth 32768: prompt 31656 tok, ttft 20.558100039008423, prefill 1539.8310125903474, needles 3/3, decode 85.1624812997447 tok/s, errors []
+depth 131072: prompt 126637 tok, ttft 80.06471417700232, prefill 1581.683033552564, needles 3/3, decode 72.63514916302637 tok/s, errors []
+depth 262144: prompt 255742 tok, ttft 174.30377217500063, prefill 1467.2201112391047, needles 3/3, decode 72.98035601318547 tok/s, errors []
+   ours_r1214u_vision min MemAvailable 3247 MiB (spark, 15:35:54)

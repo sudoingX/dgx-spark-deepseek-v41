@@ -1,0 +1,10 @@
+{
+ "suite": "mbpp",
+ "serve": "ours",
+ "n": 378,
+ "base_pass@1": 0.917989417989418,
+ "plus_pass@1": 0.7804232804232805,
+ "gen_errors": 0,
+ "truncated": 6,
+ "mean_completion_tokens": 446.037037037037
+}

@@ -1,0 +1,2 @@
+1214u (this build) vs spellbreak bf16, 2026-12-26 08:57:49: our panel 0.01496 0.9624 | native-1214 panel 0.01598 0.9646 | IFEval-reply 0.06724 0.9277
+v2.1 vs stock 1214 (Dec 16, same panels and code): 0.01582 0.9625 | 0.01677 0.9646 | 0.07263 0.9285

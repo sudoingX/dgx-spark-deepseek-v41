@@ -12,7 +12,9 @@ for this box and for layer streaming:
    batch hashes to, straight from the safetensors file (np.memmap), dequantized exactly like the reference forward.
 3. Blocks are built and loaded one at a time from the HF shards (`load_block`), in the reference's own parameter
    formats (the same conversions as `inference/convert.py` at model-parallel 1: wo_a dequantized to bf16, routed
-   expert int8 viewed as float4_e2m1fn_x2).
+   expert int8 viewed as float4_e2m1fn_x2). A linear the reference builds as FP8 but the checkpoint stores in bf16
+   with no `.scale` (an edited checkpoint such as spellbreak's 1214-uncensored: attn.wq_a / wkv / wq_b / wo_b) is
+   rebuilt as a bf16 Linear and read exactly, never re-quantized (`_promote_bf16_linears`).
 """
 from __future__ import annotations
 
@@ -258,6 +260,7 @@ def load_block(ckpt: Checkpoint, args, layer_id: int, engram_layout=None, device
     for key in list(sd):
         if ".experts." in key and "shared_experts" not in key and sd[key].dtype == torch.int8:
             sd[key] = sd[key].view(torch.float4_e2m1fn_x2)
+    _promote_bf16_linears(blk, sd)
     missing, unexpected = _load_state(blk, sd)
     if blk.engram is not None:
         blk.engram.embed = DiskEngramEmbedding(ckpt, layer_id)
@@ -280,6 +283,34 @@ class _NoTable(torch.nn.Module):
 
     def forward(self, indices):
         raise RuntimeError("Engram table placeholder: load_block installs DiskEngramEmbedding")
+
+
+_HIGH = (torch.bfloat16, torch.float16, torch.float32)
+
+
+def _promote_bf16_linears(module: torch.nn.Module, sd: dict) -> list[str]:
+    """Rebuild as bf16 every quantized Linear (FP8 / FP4 weight + `scale`) whose checkpoint weight is bf16 / fp16 /
+    fp32 with no `.scale` beside it, so `_load_state` copies the edited weight exactly (`linear()` then takes the
+    reference's bf16 GEMM for it). Returns the promoted module names; a checkpoint without such tensors is untouched."""
+    mods = dict(module.named_modules())
+    done = []
+    for key, v in sd.items():
+        if not key.endswith(".weight") or v.dtype not in _HIGH:
+            continue
+        name = key[: -len(".weight")]
+        m = mods.get(name)
+        if m is None or getattr(m, "scale", None) is None or f"{name}.scale" in sd:
+            continue
+        if m.weight.dtype not in (torch.float8_e4m3fn, torch.float4_e2m1fn_x2):
+            continue
+        shape = (m.out_features, m.in_features)
+        if tuple(v.shape) != shape:
+            raise RuntimeError(f"{key}: bf16 checkpoint weight {tuple(v.shape)} vs the module's {shape}")
+        m.weight = torch.nn.Parameter(torch.empty(shape, dtype=torch.bfloat16, device=m.weight.device),
+                                      requires_grad=m.weight.requires_grad)
+        m.scale = None                                            # registered parameter -> None (Linear's bf16 layout)
+        done.append(name)
+    return done
 
 
 def _load_state(module: torch.nn.Module, sd: dict):

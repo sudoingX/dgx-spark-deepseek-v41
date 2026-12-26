@@ -1,0 +1,7 @@
+dsv41 on vqa_rad_test: 451/451 cases, thinking off, conc 6
+  yes/no   205/251 = 81.7%  (1 answers had no yes or no)
+  open     exact 83/200 = 41.5%   word recall 61.0%
+    region:abdomen         n  158   yes/no 85.4%   open exact 37.1%
+    region:chest           n  174   yes/no 79.8%   open exact 40.0%
+    region:head            n  119   yes/no 78.3%   open exact 46.6%
+  first token median 4306.3 ms (p90 5015.8), decode median 28.93 tok/s, 15526 tokens, wall 414.5 s
