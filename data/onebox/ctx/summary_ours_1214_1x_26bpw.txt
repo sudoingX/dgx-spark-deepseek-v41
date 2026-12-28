@@ -1,0 +1,5 @@
+depth 8192: prompt 7812 tok, ttft 14.578514915017877, prefill 535.8570502920408, needles 3/3, decode 27.267171801087382 tok/s, errors []
+depth 32768: prompt 31656 tok, ttft 86.91901612299262, prefill 364.20108524014995, needles 3/3, decode 27.588209609582673 tok/s, errors []
+depth 131072: prompt 126637 tok, ttft 445.83265269800904, prefill 284.0460411179872, needles 3/3, decode 27.317142289200785 tok/s, errors []
+depth 262144: prompt 255742 tok, ttft 917.9920587069937, prefill 278.58846661507795, needles 3/3, decode 26.715988121308676 tok/s, errors []
+min MemAvailable 2114 MiB (03:46:48)

@@ -1,0 +1,3455 @@
+{
+ "run": "pub1x_1214_155bpw_vqa_rad_test.jsonl",
+ "pack": "vqa_rad_test",
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "thinking": "off",
+ "conc": 2,
+ "cases": 451,
+ "cases_in_pack": 451,
+ "closed": {
+  "n": 251,
+  "right": 143,
+  "acc": 57.0,
+  "no_yes_no": 2
+ },
+ "open": {
+  "n": 200,
+  "exact": 46,
+  "exact_pct": 23.0,
+  "word_recall_pct": 36.2
+ },
+ "by_group": {
+  "region:abdomen": {
+   "n": 158,
+   "closed_acc": 55.2,
+   "open_exact": 21.0
+  },
+  "region:chest": {
+   "n": 174,
+   "closed_acc": 57.8,
+   "open_exact": 27.7
+  },
+  "region:head": {
+   "n": 119,
+   "closed_acc": 58.7,
+   "open_exact": 20.5
+  }
+ },
+ "timing": {
+  "first_token_ms_median": 4536.9,
+  "first_token_ms_p90": 9470.1,
+  "decode_tok_s_median": 19.5,
+  "completion_tokens_total": 15237,
+  "wall_s": 1664.3
+ },
+ "per_case": {
+  "vqarad-0012": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The left side shows only faint, repeated text labels and pale shading, with no visible consolidation of airspace boundaries or zones.",
+   "gt": "Yes"
+  },
+  "vqarad-0010": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated text and no aortic aneurysm evidence.",
+   "gt": "yes"
+  },
+  "vqarad-0013": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not an axial plane.\n\nThe image consists entirely of repeated text fragments (\"MedPix\", \"m\", \"d\", \"e\") with no anatomical cross-section or radiological scan visible.",
+   "gt": "yes"
+  },
+  "vqarad-0019": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The patient is oriented upright (vertical), facing the viewer.\n\nThe image shows a frontal chest X-ray with the torso running vertically and the heart and lung fields positioned as in an erect frontal view.",
+   "gt": "Posterior-Anterior"
+  },
+  "vqarad-0021": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No vascular pathology is visible. The image shows only repeated text-like characters (\"MedPix\", \"dime\", \"e5afac\") with no anatomical structures or vessels depicted.",
+   "gt": "yes"
+  },
+  "vqarad-0023": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No cardiomyopathy is evident. The image is a text-only, garbled pattern of repeated labels and codes with no cardiac imaging or clinical findings shown.",
+   "gt": "yes"
+  },
+  "vqarad-0031": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, fewer than 12 ribs are present. The image shows only about 8–10 rib-like bands, not more than 12.",
+   "gt": "Yes"
+  },
+  "vqarad-0032": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No—this is not adequate inspiratory effort. The image shows only a faint, repetitive watermark-like pattern with no discernible chest/rib or diaphragm movement, so inspiratory effort cannot be assessed from it.",
+   "gt": "Yes"
+  },
+  "vqarad-0033": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No rib fracture is visible. The chest radiograph shows intact ribs without any displaced fracture line or cortical break.",
+   "gt": "No"
+  },
+  "vqarad-0034": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No evidence of rib fractures. The chest radiograph shows intact rib contours without visible fracture lines or displaced rib segments.",
+   "gt": "No"
+  },
+  "vqarad-0035": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No intraparenchymal abnormalities are visible. The lung fields appear clear and uniformly aerated, with no focal opacities, infiltrates, or consolidations shown in the image.",
+   "gt": "No"
+  },
+  "vqarad-0036": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No obvious abnormalities of the lung parenchyma are visible. The chest radiograph shows clear lung fields without focal opacities, consolidation, or infiltrates.",
+   "gt": "No"
+  },
+  "vqarad-0039": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated decorative text and borders, with no abdominal imaging or bowel findings visible.",
+   "gt": "Yes"
+  },
+  "vqarad-0040": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, small bowel thickening is not visible. The image is a heavily degraded, text-like pattern with no discernible bowel loops or abdominal anatomy to assess.",
+   "gt": "Yes"
+  },
+  "vqarad-0041": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the patient is tilted. The torso and head are angled rather than aligned straight with the imaging table, indicating improper positioning.",
+   "gt": "yes"
+  },
+  "vqarad-0062": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — the small bowel is not appropriately identified. The image shows only a contrast-filled bowel loop with no clear small-bowel anatomy or contrast pattern that identifies it as small bowel.",
+   "gt": "Yes"
+  },
+  "vqarad-0063": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only a stylized decorative graphic with repeated text, not a medical scan, so no bowel obstruction can be assessed.",
+   "gt": "Yes"
+  },
+  "vqarad-0082": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a text-only panel with no aortic walls or vascular imaging shown.",
+   "gt": "yes"
+  },
+  "vqarad-0083": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No calcifications are visible. The image is a text-only, garbled document with no abdominal aorta scan or radiographic content to show calcifications.",
+   "gt": "yes"
+  },
+  "vqarad-0102": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only repeated text overlays and no abdominal imaging, so there is no visible evidence of pneumoperitoneum.",
+   "gt": "No"
+  },
+  "vqarad-0103": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only repeated text labels and no radiologic view of the peritoneal cavity, so air cannot be assessed.",
+   "gt": "No"
+  },
+  "vqarad-0104": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The cardiac silhouette is clearly wider than half the diaphragm's diameter, spanning most of the chest width.",
+   "gt": "Yes"
+  },
+  "vqarad-0105": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, within normal limits. The heart shadow is not enlarged relative to the chest field, with a normal cardiothoracic ratio and clear lung fields.",
+   "gt": "Yes"
+  },
+  "vqarad-0112": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The cardiac silhouette is not narrowed; the chest radiograph shows a normal-width cardiac contour with no focal constriction.",
+   "gt": "Yes"
+  },
+  "vqarad-0113": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Stretched. The cardiac silhouette appears elongated and narrow rather than compact, with the heart shadow extending broadly across the chest field.",
+   "gt": "Yes"
+  },
+  "vqarad-0116": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No clear evidence of pulmonary edema. The chest X-ray shows no obvious alveolar infiltrates, pulmonary opacities, or pleural effusions that would indicate pulmonary edema.",
+   "gt": "no"
+  },
+  "vqarad-0117": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The chest radiograph shows normal-looking pulmonary vessels without enlargement.",
+   "gt": "no"
+  },
+  "vqarad-0123": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, normal. The cardiac silhouette shows normal contours and proportions without enlargement or abnormal shape.",
+   "gt": "Yes"
+  },
+  "vqarad-0124": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The cardiac silhouette spans well over half the lateral diameter of the chest wall, occupying most of the central chest width.",
+   "gt": "Yes"
+  },
+  "vqarad-0136": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows no apical pneumothorax; the lung fields appear normal with no visible pleural air or apical lucency.",
+   "gt": "Yes"
+  },
+  "vqarad-0137": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The upper left lung field shows only faint, diffuse shading with no distinct pleural outline visible.",
+   "gt": "Yes"
+  },
+  "vqarad-0145": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, slight dilation is present.  \nThe right renal pelvis appears mildly widened on the ultrasound image, consistent with slight dilation.",
+   "gt": "yes"
+  },
+  "vqarad-0146": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The right renal pelvis appears normal in size, with no visible dilatation or enlargement on the ultrasound image.",
+   "gt": "yes"
+  },
+  "vqarad-0161": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the midline has not shifted.\n\nThe mediastinum appears centered between the lungs, with the trachea and heart positioned in the middle of the chest rather than displaced to one side.",
+   "gt": "No"
+  },
+  "vqarad-0162": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No mediastinal shift. The trachea and mediastinal structures remain centered between the lungs, with no displacement toward either side.",
+   "gt": "No"
+  },
+  "vqarad-0165": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. Both lung fields appear similarly translucent, with no clear difference in radioopacity between the left and right sides.",
+   "gt": "yes"
+  },
+  "vqarad-0166": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The right lung field is whiter, with a brighter, more uniform pale area than the left.",
+   "gt": "yes"
+  },
+  "vqarad-0179": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the liver is not normal.\n\nThe image shows multiple scattered hypodense (dark) lesions throughout the liver parenchyma, which is abnormal.",
+   "gt": "No"
+  },
+  "vqarad-0180": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — it looks like a heavily corrupted or garbled image, not a typical liver.\n\nThe picture is dominated by repeated text fragments (\"MedPic\", \"Uploader\", \"Source\") and fragmented shapes rather than recognizable liver anatomy, so it doesn't show a normal liver scan.",
+   "gt": "No"
+  },
+  "vqarad-0181": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Diffuse bilateral patchy opacities consistent with pneumonia.**  \nThe frontal chest radiograph shows widespread hazy, patchy densities across both lung fields, obscuring normal lung clarity.",
+   "gt": "Pulmonary nodules"
+  },
+  "vqarad-0182": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Diffuse bilateral pulmonary opacities consistent with pneumonia; the chest X-ray shows widespread patchy shadowing throughout both lung fields.",
+   "gt": "Pulmonary nodules"
+  },
+  "vqarad-0183": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Nothing visible / no abnormality identified.**\n\nThe image is a heavily degraded, text-overlaid graphic with no discernible radiographic detail of the diaphragm or subdiaphragmatic region, so no structure under the right hemidiaphragm can be identified.",
+   "gt": "Free air"
+  },
+  "vqarad-0184": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Right hemidiaphragm elevation / eventration (or pleural effusion/consolidation obscuring it).**\n\nThe right hemidiaphragm contour is elevated and indistinct compared with the left, with reduced lucency over the right lower lung zone suggesting effusion or consolidation above it.",
+   "gt": "Free air"
+  },
+  "vqarad-0185": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not posterior anterior. The image shows a frontal coronal plane view, with the spine centered and ribs and lungs visible symmetrically on both sides.",
+   "gt": "yes"
+  },
+  "vqarad-0190": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Splenomegaly (enlarged spleen).** The spleen appears enlarged and prominent in the left upper quadrant on this abdominal ultrasound image.",
+   "gt": "hypodense lesion"
+  },
+  "vqarad-0191": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Splenomegaly (enlarged spleen).** The spleen appears abnormally large and prominent in the left upper abdomen on the ultrasound image.",
+   "gt": "hypodense lesion"
+  },
+  "vqarad-0200": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — it is not the gastrointestinal system. The image shows a stylized oval, brain-like or abstract graphic with repeated text labels (\"MedPic\", \"Daniel Patrick Moloney\") rather than any anatomical depiction of digestive organs.",
+   "gt": "yes"
+  },
+  "vqarad-0238": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Coronal plane. The image shows a frontal (coronal) cross-section of the torso, with the spine and ribs visible symmetrically on both sides.",
+   "gt": "PA"
+  },
+  "vqarad-0243": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Multiple metastatic foci.**\n\nThe image shows several scattered bright white foci distributed across the dark background rather than a single localized lesion.",
+   "gt": "one"
+  },
+  "vqarad-0244": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**0 lesions.**\n\nThe spleen appears uniformly normal in the abdominal CT slices, with no focal hypodense or hyperdense lesions visible.",
+   "gt": "one"
+  },
+  "vqarad-0250": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Abnormal pancreas finding:** Pancreatic enlargement/inflammation (pancreatitis) with surrounding fluid.\n\nThe image shows a swollen pancreas surrounded by peripancreatic fluid/edema, which indicates inflammation.",
+   "gt": "Enlarged"
+  },
+  "vqarad-0251": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Abnormal pancreas appearance (enlarged/inflamed, likely pancreatitis).**\n\nThe image shows a swollen, irregular pancreas region with surrounding fluid/edema and inflammatory changes visible on the scan.",
+   "gt": "Enlarged"
+  },
+  "vqarad-0252": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Bilateral apical scarring/fibrotic changes.**\n\nThe lung apices show bilateral hazy, streaky opacities consistent with apical fibrosis or scarring.",
+   "gt": "Nodular opacities"
+  },
+  "vqarad-0253": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Bilateral apical scarring/fibrotic changes.**\n\nThe lung apices show bilateral hazy, streaky opacities consistent with apical fibrosis (often post-inflammatory or tuberculous scarring), visible as faint linear densities in the upper lung zones on this frontal chest radiograph.",
+   "gt": "Nodular opacities"
+  },
+  "vqarad-0258": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, the lungs appear normal.\n\nThe chest X-ray shows clear lung fields without visible consolidation, infiltrates, or abnormal opacities.",
+   "gt": "No"
+  },
+  "vqarad-0259": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is abnormal. The image is a garbled, repetitive collage of text fragments rather than a normal medical study image.",
+   "gt": "No"
+  },
+  "vqarad-0260": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Repetitive, mirrored text patterns** — the image shows the same phrases (\"MedPix®\", \"Uploader: Steven J Goldstein\", \"120\") repeated and reflected symmetrically across the frame.",
+   "gt": "Ring-enhancing lesions"
+  },
+  "vqarad-0261": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated text labels (\"MedPix®\", \"120\", \"Uploader: Steven J Goldstein\") with no visible lesion or imaging to assess enhancement.",
+   "gt": "Yes"
+  },
+  "vqarad-0262": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Left lobe. The lesion appears in the left hepatic lobe on the ultrasound image.",
+   "gt": "right temporal lobe"
+  },
+  "vqarad-0263": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "**Bottom-right corner.**  \nThe abnormality is the isolated text fragment `120 m` / `NE` / `%FO` sitting apart from the repeating `MediNEuro` pattern in the lower-right area.",
+   "gt": "right temporal lobe"
+  },
+  "vqarad-0278": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Not visible in this image.  \nThe image is a grayscale, text-like pattern with no anatomical structures or aortopulmonary window shown.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0279": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Enlarged lymph node (lymphadenopathy)** in the aortopulmonary window.\n\nThe image shows a rounded soft-tissue opacity filling the aortopulmonary window between the aorta and pulmonary artery, consistent with an enlarged lymph node.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0280": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No sign is visible.** The image is a blank, grey, text-only graphic with no anatomical or radiographic content showing the aortopulmonary window.",
+   "gt": "middle mogul"
+  },
+  "vqarad-0285": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Diffuse pleural thickening is not identifiable here. The image is a heavily garbled, text-like pattern with no discernible chest radiograph or anatomical structures showing pleural thickening.",
+   "gt": "Right lung"
+  },
+  "vqarad-0286": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right lung is abnormal. In the image, the right lung shows patchy dark/opaque areas (consolidation) that contrast with the clearer left lung.",
+   "gt": "Right lung"
+  },
+  "vqarad-0288": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it is not calcified. The image shows only repeated text labels and no visible calcified mass or lesion.",
+   "gt": "Yes"
+  },
+  "vqarad-0294": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it does not look healthy. The image shows a liver with multiple dark, irregular patches and pale areas that suggest damage or disease rather than a uniform healthy appearance.",
+   "gt": "Yes"
+  },
+  "vqarad-0295": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it is not normal. The liver appears enlarged and heterogeneous, with multiple dark and bright lesions scattered throughout it.",
+   "gt": "Yes"
+  },
+  "vqarad-0298": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not a normal X-ray. The image is a heavily corrupted, repeating pattern of text fragments rather than an actual radiographic image of anatomy.",
+   "gt": "No"
+  },
+  "vqarad-0299": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, it appears normal. The right hemidiaphragm contour is smooth and intact, with no focal thickening, irregularity, or adjacent opacity to suggest abnormality.",
+   "gt": "No"
+  },
+  "vqarad-0304": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "A repeating text-pattern graphic. The image consists entirely of tiled, mirrored fragments of the same small text labels (\"MedPix®\", \"1 X 20\", \"L\", \"W 1023 - L 511\") repeated across a black-and-white background.",
+   "gt": "x-ray"
+  },
+  "vqarad-0312": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not a coronal plane.\n\nThe image shows a sagittal-plane view, with the text \"MedPic®\" and repeated labels like \"W 450 : L 50\" indicating a sagittal slice rather than a coronal one.",
+   "gt": "no"
+  },
+  "vqarad-0318": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is abnormal. The image shows extensive diffuse inflammatory swelling (phlegmon) spreading across the surrounding tissue rather than a normal appearance.",
+   "gt": "no"
+  },
+  "vqarad-0319": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, normal. The fat around the pancreas appears uniform and unremarkable, with no abnormal stranding or edema visible.",
+   "gt": "no"
+  },
+  "vqarad-0325": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows diffuse lung markings throughout the thoracic cavity, but the extreme lateral margins are cropped and obscured by the overlaid text.",
+   "gt": "Yes"
+  },
+  "vqarad-0326": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No pneumothorax is visible. The chest X-ray shows normal lung markings without a collapsed lung or pleural air collection.",
+   "gt": "No"
+  },
+  "vqarad-0342": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, only one organ system is present. The image shows only repeated text fragments and no anatomical structures or organs.",
+   "gt": "no"
+  },
+  "vqarad-0352": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "0. The image contains only decorative text and abstract shapes, with no anatomical structures or medical illustration showing intussusception.",
+   "gt": "One"
+  },
+  "vqarad-0353": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, more than one intussusception is present. The image shows multiple separate bowel-within-bowel configurations, each with its own concentric layered appearance, rather than a single lesion.",
+   "gt": "No"
+  },
+  "vqarad-0367": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right side is more clearly visualized. The right side shows a brighter, more legible white-and-gray pattern, while the left side is darker and harder to distinguish.",
+   "gt": "Left"
+  },
+  "vqarad-0368": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right lung is clearer. In the image, the right lung appears brighter and more uniformly white, while the left lung shows darker, patchier areas.",
+   "gt": "Left"
+  },
+  "vqarad-0370": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The diaphragm is not clearly visualized on either side, as the image shows only faint, blurred thoracic structures with no distinct diaphragmatic outline.",
+   "gt": "Yes"
+  },
+  "vqarad-0371": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not obscured. The diaphragm is clearly visible as the bright central band between the darker lung fields, with no overlay covering it.",
+   "gt": "No"
+  },
+  "vqarad-0374": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The heart occupies only a small central portion of the thorax, well under half its width.",
+   "gt": "No"
+  },
+  "vqarad-0375": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "About half as wide. The heart occupies roughly half the thorax's width in the chest X-ray.",
+   "gt": "It is less than half the width of the thorax"
+  },
+  "vqarad-0376": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The left subdiaphragmatic region shows no distinct radiolucent gas collection separate from the diaphragm.",
+   "gt": "No"
+  },
+  "vqarad-0377": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not pathologic. The image shows a normal chest X-ray with no abnormal free air collection beneath the left hemidiaphragm.",
+   "gt": "No"
+  },
+  "vqarad-0391": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the gallbladder is not present.\n\nThe image contains only repeated decorative text and border patterns, with no anatomical structures or medical imaging visible.",
+   "gt": "Yes"
+  },
+  "vqarad-0392": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Hepatic mass / liver lesion (dense mass in the liver).**\n\nThe image shows a dense, dark mass within the liver parenchyma, visible as a focal area of altered density surrounded by lighter liver tissue.",
+   "gt": "Blood vessel"
+  },
+  "vqarad-0393": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "Not visible in this image.  \nThe image is a heavily degraded, text-like pattern with no discernible anatomical scan showing subcutaneous tissue or trapped air.",
+   "gt": "Above the clavicles bilaterally"
+  },
+  "vqarad-0394": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The supraclavicular fossae appear filled with soft-tissue density rather than showing the dark, air-filled spaces normally seen there.",
+   "gt": "Yes"
+  },
+  "vqarad-0403": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "Not visible in this image.  \nThe image contains only repeated text labels and no anatomical illustration or scan showing the colon.",
+   "gt": "Posterior to the appendix"
+  },
+  "vqarad-0404": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Cecum / ascending colon region (right lower quadrant bowel).**  \nThe image shows the appendix area in the right lower abdomen, with the adjacent bowel loop lying immediately posterior/behind it on the scan.",
+   "gt": "Psoas muscle"
+  },
+  "vqarad-0415": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No.\n\nThe image is heavily degraded by repeated text overlays and dark artifacts, so the heart's borders are not clearly distinguishable.",
+   "gt": "yes"
+  },
+  "vqarad-0440": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Right lower lateral chest wall (subcutaneous emphysema pocket).**  \nThe chest radiograph shows a localized radiolucent air collection in the subcutaneous soft tissues along the right lower lateral chest wall, outside the rib cage.",
+   "gt": "On the right shoulder."
+  },
+  "vqarad-0441": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The right neck shows no subcutaneous air pockets or gas collections in the visible image.",
+   "gt": "Yes"
+  },
+  "vqarad-0442": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is below the diaphragm. The image shows the lower torso/abdomen region rather than the chest area above the diaphragm.",
+   "gt": "no"
+  },
+  "vqarad-0445": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "**A dark gray lobe.**\n\nThe left apex is the rounded dark-gray lobe at the upper-left corner, bordered by lighter gray tissue.",
+   "gt": "A bullous lesion"
+  },
+  "vqarad-0446": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The left apex shows normal lung markings with no visible pneumothorax.",
+   "gt": "No"
+  },
+  "vqarad-0447": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Right lower lobe (lung), posterior segment.  \nThe chest radiograph shows a focal opacity in the right lower lung zone, corresponding to the posterior segment of the right lower lobe.",
+   "gt": "Anterior mediastinum"
+  },
+  "vqarad-0448": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The right side. The right heart border is hidden behind the repeated \"MedPix™\" watermark text, while the left border remains visible.",
+   "gt": "Right"
+  },
+  "vqarad-0450": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Not visible in the image. The image is a repeating text pattern with no anatomical illustration, so no kidney can be identified.",
+   "gt": "Not seen here"
+  },
+  "vqarad-0451": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the kidneys are not present. The image shows only a decorative border of repeated text and shapes, with no anatomical structures visible.",
+   "gt": "No"
+  },
+  "vqarad-0454": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right side. The colon (the dark, segmented band) is clearly visible on the patient's right, while the left side shows only faint, pale markings.",
+   "gt": "Left"
+  },
+  "vqarad-0455": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bottom center. The colon appears most prominently in the lower-middle area, where the repeated \"MedPix®\" text and the curved white lines converge.",
+   "gt": "Left"
+  },
+  "vqarad-0456": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Larger. The heart appears enlarged relative to the chest, which is typical of an AP (anteroposterior) projection rather than a PA view.",
+   "gt": "Smaller"
+  },
+  "vqarad-0468": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image contains only repeated text and no anatomical depiction, so no liver is visible.",
+   "gt": "No"
+  },
+  "vqarad-0469": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not an axial image.\n\nThe image consists entirely of repeated decorative text fragments (\"MedPix®\", \"a|c|...\", \"Source: ...\") on a dark background, with no anatomical structures, scan data, or axial-plane features visible.",
+   "gt": "yes"
+  },
+  "vqarad-0472": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "Repeated text fragments and dark background shapes; the image shows a dark field filled with repeated white/grey text snippets such as \"MedPicX\" and \"a1c1b1b-d5f1-dfdd0866ab Uploader : Jensen Goldstein\".",
+   "gt": "Skull \tcartilage and medulla"
+  },
+  "vqarad-0474": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "**Right lung opacity/consolidation (pneumonia).**  \nThe chest X-ray shows a patchy white density in the right lung field that contrasts with the darker, more lucent surrounding lung tissue.",
+   "gt": "The right bronchus"
+  },
+  "vqarad-0477": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, they are not fractured. The image shows only garbled, repeated text fragments with no visible bones or medical imaging.",
+   "gt": "No"
+  },
+  "vqarad-0481": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No consolidation is visible. The lung fields show diffuse, patchy dark areas rather than a dense, focal white opacity, and the image is too degraded and repetitive to identify a consolidating lesion.",
+   "gt": "No"
+  },
+  "vqarad-0491": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A grayscale medical-style scan or imaging graphic. The image shows faint, repeated light-gray anatomical-looking forms and text-like markings against a dark background, resembling a diagnostic scan or medical illustration.",
+   "gt": "Plain film x-ray"
+  },
+  "vqarad-0498": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "**Right anterior renal opacities** (likely small stones or calcifications).\n\nThe faint white densities sit just in front of the right kidney's lower pole on the axial CT slice, anterior to the renal contour.",
+   "gt": "The small intestines"
+  },
+  "vqarad-0505": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not visibly atrophied. The gyri appear as normal, well-defined convolutions without obvious shrinkage or flattening in the visible slices.",
+   "gt": "No"
+  },
+  "vqarad-0508": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the gyri appear unaffected. The image shows a symmetrical, intact pattern of brain gyri with no visible damage or abnormality.",
+   "gt": "No"
+  },
+  "vqarad-0513": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Medium density (fatty tissue)**  \nThe anterior abdominal wall shows intermediate-density soft tissue, visible as the gray, fat-like layer between the brighter muscle and the darker subcutaneous areas.",
+   "gt": "The diaphragm"
+  },
+  "vqarad-0515": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not an AP image. The image consists of repeated, faint gray text fragments and a small logo-like mark rather than a recognizable AP-style illustration or photograph.",
+   "gt": "no"
+  },
+  "vqarad-0527": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Vertical plane (a flat, upright surface).\n\nThe image is a flat, rectangular sheet filled with repeated text and no perspective depth, showing it lies in a vertical plane facing the viewer.",
+   "gt": "Axial"
+  },
+  "vqarad-0529": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a CT image. The image consists entirely of repeated text strings and horizontal lines rather than any radiographic scan of anatomy.",
+   "gt": "no"
+  },
+  "vqarad-0531": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A grayscale medical-style scan or diagram. The image shows a dark oval field containing pale, branching, spine-like structures and faint repeated text labels.",
+   "gt": "CT with contrast"
+  },
+  "vqarad-0532": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only repeated grey text fragments on a plain background, with no blood or injury visible.",
+   "gt": "No"
+  },
+  "vqarad-0539": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image contains only repeated text strings and no medical scan or anatomical image showing a herniation.",
+   "gt": "No"
+  },
+  "vqarad-0546": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Bright white branching streaks / diagonal bands.**\n\nIn the image, the bright white elongated patches and thin streaks run diagonally across the dark background and intersect to form an X-like pattern.",
+   "gt": "lateral ventricles"
+  },
+  "vqarad-0547": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Bright white structures:** likely snow/ice patches or reflective cloud/rock formations arranged in an X-like pattern.\n\nIn the image, the bright white areas stand out sharply against the darker surrounding terrain and cluster into intersecting diagonal bands that resemble an X.",
+   "gt": "lateral ventricles"
+  },
+  "vqarad-0553": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image is a text collage with no anatomical depiction, so nothing shows an esophagus.",
+   "gt": "No"
+  },
+  "vqarad-0554": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a stylized, text-filled graphic with no anatomical structures such as an esophagus visible.",
+   "gt": "No"
+  },
+  "vqarad-0555": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Supratentorial.**\n\nThe image shows a brain MRI slice with the cerebral hemispheres and their gyri/sulci visible, characteristic of supratentorial anatomy.",
+   "gt": "supratentorial"
+  },
+  "vqarad-0574": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No—not determinable from this image. The image contains only garbled, repeated text fragments and no identifiable modality, device, or safety information.",
+   "gt": "No"
+  },
+  "vqarad-0590": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No.\n\nThe image shows only grayscale tissue texture with no fluid regions or fluid-specific highlighting visible.",
+   "gt": "yes"
+  },
+  "vqarad-0596": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, they are not normal.\n\nThe image shows multiple dark, irregular patches within the kidney regions, indicating abnormal findings rather than a normal appearance.",
+   "gt": "yes"
+  },
+  "vqarad-0597": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, they do not appear normal. The image shows multiple dark, irregularly shaped areas within the kidneys, suggesting abnormal findings rather than a normal appearance.",
+   "gt": "yes"
+  },
+  "vqarad-0598": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only a grayscale, text-like pattern with no recognizable anatomical structures such as ventricles.",
+   "gt": "yes"
+  },
+  "vqarad-0599": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a text-only page of repeated \"maggio\" entries with no anatomical illustration or scan showing ventricles.",
+   "gt": "yes"
+  },
+  "vqarad-0602": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Subcutaneous fat (adipose tissue).**  \nThe dark, hypoattenuated band lying just beneath the skin surface and outside the abdominal wall musculature in the cross-sectional scan shows it.",
+   "gt": "fat"
+  },
+  "vqarad-0603": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Muscle tissue (musculature).**\n\nThe image shows anatomical diagrams of the body's layered structure, with the dark underlying layer depicted beneath the outer skin layer.",
+   "gt": "fat"
+  },
+  "vqarad-0607": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — this is not a neoplastic process. The image is a dense, repetitive pattern of text-like glyphs and decorative borders rather than a tissue mass, lesion, or anatomical structure.",
+   "gt": "No"
+  },
+  "vqarad-0608": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not a neoplastic process. The image shows only repeated decorative text and curved border lines, with no tissue, cells, or tumor-like features visible.",
+   "gt": "No"
+  },
+  "vqarad-0624": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the vertebrae are not fractured.\n\nThe vertebral bodies appear intact and normally aligned, with no visible breaks, displacement, or fracture lines in the spine.",
+   "gt": "no"
+  },
+  "vqarad-0625": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No vertebral fracture is visible. The spine appears intact with no obvious fracture line, displacement, or vertebral collapse in the image.",
+   "gt": "no"
+  },
+  "vqarad-0626": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Mediastinum not evaluable.** The image is a heavily corrupted, text-filled graphic with no recognizable chest anatomy or radiographic view of the mediastinum.",
+   "gt": "No"
+  },
+  "vqarad-0627": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a stylized, text-filled graphic with no anatomical structures, so the mediastinum is not visualized.",
+   "gt": "No"
+  },
+  "vqarad-0646": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "Bottom-left corner; the diagonal line ends at the lower-left edge of the image.",
+   "gt": "mid left subclavian vein"
+  },
+  "vqarad-0647": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Right atrium / cavoatrial junction (lower chest, right side of the mediastinum).**\n\nThe catheter tip is visible as a small dark line ending in the lower right portion of the chest, projecting over the cardiac silhouette near the cavoatrial junction.",
+   "gt": "mid left subclavian vein"
+  },
+  "vqarad-0648": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a heavily degraded, text-like pattern with no discernible anatomical structures or lymph node findings to assess.",
+   "gt": "yes"
+  },
+  "vqarad-0649": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only faint, repeated watermark-like text and no lymph node imaging or findings suggestive of hilar lymphadenopathy.",
+   "gt": "yes"
+  },
+  "vqarad-0650": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is too degraded and obscured by repeated watermark text to identify the mediastinum or assess its width.",
+   "gt": "Yes"
+  },
+  "vqarad-0651": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it is not wider than normal. The mediastinum appears as a narrow central strip between the lungs, with no widening visible.",
+   "gt": "Yes"
+  },
+  "vqarad-0654": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the heart does not appear enlarged.\n\nThe cardiac silhouette is normal in size relative to the chest, with clear lung fields and no widening of the heart shadow on this frontal chest X-ray.",
+   "gt": "yes"
+  },
+  "vqarad-0655": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No cardiomegaly is evident. The cardiac silhouette appears normal in size relative to the chest, with no enlargement of the heart borders visible on this chest radiograph.",
+   "gt": "yes"
+  },
+  "vqarad-0664": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No fluid is visible in the lung. The chest X-ray shows clear lung fields without the haziness or opacity that would indicate fluid.",
+   "gt": "yes"
+  },
+  "vqarad-0665": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not a pleural effusion. The image is a heavily degraded, text-like pattern with no recognizable chest anatomy, lung fields, or fluid collection visible.",
+   "gt": "yes"
+  },
+  "vqarad-0666": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, mass effect is not present.\n\nThe image is a grayscale, text-like pattern with no visible mass effect elements.",
+   "gt": "no"
+  },
+  "vqarad-0667": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image is a flat, text-like pattern with no visible mass effect.",
+   "gt": "no"
+  },
+  "vqarad-0678": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Taken as a screenshot of a text-filled screen, not a photograph. The image shows only repeated typed text (\"Medi\", \"NEURO\", \"120 m\", etc.) with no camera scene, lens perspective, or photographic subject.",
+   "gt": "T2-MRI"
+  },
+  "vqarad-0685": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there is no mass shown. The image is only a repeating pattern of faint gray text fragments on a white background, with no visible object or structure that could be identified as a mass.",
+   "gt": "yes"
+  },
+  "vqarad-0686": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, no mass is visible. The image shows only faint, repeated watermark-like text over a plain grayscale background, with no anatomical structures or lesion.",
+   "gt": "yes"
+  },
+  "vqarad-0687": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.25,
+   "answer": "**No pathology visible — the image is corrupted/illegible.**\n\nThe picture contains only faint, repeated grey watermark-like text (\"MedPix\", \"Uploader: Reono Bertagnolli\") tiled across a blank pale background, with no anatomical structures, lesions, or imaging findings discernible.",
+   "gt": "cardiomegaly with pulmonary edema"
+  },
+  "vqarad-0688": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Pulmonary fibrosis / interstitial lung disease** (patchy diffuse bilateral infiltrates).\n\nThe image shows diffuse, patchy bilateral lung opacities distributed across both lung fields, consistent with fibrotic/interstitial lung disease rather than a focal consolidation.",
+   "gt": "cardiomegaly with pulmonary edema"
+  },
+  "vqarad-0705": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Respiratory system. The image shows a chest X-ray with diffuse bilateral lung opacities and a \"MedPix\" watermark, indicating pulmonary pathology.",
+   "gt": "pulmonary/lymphatic"
+  },
+  "vqarad-0707": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No brain edema is visible. The image shows only repeated decorative text fragments on a dark background, with no brain scan or anatomical imaging to assess edema.",
+   "gt": "yes"
+  },
+  "vqarad-0708": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the brain is not swollen.\n\nThe image shows a normal-looking brain scan with no visible signs of swelling or fluid buildup.",
+   "gt": "yes"
+  },
+  "vqarad-0723": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Right upper lobe (upper right lung zone).**  \nThe dark cavitary lesion appears in the upper-right portion of the chest radiograph, within the lung field on the image's right side.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-0724": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right upper lobe (upper right lung zone).  \nThe faint darker patch in the upper-right lung field, above the right mid-lung region, marks the cavitary lesion.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-0727": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there are no increased vascular markings. The image shows only faint, repetitive watermark-like text patterns and no radiographic lung or vascular detail to assess.",
+   "gt": "yes"
+  },
+  "vqarad-0728": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The chest radiograph shows normal vascular markings without increased prominence.",
+   "gt": "yes"
+  },
+  "vqarad-0735": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Not a film — it's a text/watermark pattern.** The image contains only repeated \"MedPix®\" and \"WS\" labels on a dark background, with no film imagery or scene visible.",
+   "gt": "coronal"
+  },
+  "vqarad-0760": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Center of the image. The dark mass sits in the middle of the oval frame, surrounded by lighter gray areas.",
+   "gt": "head of the pancreas"
+  },
+  "vqarad-0761": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Bottom center. The dark oval mass sits at the bottom middle of the image, just above the thin curved line.",
+   "gt": "head of the pancreas"
+  },
+  "vqarad-0766": {
+   "kind": "open",
+   "exact": false,
+   "recall": 1.0,
+   "answer": "**Upper right portion (head/proximal region).**\n\nThe image shows the pancreatic mass as a dark, rounded lesion in the upper-right section of the pancreas, with the rest of the organ extending leftward and downward.",
+   "gt": "The pancreatic head"
+  },
+  "vqarad-0768": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "T1-weighted MRI sequence.  \nThe image shows bright white matter and dark CSF spaces, characteristic of T1-weighted contrast.",
+   "gt": "T2 weighted MRI"
+  },
+  "vqarad-0773": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "From the right ventricle / cardiac chamber (a large hypodense mass within the heart chamber region).\n\nThe image shows a large hypodense (dark) mass occupying the cardiac chamber area, with the surrounding myocardium and mediastinal structures visible around it.",
+   "gt": "The base of the cecum"
+  },
+  "vqarad-0786": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "**Left temporal lobe.**\n\nThe lesion appears as a large, rounded hypodense area in the left temporal region on the axial CT slice, lateral to the midline structures.",
+   "gt": "Right frontal lobe"
+  },
+  "vqarad-0790": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not an MRI. The image is a text-only graphic filled with repeated watermark-like phrases (\"MedPic\", \"Laurence Brett\") and has no scan, anatomical structures, or imaging data.",
+   "gt": "no"
+  },
+  "vqarad-0791": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No.  \nThe chest X-ray shows no collapsed lung or pleural air pocket; the lung fields appear normal.",
+   "gt": "No"
+  },
+  "vqarad-0817": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Coronal plane. The image shows a coronal cross-section of the torso, with the spine and ribs visible symmetrically on either side.",
+   "gt": "Axial plane"
+  },
+  "vqarad-0819": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "CT scan. The image shows a grayscale axial slice with CT-style bone and soft-tissue contrast rather than MRI signal characteristics.",
+   "gt": "MRI"
+  },
+  "vqarad-0840": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image contains only repeated text and no MRI scan or anatomical structures to identify the optic nerve.",
+   "gt": "Yes"
+  },
+  "vqarad-0845": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5714285714285714,
+   "answer": "Right ventricle and left ventricle.  \nThe CT scan shows small bright calcified densities within both ventricular regions.",
+   "gt": "The 3rd ventricle and the lateral ventricles"
+  },
+  "vqarad-0846": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Abdomen (abdominal/pelvic region).**\n\nThe image shows a cross-sectional scan of the torso with a central cavity containing internal organs and surrounding tissue layers, consistent with abdominal imaging.",
+   "gt": "abdomen"
+  },
+  "vqarad-0847": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — pneumomediastinum is not shown. The image is a heavily degraded, repeated grayscale pattern with no discernible mediastinal air or chest anatomy to support that finding.",
+   "gt": "No"
+  },
+  "vqarad-0848": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6,
+   "answer": "**Left frontal lobe mass/lesion** (likely a tumor or focal abnormality).  \nThe axial MRI shows a distinct focal hyperintense/heterogeneous area in the left frontal lobe region, contrasting with the surrounding parenchyma.",
+   "gt": "Regression of left frontal mass"
+  },
+  "vqarad-0849": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a coronal view.\n\nThe image shows a dark, oval-shaped axial slice with repeated text labels and no coronal orientation or anatomical landmarks visible.",
+   "gt": "no"
+  },
+  "vqarad-0852": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — this is not a normal kidney finding; it shows a duplicated, garbled text artifact rather than kidney anatomy. The image contains only repeated \"MedPix\"/\"MedPic\" and \"Reono Bertagnolli\" text fragments with no kidney structures visible.",
+   "gt": "no"
+  },
+  "vqarad-0857": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Right side** (patient's right hemidiaphragm).\n\nThe chest radiograph shows the right hemidiaphragm positioned higher than the left, with the right dome elevated above the left dome.",
+   "gt": "Right"
+  },
+  "vqarad-0858": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Left side. The left hemidiaphragm appears higher than the right in the chest radiograph.",
+   "gt": "Right"
+  },
+  "vqarad-0859": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "The left renal vein connects to the inferior vena cava (IVC).  \nIn the image, the left renal vein is seen extending rightward from the kidney region to join the IVC, the large vertical vessel on the right side of the scan.",
+   "gt": "IVC"
+  },
+  "vqarad-0860": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Into the inferior vena cava (IVC).  \nThe image labels the left renal vein draining into the IVC, shown as the vessel joining the large vertical inferior vena cava.",
+   "gt": "IVC"
+  },
+  "vqarad-0872": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — no wedge-shaped lesion is visible. The image shows only repeated decorative text fragments (\"MedPix\", \"Uploader\", \"Goldstein\") on a white background, with no anatomical or radiographic content depicting a lesion.",
+   "gt": "Yes"
+  },
+  "vqarad-0873": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — the lesion is not wedge-shaped. The image shows only repeated text fragments (\"MedPix\", \"Uploader\", \"Goldstein\") with no visible lesion or anatomical structure to assess.",
+   "gt": "Yes"
+  },
+  "vqarad-0874": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right side. The lesion appears on the right half of the brain scan, opposite the left side.",
+   "gt": "Left"
+  },
+  "vqarad-0875": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Left side.**\n\nThe lesion appears on the left hemisphere, as shown by the white/gray abnormality located in the left portion of the brain scan.",
+   "gt": "Left"
+  },
+  "vqarad-0896": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No pleural effusion is visible. The chest X-ray shows clear lung fields without fluid accumulation or pleural opacity.",
+   "gt": "Right side"
+  },
+  "vqarad-0886": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A McDonnell Douglas MD-11 (or MD-10/MD-11F freighter variant).\n\nThe repeated \"MedPix®\" text is a watermark, not a clue, but the aircraft's distinctive three-engine layout, swept wings, and wide-body fuselage profile match the MD-11.",
+   "gt": "Axial"
+  },
+  "vqarad-0897": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Right pleural space (right hemithorax).**\n\nThe effusion appears as a hazy, fluid-density opacity filling the right side of the chest on the frontal radiograph, contrasting with the clearer left lung field.",
+   "gt": "Right side"
+  },
+  "vqarad-0913": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated decorative text (\"MedPix\", \"Uploader\", \"Goldstein\") with no ECG or clinical findings to indicate an acute infarction.",
+   "gt": "Yes"
+  },
+  "vqarad-0914": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — not consistent with acute infarction. The image shows only repeated decorative text (\"MedPix\", \"Uploader\", \"Goldstein\") with no ECG, imaging, or clinical findings to support an acute infarct.",
+   "gt": "Yes"
+  },
+  "vqarad-0915": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not a CT scan.\n\nThe image shows a stylized, repeating text-and-line graphic rather than a grayscale radiographic scan of anatomy.",
+   "gt": "yes"
+  },
+  "vqarad-0918": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No acute infarcts are visible.**\n\nThe image is a text-only graphic of repeated \"MedPix\"/\"Uploader: Jeffrey J Goldstein\" labels, with no brain scan or radiological findings shown.",
+   "gt": "R frontal lobe"
+  },
+  "vqarad-0919": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No acute infarcts are visible.**\n\nThe image is a text-only collage of repeated \"MedPix\"/\"Uploader: Jeffrey J Goldstein\" labels, with no brain or abdominal scan shown, so no infarct can be identified.",
+   "gt": "R frontal lobe"
+  },
+  "vqarad-0923": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, normally located. The trachea appears midline in the chest, centered between the lungs without displacement.",
+   "gt": "Yes"
+  },
+  "vqarad-0924": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it is not midline. The trachea appears off-center, displaced toward one side rather than centered between the lungs.",
+   "gt": "Yes"
+  },
+  "vqarad-0933": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not clearly. The image shows only repeated text fragments (\"MedPix®\", \"Stevens J Goldstein\", \"06-14-2013\") on a black background, with no anatomical structures or imaging features visible to identify an axial plane.",
+   "gt": "yes"
+  },
+  "vqarad-0939": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Not measurable from this image.**\n\nThe image shows only repeated text (\"MedPic\", \"Reono Bertagnolli\", etc.) and decorative curved lines, with no kidneys or anatomical structures visible to measure.",
+   "gt": "coronal plane?"
+  },
+  "vqarad-0960": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — this is not a CT scan; it is a text-only image with no radiographic content.\n\nThe image contains only repeated text strings (e.g., \"MedPicx®\", \"W 236 : L 37\") and no anatomical structures, scan data, or imaging modality indicators.",
+   "gt": "no"
+  },
+  "vqarad-0963": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "MRI (magnetic resonance imaging). The image shows a grayscale scan with characteristic MRI-style contrast and repeated watermark text, consistent with MRI acquisition rather than CT or radiography.",
+   "gt": "MRI - T2 weighted"
+  },
+  "vqarad-0966": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Horizontal plane (frontal/top-down view).**\n\nThe text is laid out flat and upright across the frame with no perspective foreshortening or vertical orientation, indicating a flat, horizontal surface viewed straight on.",
+   "gt": "axial"
+  },
+  "vqarad-0967": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Transverse (axial) plane.**\n\nThe repeated watermark text is oriented horizontally across the image, consistent with an axial slice viewed in the standard transverse orientation.",
+   "gt": "axial"
+  },
+  "vqarad-0974": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.4,
+   "answer": "Right lower lobe (posterior segment).  \nThe lesion appears as a focal opacity in the posterior segment of the right lower lobe on the chest radiograph.",
+   "gt": "right lower lateral lung field"
+  },
+  "vqarad-0975": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6,
+   "answer": "Right lower lobe (right lung base).  \nThe chest X-ray shows a focal opacity in the lower right lung zone, with the rest of the lung fields relatively clear.",
+   "gt": "right lower lateral lung field"
+  },
+  "vqarad-0976": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Large. The right upper quadrant contains a broad, dark, dense region occupying much of that area.",
+   "gt": "3.4 cm"
+  },
+  "vqarad-0977": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Cannot be determined from this image.**\n\nThe image is a heavily degraded, text-like grayscale pattern with no recognizable anatomical structures, organs, or imaging modality visible, so no right upper quadrant mass can be identified or measured.",
+   "gt": "3.4 cm"
+  },
+  "vqarad-0982": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The chest radiograph shows bilateral breast shadows, which indicate a female patient.",
+   "gt": "Female"
+  },
+  "vqarad-0983": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The chest radiograph shows bilateral breast shadows, indicating female anatomy.",
+   "gt": "Female"
+  },
+  "vqarad-0988": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not enlarged. The cardiac silhouette appears normal in size relative to the chest, with no widening of the mediastinal contour.",
+   "gt": "no"
+  },
+  "vqarad-0989": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not abnormally large. The heart sits centrally within a normal-sized chest cavity, with the surrounding ribs and lungs proportionate to it.",
+   "gt": "no"
+  },
+  "vqarad-0992": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — it is not a chest image. The picture is a dense, repeating pattern of faint gray text fragments (\"MedPix®\", \"dbei149-a582...\") on a dark background, with no anatomical structures visible.",
+   "gt": "yes"
+  },
+  "vqarad-0993": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Musculoskeletal / skeletal system (bone imaging).**\n\nThe image shows a grayscale radiographic-style view of a bone-like structure with a rounded, lobed outline and darker internal contours, consistent with skeletal imaging rather than soft-tissue organs.",
+   "gt": "Brain"
+  },
+  "vqarad-0996": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "The hemorrhage is adjacent to the ventricles and the skull base.\n\nIn the image, the dark hemorrhagic region sits centrally within the brain parenchyma, bordered by the ventricular system and the surrounding cranial vault structures visible in the scan.",
+   "gt": "Left thalamus and basal ganglia"
+  },
+  "vqarad-0997": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "**MedPix® watermark text and repeated \"MedPix®\" labels** (not anatomical structures).\n\nThe image shows only a tiled pattern of the text \"MedPix®\" and \"Source: Paul MedPix®\" repeated across the frame, with no visible anatomical structures or hemorrhage.",
+   "gt": "Left thalamus and basal ganglia"
+  },
+  "vqarad-1007": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Middle cerebral artery (MCA).**  \nThe lesion is in the territory supplied by the MCA, which is the artery most commonly affected in this pattern of brain injury.",
+   "gt": "Basilar artery"
+  },
+  "vqarad-1008": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Middle cerebral artery (MCA).  \nThe lesion is in the deep temporal/basal ganglia region supplied by the MCA territory, with the surrounding text referencing \"MedPic\" and \"Middle cerebral artery\" territory involvement.",
+   "gt": "Basilar artery"
+  },
+  "vqarad-1016": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No visible evidence of kidney hemorrhage.\n\nThe image shows only abstract text fragments and decorative shapes, with no kidneys or medical imaging visible.",
+   "gt": "No"
+  },
+  "vqarad-1017": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No hemorrhage is seen in the kidneys. The kidney regions show only the gray-white parenchyma and dark fluid collections, with no bright hemorrhagic foci or blood-density areas visible.",
+   "gt": "No"
+  },
+  "vqarad-1020": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a T1-weighted MRI.\n\nThe image is dominated by repeated watermark text (\"MedPix®\") rather than an MRI scan, so no T1-weighted imaging features are visible.",
+   "gt": "no"
+  },
+  "vqarad-1021": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**In the white matter regions of the brain.**\n\nThe image shows scattered white patches (lesions) distributed across the brain parenchyma, visible as bright areas against the darker background.",
+   "gt": "Right hemisphere"
+  },
+  "vqarad-1022": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Left hemisphere. The lesions appear on the left side of the brain image.",
+   "gt": "Right hemisphere"
+  },
+  "vqarad-1038": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Right temporal lobe. The lesion appears as a dark, rounded area in the right hemisphere of the brain scan.",
+   "gt": "Right cerebellopontine angle"
+  },
+  "vqarad-1039": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Right lower lobe (right lung base).\n\nThe image shows a dark rounded lesion in the lower-right lung zone, with the surrounding text labels indicating the right lower lobe region.",
+   "gt": "Right cerebellopontine angle"
+  },
+  "vqarad-1052": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Fat (adipose tissue).**  \nThe hyperattenuating ovoid mass beside the ascending colon shows the same gray attenuation as the surrounding fat-density tissue, distinct from the brighter white bowel wall and darker fluid/air regions.",
+   "gt": "Adipose tissue"
+  },
+  "vqarad-1053": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Muscle tissue** (specifically skeletal muscle).  \nThe hyperattenuating ovoid mass on the right shows a gray attenuation matching the adjacent muscular tissue visible in the scan.",
+   "gt": "Adipose tissue"
+  },
+  "vqarad-1060": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**White matter** (specifically normal brain parenchyma/myelin).\n\nThe lesion appears as a dark, symmetric region whose signal intensity matches the surrounding normal white matter tracts rather than standing out brightly or darkly against them.",
+   "gt": "CSF"
+  },
+  "vqarad-1061": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**White matter** (normal brain tissue).  \nThe lesion appears as a dark, symmetric region matching the isointense gray tone of the surrounding normal brain parenchyma on the scan.",
+   "gt": "CSF"
+  },
+  "vqarad-1062": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the heart is not enlarged. The cardiac silhouette appears normal in size relative to the chest, with no obvious cardiomegaly visible on this frontal chest radiograph.",
+   "gt": "No"
+  },
+  "vqarad-1063": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not abnormally large. The heart sits in its normal position within the chest cavity and appears normal in size relative to the surrounding lungs and ribs.",
+   "gt": "No"
+  },
+  "vqarad-1066": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Hydrocephalus** (enlarged ventricles).  \nThe image shows a brain scan with noticeably dilated ventricles relative to the surrounding brain tissue.",
+   "gt": "Hydrocephalus"
+  },
+  "vqarad-1067": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Cardiomegaly / ventricular enlargement (dilated ventricles).**  \nThe central cardiac silhouette is markedly enlarged relative to the surrounding chest cavity, indicating ventricular dilation.",
+   "gt": "Hydrocephalus"
+  },
+  "vqarad-1068": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Integumentary system (skin).** The image shows a repeating pattern of pale, translucent skin-like folds and creases, consistent with cutaneous tissue rather than internal organs.",
+   "gt": "Brain"
+  },
+  "vqarad-1069": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "From directly above (top-down aerial view). The image shows a flat, overhead view of a circular, patterned surface with no perspective depth or horizon visible.",
+   "gt": "CT"
+  },
+  "vqarad-1070": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**CT scan (computed tomography).**\n\nThe image shows a cross-sectional axial slice with characteristic CT grayscale attenuation patterns and a scanner-generated overlay watermark (\"MedPix\") rather than MRI signal characteristics.",
+   "gt": "CT"
+  },
+  "vqarad-1072": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right upper lobe.  \nThe abnormal mass appears as a darker, denser region in the upper-right portion of the lung fields on the chest radiograph.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-1073": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.6666666666666666,
+   "answer": "In the upper part of the lungs (upper lobe region). The image shows a darker, denser patch in the upper lung area compared with the paler surrounding lung tissue.",
+   "gt": "Right upper lobe"
+  },
+  "vqarad-1083": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Chest X-ray (PA view).  \nIt shows the bony rib cage, spine, and lung fields in a frontal projection typical of a chest radiograph.",
+   "gt": "Xray"
+  },
+  "vqarad-1084": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Repeated text / duplicated content.**  \nThe same phrases (e.g., \"MedPic®\", \"MedPix®\", \"Uploader\") are repeated many times across the image instead of appearing once.",
+   "gt": "Right posteroinferior cerebellum"
+  },
+  "vqarad-1085": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Repetitive text pattern; the image consists of the phrase \"MedPic®\" and similar strings repeated many times in a tiled layout.",
+   "gt": "bleeding in the right posteroinferior cerebellum"
+  },
+  "vqarad-1098": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, free air is not present.\n\nThe image is filled entirely with repeated text and curved border lines, with no open or empty background areas visible.",
+   "gt": "No"
+  },
+  "vqarad-1099": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No.\n\nThe abdominal wall appears intact and continuous, with no dark crescent of free intraperitoneal air visible beneath the diaphragm.",
+   "gt": "No"
+  },
+  "vqarad-1102": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the ventricles are not enlarged. The image shows a normal-sized heart with no visible ventricular enlargement.",
+   "gt": "Yes"
+  },
+  "vqarad-1103": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the ventricle size appears normal. The ventricular outline is symmetric and proportionate, with no visible enlargement or distortion.",
+   "gt": "Yes"
+  },
+  "vqarad-1104": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Prone (lying face down). The scan shows the patient's back and spine, with the head and torso oriented downward.",
+   "gt": "Supine (see air-fluid level)"
+  },
+  "vqarad-1111": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No hypodensity is visible in the liver.**\n\nThe image shows only repeated watermark text (\"MedPic\", \"Darrell Dickson\") on a plain background, with no liver scan or anatomical image present to show hypodensity.",
+   "gt": "Gallbladder"
+  },
+  "vqarad-1112": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated text watermarks and no liver scan or anatomical view.",
+   "gt": "Yes"
+  },
+  "vqarad-1121": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The chest radiograph shows bilateral breast shadows, which indicate female anatomy.",
+   "gt": "Female"
+  },
+  "vqarad-1122": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Female. The chest radiograph shows bilateral breast shadows, which indicate female anatomy.",
+   "gt": "Female"
+  },
+  "vqarad-1130": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, normal. The trachea appears as a clear, unobstructed midline column without narrowing or abnormal opacity.",
+   "gt": "No"
+  },
+  "vqarad-1131": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, midline. The trachea appears centered between the two lung fields, with symmetric dark lung regions on either side.",
+   "gt": "Yes"
+  },
+  "vqarad-1141": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No pneumothorax is visible. The chest X-ray shows normal lung markings throughout both lung fields without any collapsed lung or pleural air space.",
+   "gt": "No"
+  },
+  "vqarad-1142": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The chest radiograph shows no radiolucent (dark) free-air pocket in the thorax; the thoracic cavity is filled with soft-tissue density.",
+   "gt": "No"
+  },
+  "vqarad-1144": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Liver (right lobe).**\n\nThe image shows the liver directly beneath the right hemidiaphragm, with the diaphragm appearing as the thin curved line above it.",
+   "gt": "The liver"
+  },
+  "vqarad-1150": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only a stylized gray graphic with repeated text labels and no pancreas, liver, or anatomical detail to indicate any injury.",
+   "gt": "yes"
+  },
+  "vqarad-1157": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No enhancing mass or lesion is visible. The liver appears uniformly dark without any focal enhancing area, and the surrounding text is garbled placeholder-like strings rather than clinical findings.",
+   "gt": "No"
+  },
+  "vqarad-1158": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The liver appears uniformly dark without any bright enhancing lesion.",
+   "gt": "No"
+  },
+  "vqarad-1172": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Black background areas. They are the dark regions surrounding and between the repeated gray text shapes at the top.",
+   "gt": "Maxillary sinuses"
+  },
+  "vqarad-1173": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The least dense region represents empty space/background. It is shown by the black areas with no white text or markings, which contain the fewest visible elements.",
+   "gt": "Maxillary sinuses"
+  },
+  "vqarad-1174": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.375,
+   "answer": "Prone (lying face down). The image shows the patient's back and posterior torso, with the head and limbs oriented downward against the table.",
+   "gt": "Lying supine with their feet towards the screen"
+  },
+  "vqarad-1194": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not a coronal section.\n\nThe image shows a sagittal (side-on) view of a brain, with the characteristic curved outline and midline structures visible rather than a circular cross-section.",
+   "gt": "no"
+  },
+  "vqarad-1195": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No skeletal joints are visible. The image shows only repeated decorative text and curved border shapes, with no anatomical structures or CT scan content.",
+   "gt": "No"
+  },
+  "vqarad-1196": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Knee joint (patellofemoral joint).**  \nThe rounded kneecap (patella) sits over the femoral condyles in the center of the image, with the tibia below it.",
+   "gt": "Sacroiliac joint"
+  },
+  "vqarad-1203": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes. The image shows a chest X-ray report noting a metal implant, which does not prevent a CXR.",
+   "gt": "yes"
+  },
+  "vqarad-1206": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Right. The lesion is on the right side of the image.",
+   "gt": "Right"
+  },
+  "vqarad-1207": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Left side. The lesion is visible on the left side of the image, while the right side shows only the repeated text pattern.",
+   "gt": "Right"
+  },
+  "vqarad-1212": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Bright white curved streaks and patches along the outer edges.**\n\nThey appear as thin, pale-white crescent-shaped highlights and small white flecks distributed around the dark gray periphery, contrasting sharply with the surrounding gray background.",
+   "gt": "Ribs"
+  },
+  "vqarad-1213": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Peripheral hyperdense opacities are not identifiable.**\n\nThe image is a dense, repeating pattern of grey text-like glyphs (\"MedPix®\", \"dice\", \"meme\") on a dark background, with no radiographic anatomy or peripheral opacities visible.",
+   "gt": "Ribs"
+  },
+  "vqarad-1214": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No skull fractures are visible. The image is a text-only page with no skull or fracture imagery shown.",
+   "gt": "No"
+  },
+  "vqarad-1215": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the skull is not fractured. The image shows only repeated text fragments, with no skull or fracture visible.",
+   "gt": "No"
+  },
+  "vqarad-1216": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No skull fracture is visible. The image is a text-only pattern with no skull or medical scan shown.",
+   "gt": "No"
+  },
+  "vqarad-1217": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the skull is not fractured. The image shows intact skull bones with no visible cracks or breaks.",
+   "gt": "No"
+  },
+  "vqarad-1224": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**PA view** better identifies mediastinal and hilar structures; lateral view better identifies posterior/anterior rib fractures and spine alignment.  \nThe image shows a PA chest radiograph with symmetric lung fields and central mediastinum, contrasted with lateral positioning that profiles the spine and posterior ribs.",
+   "gt": "Right vs left sided pathology"
+  },
+  "vqarad-1226": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this image does not show a pneumothorax. It is a heavily degraded, repetitive grayscale pattern with no recognizable chest anatomy or pleural abnormality visible.",
+   "gt": "No"
+  },
+  "vqarad-1227": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No pneumothorax is visible. The chest X-ray shows normal lung markings without a collapsed lung or pleural air collection.",
+   "gt": "No"
+  },
+  "vqarad-1236": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, they are not flattened. The hemidiaphragms appear as curved, dome-like contours rather than flat horizontal lines.",
+   "gt": "No"
+  },
+  "vqarad-1237": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not flat on either side.\n\nThe diaphragm appears as a curved, dome-like band across the middle of the image rather than a straight horizontal line.",
+   "gt": "No"
+  },
+  "vqarad-1243": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the image is abnormal. It consists almost entirely of repeated, garbled text fragments (\"MedPix\", \"dimen\", \"Upoader\") arranged in a dense, nonsensical pattern rather than a coherent picture.",
+   "gt": "Yes"
+  },
+  "vqarad-1244": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, there are no lesions visible. The image consists only of repeated decorative text fragments on a black background, with no anatomical structures or pathological findings shown.",
+   "gt": "Yes"
+  },
+  "vqarad-1247": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, this is not an MRI.\n\nThe image consists entirely of repeated decorative text and watermark-like lettering (\"MedPic\", \"Eric D Sturgill\", etc.) on a plain background, with no anatomical scan, imaging modality markers, or radiographic structures present.",
+   "gt": "no"
+  },
+  "vqarad-1256": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is heavily obscured by repeated watermark text, so no cardiac borders are discernible.",
+   "gt": "yes"
+  },
+  "vqarad-1264": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**The transverse plane (axial plane).**\n\nThe image shows a cross-sectional slice through the body, with structures arranged around a central axis rather than stacked vertically or front-to-back.",
+   "gt": "Axial"
+  },
+  "vqarad-1274": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Heart. The image shows a stylized anatomical heart shape formed by the dark and light text-like patterns.",
+   "gt": "intestines"
+  },
+  "vqarad-1277": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "**Enlarged/hypertrophied ventricles (ventricular enlargement).**\n\nThe image shows dilated, enlarged ventricular chambers with thickened walls, consistent with ventricular hypertrophy/dilation.",
+   "gt": "Lateral and third ventricular hydrocephalus"
+  },
+  "vqarad-1278": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "No ventricular abnormalities are visible. The image is a text-only graphic with no cardiac imaging, so no ventricular abnormality can be assessed.",
+   "gt": "Lateral and third ventricular hydrocephalus"
+  },
+  "vqarad-1279": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only repeated text and no discernible anatomical structures or localized mass.",
+   "gt": "No"
+  },
+  "vqarad-1280": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No focal mass is visible. The image shows only diffuse, repetitive grayscale patterns with no discrete lesion or localized abnormality.",
+   "gt": "No"
+  },
+  "vqarad-1297": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No.\n\nThe image shows only text and dark, empty-looking regions, with no visible sign of air trapped in the body.",
+   "gt": "No"
+  },
+  "vqarad-1298": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no free air visible.\n\nThe image is filled entirely with repeated text and dark background shapes, with no open or empty space shown.",
+   "gt": "No"
+  },
+  "vqarad-1301": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No pulmonary findings are visible. The image is a heavily degraded, repeated watermark-style pattern with no discernible chest radiograph or lung structures.",
+   "gt": "No"
+  },
+  "vqarad-1302": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No obvious abnormality is visible. The lung fields appear clear and symmetric, with no focal opacity or consolidation shown in this image.",
+   "gt": "No"
+  },
+  "vqarad-1324": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No abnormal findings. The image shows only repeated decorative text (\"MedPic®\") and faint background patterns, with no anatomical structures or clinical abnormalities visible.",
+   "gt": "Yes"
+  },
+  "vqarad-1325": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, the image is abnormal. It is a garbled, repeating collage of text fragments and shapes rather than a coherent picture.",
+   "gt": "Yes"
+  },
+  "vqarad-1330": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Albinism / oculocutaneous albinism (hypopigmentation)**\n\nThe image shows a person with strikingly pale, white-pigmented skin and hair, consistent with albinism.",
+   "gt": "Diverticulitis"
+  },
+  "vqarad-1331": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Pulmonary fibrosis / interstitial lung disease (with possible bronchiectasis).**\n\nThe chest CT shows diffuse bilateral interstitial markings with patchy ground-glass and consolidative opacities throughout both lungs, consistent with fibrotic/interstitial lung disease.",
+   "gt": "Diverticulitis"
+  },
+  "vqarad-1345": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Coronal plane. The image shows a coronal cross-section of the torso, with the liver and spleen visible side by side in the upper abdomen.",
+   "gt": "Axial"
+  },
+  "vqarad-1354": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the heart is not enlarged. The chest X-ray shows a normal-sized cardiac silhouette with no widening of the heart shadow.",
+   "gt": "Yes"
+  },
+  "vqarad-1355": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No — cardiomegaly is not shown. The image is a dark, text-like pattern with no chest X-ray or cardiac silhouette visible.",
+   "gt": "Yes"
+  },
+  "vqarad-1358": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Bright specks are gallstones (cholelithiasis). The image shows multiple small white/bright foci scattered within the dark gallbladder lumen, consistent with stones.",
+   "gt": "Gallstones"
+  },
+  "vqarad-1359": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a text-only graphic with no anatomical scan or illustration of the gallbladder, so gallstones cannot be identified.",
+   "gt": "Yes"
+  },
+  "vqarad-1369": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No.\n\nThe image shows only repeated text and thin curved lines, with no bowel or air visible.",
+   "gt": "yes"
+  },
+  "vqarad-1370": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No bowel gas is visible. The image is a black-and-white text-like pattern with no recognizable bowel or abdominal anatomy to assess.",
+   "gt": "yes"
+  },
+  "vqarad-1373": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Left and right tributaries** (the two lateral vessel branches).  \nThe image shows a vessel diagram with two tributary branches flanking the central vessel, both marked as impacted.",
+   "gt": "left ACA and MCA"
+  },
+  "vqarad-1384": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Liver. The image shows a hepatic ultrasound report with repeated \"Liver\" labels and liver-related pathology text.",
+   "gt": "brain"
+  },
+  "vqarad-1374": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No blood vessels are shown.**\n\nThe image contains only repeated decorative text (\"MedPix®\", \"MedPix\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"MedPix®\", \"",
+   "gt": "left ACA and MCA"
+  },
+  "vqarad-1385": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Repeated text blocks / typographic layout fragments.**\n\nThe image shows only dense, repeated strings of text (e.g., \"dicci\", \"MedPic\", \"NEURO\") arranged in blocks, with no anatomical or biological structures visible.",
+   "gt": "Caudate, putamen, left parietal"
+  },
+  "vqarad-1394": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a chest radiograph with no visible subdiaphragmatic free air or other sign of pneumoperitoneum.",
+   "gt": "no"
+  },
+  "vqarad-1395": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The diaphragm appears as a continuous dark band with no visible gap or free-air space beneath it.",
+   "gt": "no"
+  },
+  "vqarad-1406": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Cardiovascular (circulatory) system. The image shows a heart-like organ with branching blood vessels and vessel networks.",
+   "gt": "brain"
+  },
+  "vqarad-1407": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A repeating text pattern (a tiled \"MedPix\" watermark/label grid). The image shows the same short strings (\"MedPix\", \"W 796 : L 501\", etc.) repeated in rows across the frame.",
+   "gt": "brain"
+  },
+  "vqarad-1408": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**MedPix® watermark / placeholder graphic, not a pathology image.**\n\nThe image contains only repeated \"MedPix®\" and \"Darrell Ditton\" text labels with no anatomical scan, lesion, or clinical finding visible.",
+   "gt": "kidney cyst"
+  },
+  "vqarad-1409": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Likely a mass or tumor (e.g., a lesion/neoplasm).**\n\nThe image shows a grayscale medical-style scan with a large, rounded, shaded region and repeated \"MedPic\" labels, consistent with an imaging depiction of a mass rather than a normal anatomical structure.",
+   "gt": "kidney cyst"
+  },
+  "vqarad-1428": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the borders are not well-defined.\n\nThe mass appears as a diffuse, blurry gray region with soft, indistinct edges that fade gradually into the black background rather than forming a sharp boundary.",
+   "gt": "No"
+  },
+  "vqarad-1429": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — borders are not well-defined and the interior is not homogeneous. The image shows a faint, irregular outline with patchy light and dark areas and scattered text fragments inside it.",
+   "gt": "No"
+  },
+  "vqarad-1430": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not homogeneous. The interior shows varied light and dark patches, including a distinct dark spot near the center-right.",
+   "gt": "No"
+  },
+  "vqarad-1431": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Yes, it is well circumscribed. The lesion appears as a rounded, clearly bounded mass with smooth margins distinct from the surrounding tissue.",
+   "gt": "No"
+  },
+  "vqarad-1432": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not homogeneous.\n\nThe image shows a dark background with scattered lighter patches and irregular markings, indicating variation rather than uniform composition.",
+   "gt": "No"
+  },
+  "vqarad-1433": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No — it is not well circumscribed or homogeneous. The image shows an irregular, lobulated mass with internal heterogeneity (mixed dark and lighter areas) and ill-defined margins rather than a smooth, uniform outline.",
+   "gt": "No"
+  },
+  "vqarad-1436": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "From directly above (top-down aerial view). The image shows a flat, overhead view of a circular/oval structure with no perspective depth or horizon.",
+   "gt": "axial"
+  },
+  "vqarad-1437": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "MedPic® 512 x NEU. The top-right label explicitly reads \"MedPic® 512 x NEU,\" identifying the plane.",
+   "gt": "axial"
+  },
+  "vqarad-1462": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Lungs (two lung lobes).**\n\nThe two dark humps at the base sit symmetrically on either side of the central spine-like column, matching the paired lung fields of a chest X-ray.",
+   "gt": "Diaphragm"
+  },
+  "vqarad-1463": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No clear liver abnormality is visible. The image shows only repeated decorative text and no liver scan or liver findings to assess.",
+   "gt": "yes"
+  },
+  "vqarad-1464": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it does not look normal. The liver appears enlarged and abnormally shaped, with irregular dark and light areas visible in the scan.",
+   "gt": "yes"
+  },
+  "vqarad-1468": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only the bowel walls and surrounding text, with no visible air outside them.",
+   "gt": "No"
+  },
+  "vqarad-1469": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image is a text-only page with no radiograph or other visual depiction of the abdomen, so pneumoperitoneum cannot be assessed.",
+   "gt": "No"
+  },
+  "vqarad-1474": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Musculoskeletal / skeletal system (standing posture).**\n\nThe image shows a standing figure labeled \"STANDING\" with height \"72 inches,\" indicating upright posture and skeletal alignment rather than an internal organ system.",
+   "gt": "chest"
+  },
+  "vqarad-1477": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not pathologic. The area under the diaphragm shows normal lung markings with no abnormal opacity, fluid, or gas collection visible.",
+   "gt": "No"
+  },
+  "vqarad-1478": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No.  \nThe subdiaphragmatic region shows no distinct radiolucent air pocket; the image is too degraded and repetitive to identify free air reliably.",
+   "gt": "No"
+  },
+  "vqarad-1486": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only garbled repeated text (\"MedPix\" and similar fragments) with no ultrasound or imaging of the biliary ducts.",
+   "gt": "Yes"
+  },
+  "vqarad-1488": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Left ventricle. The mass sits on the left side of the heart image, within the left ventricular chamber.",
+   "gt": "4th ventricle"
+  },
+  "vqarad-1497": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not a normal liver. The image shows a liver with abnormal, irregular dark and light patches and distorted contours rather than a smooth, uniform appearance.",
+   "gt": "no"
+  },
+  "vqarad-1498": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, contrast is used. The image shows bright white text and thin white lines standing out sharply against a solid black background.",
+   "gt": "yes"
+  },
+  "vqarad-1499": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No contrast is visible. The image is almost entirely black with only faint gray text fragments, so no arteries or veins can be distinguished.",
+   "gt": "Yes"
+  },
+  "vqarad-1502": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not hyperdense. The lesion appears hypodense (dark) relative to the surrounding tissue, with a faint rim rather than bright white attenuation.",
+   "gt": "No"
+  },
+  "vqarad-1504": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not pathologic. The air under the diaphragm appears as normal dark (radiolucent) lung/air spaces on this chest radiograph, with no abnormal opacity or collection visible.",
+   "gt": "No"
+  },
+  "vqarad-1505": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No.\n\nThe subdiaphragmatic region shows no radiolucent gas pocket separating the diaphragm from the underlying structures.",
+   "gt": "No"
+  },
+  "vqarad-1510": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "X-ray radiography. The image shows a grayscale chest X-ray with dark lung fields, pale ribs and spine, and faint watermark text overlaid across the film.",
+   "gt": "XR"
+  },
+  "vqarad-1519": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the aorta size is not abnormal.\n\nThe aorta appears normal in size, with no visible dilation or enlargement in the image.",
+   "gt": "No"
+  },
+  "vqarad-1520": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the aorta is not dilated. The image contains only repeated text and no aortic imaging, so dilation cannot be assessed.",
+   "gt": "No"
+  },
+  "vqarad-1523": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "The right upper lobe. It shows the fewest dark opacities, appearing mostly clear compared with the more mottled lower lobes.",
+   "gt": "Upper left"
+  },
+  "vqarad-1526": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Luminal surface enhancement / mucosal enhancement**\n\nThe image shows repeated bright, high-contrast luminal-surface markings and text-like patterns along the luminal border, indicating enhancement of the luminal surface.",
+   "gt": "mucosal hyperemia"
+  },
+  "vqarad-1528": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No contrast. The small bowel loops visible in the image are uniformly dark and show no bright contrast-filled lumen.",
+   "gt": "Yes"
+  },
+  "vqarad-1531": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Right kidney.**  \nThe bright ovoid mass sits just lateral to the kidney-shaped organ on the right side of the scan.",
+   "gt": "ascending colon"
+  },
+  "vqarad-1533": {
+   "kind": "closed",
+   "said": null,
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Two small focal white spots (likely punctate hyperintensities).**  \nThey appear as two isolated bright white dots within the darker gray regions of the image, distinct from the surrounding diffuse shading.",
+   "gt": "Yes"
+  },
+  "vqarad-1534": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it is within normal size limits. The abdominal aorta appears as a narrow, uniform tubular structure with no visible dilatation or focal widening.",
+   "gt": "Yes"
+  },
+  "vqarad-1544": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only repeated text and decorative lines, with no anatomical depiction of an encephalon.",
+   "gt": "No"
+  },
+  "vqarad-1547": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the clavicles are not fractured. The chest X-ray shows intact clavicles with no visible fracture lines or displacement.",
+   "gt": "No"
+  },
+  "vqarad-1551": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The left kidney. The image shows fluid (a bright white area) surrounding the kidney on the left side of the scan.",
+   "gt": "Right"
+  },
+  "vqarad-1555": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, pneumo intestinalis is not present. The image contains only repeated text fragments and no radiographic or anatomical depiction of pneumatosis intestinalis.",
+   "gt": "yes"
+  },
+  "vqarad-1561": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, it is abnormal. The image is a garbled, repeating collage of text fragments (\"dicci\", \"MedPic\", \"NEUR\") rather than a coherent picture.",
+   "gt": "Yes"
+  },
+  "vqarad-1563": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, both sides are affected.\n\nThe repeated text and markings appear symmetrically across both the left and right halves of the image.",
+   "gt": "yes"
+  },
+  "vqarad-1565": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A small ring-like mark.  \nIt appears as a pale circular loop with a dark center on the right anterior chest wall.",
+   "gt": "Mediport"
+  },
+  "vqarad-1584": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a decorative, text-like pattern with no kidney imaging or hydronephrosis visible.",
+   "gt": "No"
+  },
+  "vqarad-1588": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the kidneys are not present.\n\nThe image shows only a stylized, text-like graphic with no anatomical structures or kidney shapes visible.",
+   "gt": "yes"
+  },
+  "vqarad-1591": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a grayscale chest radiograph with no visible air-fluid interface or level.",
+   "gt": "No"
+  },
+  "vqarad-1593": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a chest X-ray with no chest tube visible.",
+   "gt": "No"
+  },
+  "vqarad-1600": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only text and decorative borders, with no abdominal imaging to indicate pneumoperitoneum.",
+   "gt": "Yes"
+  },
+  "vqarad-1605": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a text-only graphic with no CT scan or anatomical content visible.",
+   "gt": "Yes"
+  },
+  "vqarad-1606": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, nodules are present in both lungs. The image shows multiple small, rounded opacities scattered symmetrically across both lung fields.",
+   "gt": "yes"
+  },
+  "vqarad-1609": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bottom center. The dark mass sits in the lower middle of the image, below the lighter upper region.",
+   "gt": "anterior mediastinum"
+  },
+  "vqarad-1610": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**Solid.** The pancreas appears as a continuous gray parenchymal organ with no fluid-filled cystic cavities visible in the image.",
+   "gt": "Cystic"
+  },
+  "vqarad-1615": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only diffuse, hazy opacification with no distinct horizontal fluid interface visible.",
+   "gt": "No"
+  },
+  "vqarad-1618": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The abdominal cavity appears uniformly filled with soft-tissue density, with no dark gas pockets visible.",
+   "gt": "No"
+  },
+  "vqarad-1625": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The mass is not determinable from the image.\n\nThe image contains only repeated text fragments and no visible object, scale, or measurement that indicates a mass.",
+   "gt": "5mm"
+  },
+  "vqarad-1628": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. No EKG leads or wires are visible on the patient in the image.",
+   "gt": "Yes"
+  },
+  "vqarad-1631": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not a normal image. The image is filled with repeated, garbled text fragments (\"MedPix®\", \"dcd5a5...\") arranged in a symmetrical pattern rather than depicting a real scene or subject.",
+   "gt": "No"
+  },
+  "vqarad-1632": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, they are well circumscribed. The nodules appear as discrete, rounded opacities with clear margins that stand out distinctly against the surrounding lung parenchyma.",
+   "gt": "Yes"
+  },
+  "vqarad-1633": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is corrupted/garbled. The image shows a distorted oval shape filled with repeated fragments of text (\"MedPi\", \"dic\") instead of a coherent picture.",
+   "gt": "No"
+  },
+  "vqarad-1634": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the appendix is not enlarged. The image shows only repeated text labels (\"MedPic\", \"MedPix\", etc.) with no anatomical scan or appendix visible.",
+   "gt": "yes"
+  },
+  "vqarad-1635": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Sagittal plane.**\n\nThe image is a sagittal MRI slice, with the brain's midline structures (including the corpus callosum and ventricles) visible in cross-section and the \"R\"/\"L\" labels marking right and left sides.",
+   "gt": "Axial"
+  },
+  "vqarad-1637": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**CT (computed tomography).**\n\nThe image shows a grayscale axial slice of the torso with the characteristic cross-sectional anatomy and scanner-style layout of CT, rather than the bright white bone signal of MRI or the plain projection of an X-ray.",
+   "gt": "plain film"
+  },
+  "vqarad-1641": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, there is no air under the diaphragm.\n\nThe image shows the diaphragm as a continuous muscular sheet with no dark, air-filled gap beneath it.",
+   "gt": "No"
+  },
+  "vqarad-1643": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Abnormal. The image is a garbled, repetitive collage of text fragments and mirrored shapes rather than a coherent scene.",
+   "gt": "Abnormal"
+  },
+  "vqarad-1648": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "MRI scan. The image shows a grayscale axial brain MRI slice with characteristic white matter, gray matter, and CSF contrast patterns.",
+   "gt": "MRI"
+  },
+  "vqarad-1654": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "At the top and bottom edges; the densest clusters of repeated text labels appear along the upper and lower margins of the image.",
+   "gt": "Frontal and Occipital"
+  },
+  "vqarad-1656": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No infarcts are visible.**\n\nThe image is a dense, garbled block of repeated text fragments (e.g., \"dimensionale,\" \"Stevens,\" \"Uploader\") with no anatomical structures, imaging modality, or lesion features that would show infarction.",
+   "gt": "basal ganglia, cerebellum, cerebral cortex"
+  },
+  "vqarad-1659": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The midline structures (the central vertical line of text) stay aligned in the same position throughout the image, with no lateral deviation.",
+   "gt": "No"
+  },
+  "vqarad-1665": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only garbled repeated text (\"MedPix\", \"W 744 : L 116\") with no CT scan or anatomical content visible.",
+   "gt": "No"
+  },
+  "vqarad-1671": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**Recent/acute hemorrhage.**\n\nThe image shows a dark (hypointense) hemorrhagic lesion on the scan, which indicates bleeding occurred recently rather than long ago.",
+   "gt": "early hemorrhage"
+  },
+  "vqarad-1672": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "No, the spleen is not present.\n\nThe image contains only repeated text labels (\"MedPic\", \"MedPix\", and source/uploader credits) with no anatomical scan or illustration showing the spleen.",
+   "gt": "On the patient's left"
+  },
+  "vqarad-1673": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the left kidney appears normal.\n\nThe kidney on the left side of the image shows a normal shape and position without visible enlargement, stones, or other abnormality.",
+   "gt": "Yes"
+  },
+  "vqarad-1677": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No adenopathy is visible. The chest radiograph shows no enlarged lymph nodes or abnormal lymph node-related findings.",
+   "gt": "No"
+  },
+  "vqarad-1678": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "The right lung (left side of the image) is hyperinflated. In the image, the dark lung fields on the left side of the chest are larger and more expanded than those on the right.",
+   "gt": "Bilateral lungs"
+  },
+  "vqarad-1690": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, they are not enlarged. The bronchial airways appear normal in caliber, with no visible widening or dilation on this chest imaging.",
+   "gt": "Yes"
+  },
+  "vqarad-1696": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "**T1-weighted MRI.**\n\nThe image shows bright white matter and dark CSF, with the text \"MedPic\" and \"MRI\" visible in the header.",
+   "gt": "DWI Diffusion weighted"
+  },
+  "vqarad-1703": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not a normal image. The image shows a repeating, garbled pattern of text fragments and symbols rather than a coherent scene or recognizable subject.",
+   "gt": "No"
+  },
+  "vqarad-1708": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No cortical atrophy is evident. The image shows only repeated text labels (\"MedPix®\", \"NEUR\", \"120 r\") on a black background, with no brain imaging or anatomical scan to assess cortical atrophy.",
+   "gt": "No"
+  },
+  "vqarad-1710": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The lesions appear as scattered hypodense (dark) areas without a bright enhancing rim, and the image is too degraded to confirm enhancement.",
+   "gt": "No"
+  },
+  "vqarad-1711": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "**CT (computed tomography).**\n\nThe image shows a grayscale axial CT slice of the abdomen with characteristic cross-sectional anatomy and faint repeated \"MedPix\" watermark text typical of a CT case display.",
+   "gt": "CT"
+  },
+  "vqarad-1714": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, they are preserved. Both costophrenic angles are visible and unobstructed on the frontal chest radiograph, with no pleural effusion or blunting at the lung bases.",
+   "gt": "Yes"
+  },
+  "vqarad-1717": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image is heavily degraded by repeated watermark-like text overlays, and no diaphragm anatomy is discernible.",
+   "gt": "no"
+  },
+  "vqarad-1719": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a stylized, text-like graphic with no visible abdominal aorta or anatomical imaging to assess.",
+   "gt": "No"
+  },
+  "vqarad-1722": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image shows only a heavily degraded, repeated watermark-like pattern with no discernible chest radiograph or lymph node findings to assess.",
+   "gt": "No"
+  },
+  "vqarad-1724": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "Left side. The gastric bubble appears in the upper-left portion of the chest radiograph, on the patient's left.",
+   "gt": "Right side"
+  },
+  "vqarad-1727": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3333333333333333,
+   "answer": "Bottom edge; the opacity is shown by the faint, translucent text strip along the bottom of the image.",
+   "gt": "Right of the midline, superior to the right hilum"
+  },
+  "vqarad-1729": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The chest radiograph shows no visible rib fracture or displaced rib fragments.",
+   "gt": "No"
+  },
+  "vqarad-1734": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "About 20 cm wide. The white oval mass spans roughly the width of the image, which is labeled \"MedPic®\" and appears to be a small medical image about 20 cm across.",
+   "gt": "2.5cm x 1.7cm x 1.6cm"
+  },
+  "vqarad-1747": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Both sides. The image shows patchy light-gray opacity in both the left and right lung fields.",
+   "gt": "Both"
+  },
+  "vqarad-1748": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Bilateral. Both sides of the chest show matching hazy, streaky opacity patterns in the image.",
+   "gt": "Bilateral"
+  },
+  "vqarad-1765": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it is enlarged. The appendix appears as a prominent, swollen dark region within the lighter surrounding tissue.",
+   "gt": "Yes"
+  },
+  "vqarad-1766": {
+   "kind": "closed",
+   "said": "yes",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Yes, normal in size. The appendix appears as a small, thin-walled tubular structure without enlargement or distension.",
+   "gt": "Yes"
+  },
+  "vqarad-1784": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not supine. The image shows a prone (face-down) position, with the patient's back and posterior torso visible rather than the chest or face.",
+   "gt": "Yes"
+  },
+  "vqarad-1785": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, the patient is not supine. The image shows a prone (face-down) position, with the back and posterior torso visible rather than the chest and abdomen.",
+   "gt": "Yes"
+  },
+  "vqarad-1788": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bottom-right area; three faint circular gray patches appear near the lower-right edge of the image.",
+   "gt": "Stomach"
+  },
+  "vqarad-1789": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Bottom-right area; three dark circular patches appear there against the pale background.",
+   "gt": "Stomach"
+  },
+  "vqarad-1795": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, this is not an axial brain view. The image shows a repeating text pattern (\"MedPix®\" and \"7d...\") rather than anatomical brain slices.",
+   "gt": "yes"
+  },
+  "vqarad-1798": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The liver appears uniformly dense, with no hypodense (dark) areas visible in the image.",
+   "gt": "Yes"
+  },
+  "vqarad-1799": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No.  \nThe image is a text-only panel with no liver scan or anatomical image showing a hypodensity.",
+   "gt": "Yes"
+  },
+  "vqarad-1802": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, it is not an x-ray. The image is a stylized graphic with repeated text and decorative shapes rather than a radiographic view of bones or internal structures.",
+   "gt": "no"
+  },
+  "vqarad-1825": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Text document. The image consists entirely of repeated black-on-white text strings such as \"MedPix®\" and \"Nicole Sarbu,\" with no pictures or other visual elements.",
+   "gt": "Motion"
+  },
+  "vqarad-1826": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "A repeating text-pattern artifact. The image shows the same phrase (\"MedPix®\" / \"MedPix\") tiled repeatedly across a dark background in a grid-like pattern.",
+   "gt": "Motion"
+  },
+  "vqarad-1839": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Axial view. The brain is shown as a horizontal cross-section with left-right symmetry and no vertical front-back profile.",
+   "gt": "Axial"
+  },
+  "vqarad-1840": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Coronal cross section. The image shows a brain slice viewed front-to-back with left-right symmetry across the midline, typical of a coronal plane rather than a sagittal or axial view.",
+   "gt": "Axial"
+  },
+  "vqarad-1841": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only a text string of repeated \"MedPic\" labels with no scan or contrast-related content visible.",
+   "gt": "Yes"
+  },
+  "vqarad-1842": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image is a non-contrast CT scan, showing only the plain scan text with no contrast-enhanced findings visible.",
+   "gt": "Yes"
+  },
+  "vqarad-1865": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "FLAIR. The image shows bright white hyperintense lesions against a dark background with no visible CSF signal suppression pattern typical of T1/T2, consistent with FLAIR-weighted MRI.",
+   "gt": "FLAIR"
+  },
+  "vqarad-1866": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Ultrasound (obstetric/abdominal sonography).**\n\nThe image shows grayscale B-mode ultrasound frames with speckled echogenic texture, dark acoustic shadows, and scan-header text (e.g., \"MedPix®\", \"AF\", \"AM\", \"SP\") typical of a sonographic report rather than CT/MRI slices.",
+   "gt": "MR-FLAIR"
+  },
+  "vqarad-1867": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**No hyperdense lesions are visible at the aorta's edges.** The image is a text-only graphic of repeated \"MedPix\" labels and metadata, with no radiographic scan or aorta shown, so nothing depicts aortic lesions.",
+   "gt": "Calcified atherosclerosis"
+  },
+  "vqarad-1868": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Bright white patches around the aorta.**\n\nIn the image, the aorta appears as a dark central region bordered by bright white hyperintense areas, with the surrounding tissue showing alternating dark and white patches.",
+   "gt": "Calcified atherosclerosis"
+  },
+  "vqarad-1873": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, not clearly hyperinflated. The chest X-ray shows normal lung volumes without obvious overexpansion, though the image quality and positioning limit assessment.",
+   "gt": "yes"
+  },
+  "vqarad-1874": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Hyperinflation. The lungs appear enlarged and overly lucent with flattened diaphragmatic contours, suggesting hyperinflation rather than hypoinflation.",
+   "gt": "Hyperinflation"
+  },
+  "vqarad-1875": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No, it does not appear flat. The left hemidiaphragm is visible as a curved, dome-shaped contour rather than a straight horizontal line.",
+   "gt": "Yes"
+  },
+  "vqarad-1876": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The left hemidiaphragm contour is not flattened; the image shows no clear flattening of that contour.",
+   "gt": "Yes"
+  },
+  "vqarad-1878": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Normal. The small bubbles appear as scattered dark spots within the fluid-filled chambers, consistent with ordinary trapped air rather than a pathological finding.",
+   "gt": "abnormal"
+  },
+  "vqarad-1879": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "Normal. The lumen is clear and unobstructed, with only small scattered air bubbles and no abnormal findings visible.",
+   "gt": "abnormal"
+  },
+  "vqarad-1887": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.5,
+   "answer": "**T1-weighted sequence.**\n\nThe image shows a grayscale MRI with bright white matter and dark CSF/fluid spaces, characteristic of T1 weighting.",
+   "gt": "T2-weighted"
+  },
+  "vqarad-1896": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.3076923076923077,
+   "answer": "**No pathology is visible — the image is corrupted/garbled text.**\n\nThe image contains only repeated, overlapping strings of text (e.g., \"MedPix\", \"45\", \"W 357 : L 62\") on a black background, with no anatomical or radiological content to interpret.",
+   "gt": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy"
+  },
+  "vqarad-1897": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.23076923076923078,
+   "answer": "**No visible abnormality; the scan appears normal.**\n\nThe image shows only a dark background with repeated watermark-like text (\"MedPix\", \"45\", \"W 357 : L 62\") and no discernible anatomical structures, organs, or pathology to identify.",
+   "gt": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy"
+  },
+  "vqarad-1906": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the sulci appear normal.\n\nThe image shows symmetric, evenly spaced sulci without focal widening, asymmetry, or distortion.",
+   "gt": "No"
+  },
+  "vqarad-1907": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the sulci look normal. The image shows symmetric, evenly spaced sulci across both hemispheres without focal widening, distortion, or asymmetry.",
+   "gt": "No"
+  },
+  "vqarad-1914": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Bilateral pulmonary consolidation / pneumonia** (with possible pleural effusion).\n\nThe chest X-ray shows patchy white opacities in both lung fields, denser on the right, consistent with consolidation rather than a normal clear lung.",
+   "gt": "cavum vergae"
+  },
+  "vqarad-1915": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Incidental finding: bilateral symmetrical dark markings / \"MedPix®\" watermark text repeated across the image.\n\nThe image shows the same \"MedPix®\" label and mirrored dark pattern tiled symmetrically on both sides, indicating a duplicated/reflected graphic rather than a genuine anatomical finding.",
+   "gt": "cavum vergae"
+  },
+  "vqarad-1921": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "CT scan. The image shows a CT report layout with repeated scan metadata and no MRI-specific sequence labels.",
+   "gt": "MRI"
+  },
+  "vqarad-1922": {
+   "kind": "open",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "MRI. The image shows MRI-style scan data with modality labels such as \"MRI\" and \"MRI scan\" visible in the text.",
+   "gt": "MRI"
+  },
+  "vqarad-1925": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "Coronal plane. The image shows a frontal (coronal) cross-section of the torso, with the body's left-right width displayed symmetrically rather than a sagittal profile.",
+   "gt": "axial"
+  },
+  "vqarad-1945": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, they appear normal in size. The ventricles are visible as small, narrow spaces within the brain tissue, not enlarged or dilated.",
+   "gt": "no"
+  },
+  "vqarad-1946": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, not abnormal. The ventricles appear normal in size, with no visible enlargement or distortion in the scan.",
+   "gt": "no"
+  },
+  "vqarad-1947": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No tracheal deviation is visible. The trachea appears midline, with no lateral shift discernible in this image.",
+   "gt": "No"
+  },
+  "vqarad-1948": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No, the trachea is not deviated. The tracheal column appears midline and vertical, centered between the two lung fields.",
+   "gt": "No"
+  },
+  "vqarad-1949": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Osteoporosis / vertebral compression fractures**\n\nThe lateral spine radiograph shows collapsed, wedge-shaped vertebrae with reduced height and kyphotic curvature, consistent with osteoporotic compression fractures.",
+   "gt": "appendicitis"
+  },
+  "vqarad-1950": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "**Osteoporosis / vertebral compression fracture**\n\nThe lateral spine radiograph shows collapsed, wedge-shaped vertebral bodies with reduced height and concave posterior margins, consistent with osteoporotic vertebral fractures.",
+   "gt": "appendicitis"
+  },
+  "vqarad-1963": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "**No obstruction is visible.**\n\nThe image shows only repeated text (\"MedPic\", \"e60e6c...\", \"MCMC...\") on a black background, with no objects, barriers, or other elements that would indicate an obstruction.",
+   "gt": "proximal aspect of the appendix"
+  },
+  "vqarad-1964": {
+   "kind": "open",
+   "exact": false,
+   "recall": 0.2,
+   "answer": "No obstruction is visible. The image shows only repeated text fragments on a black background, with no physical object or blockage depicted.",
+   "gt": "proximal aspect of the appendix"
+  },
+  "vqarad-1993": {
+   "kind": "closed",
+   "said": "no",
+   "exact": false,
+   "recall": 0.0,
+   "answer": "No. The image shows only repeated text labels and curved lines, with no anatomical illustration or highlighted GI tract visible.",
+   "gt": "yes"
+  },
+  "vqarad-1997": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No. The image is too degraded and repetitive to show any recognizable heart enlargement.",
+   "gt": "No"
+  },
+  "vqarad-1998": {
+   "kind": "closed",
+   "said": "no",
+   "exact": true,
+   "recall": 1.0,
+   "answer": "No cardiomegaly is evident. The heart silhouette appears normal in size relative to the chest, with no enlargement of the cardiac shadow on this frontal chest radiograph.",
+   "gt": "No"
+  }
+ }
+}

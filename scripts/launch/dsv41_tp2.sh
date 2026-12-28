@@ -8,13 +8,16 @@
 #   MODEL_DIR=/home/spark/models/<ours> ./dsv41_tp2.sh up        start both ranks, wait for /v1/models
 #   LOAD_FORMAT=dummy MODEL_DIR=... ./dsv41_tp2.sh up          G0 fit / speed probe without weights
 #   ./dsv41_tp2.sh status | logs [head|worker] | down
-# Knobs (env): IMAGE SERVED PORT MAX_LEN MAX_SEQS MAX_BATCH UTIL KV_BYTES SPEC (JSON or empty = off) GRAPH KERNEL_CONFIG TEXT_ONLY EXTRA HEAD WORKER
+# Knobs (env): IMAGE SERVED PORT MAX_LEN MAX_SEQS MAX_BATCH UTIL KV_BYTES SPEC (JSON or empty = off) GRAPH KERNEL_CONFIG TEXT_ONLY EXTRA HEAD WORKER PLUGIN
 #   DOCKER_ENV="VLLM_EXL3_HEAD=mxfp8 ..." (extra container env, same on both ranks)
 #   INDEXER_LOGITS_MB=128 EXPANDABLE_SEGMENTS=1 (opt-in memory knobs, both off by default; see "Memory" below)
 set -euo pipefail
 HEAD=${HEAD:-spark}; WORKER=${WORKER:-spark2}
 FAB_IF=${FAB_IF:-enp1s0f0np0}; FAB_HCA=${FAB_HCA:-rocep1s0f0}
-IMAGE=${IMAGE:-dsv41-serve:v6}   # the release image: patches 0001-0008, 0010-0021 and 0023-0039 + the plugin (README quickstart)
+IMAGE=${IMAGE:-dsv41-serve:v7}   # the release image: patches 0001-0008, 0010-0021 and 0023-0039 + the plugin (README quickstart); v2.2 = v6 + the plugin's expert streaming, same text and speed on v2.1
+# PLUGIN=<a vllm_exl3_moe dir at the same path on both nodes>: mounted over the image's copy, to test a plugin before an
+# image ships it. Empty (default): the image's own plugin.
+PLUGIN=${PLUGIN:-}
 SERVED=${SERVED:-dsv41}; PORT=${PORT:-8000}
 MAX_LEN=${MAX_LEN:-262144}; MAX_SEQS=${MAX_SEQS:-2}; MAX_BATCH=${MAX_BATCH:-2048}; UTIL=${UTIL:-0.88}
 # KV pool pinned per rank instead of sized from UTIL: 2.5 GiB, as Mia-AiLab's kit ships (KV_CACHE_MEMORY_BYTES, her README:
@@ -115,6 +118,7 @@ launch() {   # $1 node  $2 rank  $3 master ip  $4 self ip  $5 gid
     docker run -d --name $NAME --network host --ipc host --shm-size 64g --gpus all --device /dev/infiniband \
       --ulimit memlock=-1 --ulimit stack=67108864 --restart no --entrypoint /bin/bash \
       -v '$MODEL_DIR':'$MODEL_DIR':ro -v /tmp/$NAME.sh:/serve.sh:ro -v \$HOME/.cache/dsv41-serve:/root/.cache \
+      ${PLUGIN:+-v $PLUGIN:/usr/local/lib/python3.12/dist-packages/vllm_exl3_moe:ro} \
       -e NCCL_IB_HCA=$FAB_HCA -e NCCL_IB_GID_INDEX=$gid -e NCCL_IB_DISABLE=0 -e NCCL_NET=IB \
       -e NCCL_SOCKET_IFNAME=$FAB_IF -e GLOO_SOCKET_IFNAME=$FAB_IF -e TP_SOCKET_IFNAME=$FAB_IF \
       -e VLLM_HOST_IP=$self -e VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800 -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \

@@ -1,0 +1,200 @@
+{"id": "1001", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1000", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1005", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1012", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1019", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "102", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1021", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1051", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1040", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true, true], "inst_loose": [false, true, true]}
+{"id": "1069", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false, true], "inst_loose": [true, false, true]}
+{"id": "1075", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1072", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1082", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1087", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1092", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1098", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1107", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1108", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1094", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1122", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1128", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1127", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true], "inst_loose": [false, true]}
+{"id": "1129", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1130", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1131", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1132", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true], "inst_loose": [false, true]}
+{"id": "1139", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1147", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1137", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1148", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1153", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1162", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1174", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true, true], "inst_loose": [false, true, true]}
+{"id": "1180", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1187", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1154", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1203", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1217", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1219", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "122", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1220", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1233", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, false], "inst_loose": [false, false]}
+{"id": "1216", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1237", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1242", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1236", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1246", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1248", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1251", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1259", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1262", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1258", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1268", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1265", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1281", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "127", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1286", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1287", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "13", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1305", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1300", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false, true], "inst_loose": [true, false, true]}
+{"id": "1314", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false, true], "inst_loose": [true, true]}
+{"id": "1307", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1325", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1322", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1332", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1348", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "136", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1342", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1361", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1372", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1375", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1367", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1379", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1381", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1377", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1389", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1392", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1402", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1393", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "142", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1418", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "143", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1436", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1446", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1476", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1466", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1477", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1481", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1480", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1508", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1512", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1516", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1498", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1518", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "152", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1535", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1537", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1546", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1531", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1548", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1561", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true], "inst_loose": [false, true]}
+{"id": "1551", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1571", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1580", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1582", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1591", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1592", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1593", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1566", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1601", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "16", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1619", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1609", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1620", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1629", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1627", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true, true], "inst_loose": [false, true, true]}
+{"id": "1634", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false], "inst_loose": [true]}
+{"id": "163", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "164", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1644", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1645", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false], "inst_loose": [true]}
+{"id": "1646", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1653", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false, true], "inst_loose": [true, true]}
+{"id": "1643", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1656", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1658", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1659", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1667", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "167", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1675", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1670", "prompt_strict": false, "prompt_loose": true, "inst_strict": [true, false, true], "inst_loose": [true, true, true]}
+{"id": "1686", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "168", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1705", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1691", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1713", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1730", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1738", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1739", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1733", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1746", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1759", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1776", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1773", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1779", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1781", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1793", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1800", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1802", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "179", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1813", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "181", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false], "inst_loose": [true]}
+{"id": "1825", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1834", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1823", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1843", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true], "inst_loose": [false, true]}
+{"id": "1845", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1857", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1837", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1858", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1879", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1880", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1886", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1883", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, true], "inst_loose": [false, true]}
+{"id": "1897", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1893", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1902", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1906", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "19", "prompt_strict": false, "prompt_loose": false, "inst_strict": [true, false], "inst_loose": [true, false]}
+{"id": "1922", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1927", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1928", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1934", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1908", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1936", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1939", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1943", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1944", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1964", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false, false], "inst_loose": [false, false]}
+{"id": "1954", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "1967", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "1996", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "1980", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "1999", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "201", "prompt_strict": false, "prompt_loose": true, "inst_strict": [false], "inst_loose": [true]}
+{"id": "2015", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "202", "prompt_strict": false, "prompt_loose": false, "inst_strict": [false], "inst_loose": [false]}
+{"id": "2010", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2028", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2034", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2023", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2035", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true, true], "inst_loose": [true, true, true]}
+{"id": "2063", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "2069", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "2070", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2071", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2078", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true], "inst_loose": [true]}
+{"id": "2084", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}
+{"id": "2041", "prompt_strict": true, "prompt_loose": true, "inst_strict": [true, true], "inst_loose": [true, true]}

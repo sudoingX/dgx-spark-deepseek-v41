@@ -1,0 +1,30 @@
+{
+ "a": "vqa_rad_test_native.jsonl",
+ "b": "pub1x_1214_155bpw_vqa_rad_test.jsonl",
+ "paired": 451,
+ "only_in_a": 0,
+ "only_in_b": 0,
+ "closed": {
+  "n": 251,
+  "right_a": 206,
+  "right_b": 143,
+  "acc_a": 82.07,
+  "acc_b": 56.97,
+  "only_a": 74,
+  "only_b": 11,
+  "mcnemar_p": 0.0,
+  "same_word": 66.14
+ },
+ "open": {
+  "n": 200,
+  "right_a": 85,
+  "right_b": 46,
+  "acc_a": 42.5,
+  "acc_b": 23.0,
+  "only_a": 46,
+  "only_b": 7,
+  "mcnemar_p": 0.0,
+  "recall_a": 0.6343,
+  "recall_b": 0.3615
+ }
+}

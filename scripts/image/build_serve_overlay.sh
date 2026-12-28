@@ -2,9 +2,10 @@
 # Overlay build on a Spark: BASE image + the patches listed (from patches/ or patches/experimental/) + the plugin from
 # source.
 #   BASE=dsv41-serve:dev TAG=dsv41-serve:v2 PATCHES="0007 0008" ./build_serve_overlay.sh
+#   BASE=dsv41-serve:v6 TAG=dsv41-serve:v7 PATCHES= ./build_serve_overlay.sh      the plugin only
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-BASE=${BASE:-dsv41-serve:dev}; TAG=${TAG:-dsv41-serve:v3}; PATCHES=${PATCHES:-"0007 0008 0010 0011"}   # never retag the base; experimental patches: patches/experimental/README.md
+BASE=${BASE:-dsv41-serve:dev}; TAG=${TAG:-dsv41-serve:v3}; PATCHES=${PATCHES-"0007 0008 0010 0011"}   # never retag the base; experimental patches: patches/experimental/README.md; PATCHES="" = the plugin only (v7 = v6 + the v2.2 plugin)
 STAGE=$(mktemp -d ~/dsv41_recipe/image_stage.XXXX)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/patches"

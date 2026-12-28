@@ -16,6 +16,11 @@ You need, on both Sparks:
 - about 430 GB free at the same absolute path: the model folder is 399 GB (196 GB of our weights + the official 203 GB
   Engram tables), the serving image about 25 GB.
 
+`One Spark (v2.2) needs the same minus the fabric: DGX OS with driver 580.x, Docker with the toolkit, passwordless ssh
+and `sudo -n`, and about 420 GB free on the Spark's internal NVMe: the 1x folder is 393 GB (190 GB of our weights + the
+203 GB Engram tables), the image about 25 GB. The routed experts are read from that folder while it serves, so keep it
+on the internal drive. `HEAD=<spark> WORKER=none ./check.sh` skips the fabric checks.
+
 `check.sh` looks at both from the control machine, read-only, one line per check (PASS / WARN / FAIL):
 
 ```bash
@@ -45,8 +50,9 @@ It runs, in order (each script also runs alone):
    its wheel is already in `wheels/` (`FORCE=1` rebuilds);
 3. `dsv41-recipe:dev`: the wheel + every patch in `patches/` (0001-0008, 0010-0021, 0023-0039), each verified in the image by a
    reverse apply (`scripts/image/build_image.sh`); `dsv41-quant:dev`: + exllamav3 (`build_quant_image.sh`);
-   `dsv41-serve:v6`: + the `vllm_exl3_moe` plugin (`build_serve_image.sh`), the image the launcher runs by default;
-4. the serving image to `PEER` (`docker save | ssh docker load`); it stops if the two image ids differ.
+   `dsv41-serve:v7`: + the `vllm_exl3_moe` plugin (`build_serve_image.sh`), the image both launchers run by default;
+4. the serving image to `PEER` (`docker save | ssh docker load`); it stops if the two image ids differ. `PEER=none`
+   builds for one Spark and skips the copy.
 
 It refuses to start while a GPU container runs on either box: heavy builds and image copies beside GPU work have hung a
 Spark (FINDINGS.md 6). Afterwards `./check.sh` shows the same image id on both boxes.
@@ -60,6 +66,9 @@ Step 3 of the quickstart: our files from Hugging Face and the two Engram shards 
 folder, on both Sparks at the same path, then `sha256sum -c MANIFEST.sha256` there. The second Spark can copy the
 folder from the first over the ConnectX link instead (about 550 MB/s in our runs), with the GPUs idle.
 
+One Spark: `sudoingx/DeepSeek-V4.1-Flash-1214-EXL3-2.6bpw-1xSpark` and 1214's two Engram shards into one folder on the
+internal NVMe, then `sha256sum -c MANIFEST.sha256` (README, "One DGX Spark").
+
 ## 3. Serve
 
 ```bash
@@ -72,6 +81,19 @@ node. Expect about 7 minutes to ready (about 11 on the first boot of a new image
 the mounted cache) and about 6 GiB MemAvailable on each node with the v2.0 build and vision on (text-only, the
 default, keeps about 0.9 GiB more; the v1.x builds leave 8-9). Every setting is an environment
 variable (README, "Launcher settings"); the defaults are the measured-best configuration.
+
+One Spark:
+
+```bash
+NODE=<spark> MODEL_DIR=/absolute/path/to/dsv41-1x TEXT_ONLY=0 ./scripts/launch/dsv41_onebox.sh up
+NODE=<spark> ./scripts/launch/dsv41_onebox.sh status   # logs | stats | down
+```
+
+`up` drops the page cache, starts one container (TP=1), waits for `/v1/models` and prints memory: about 115 GiB used and
+6 GiB available with vision on. Expect about 4 minutes to ready (3 min 46 s on v7, the 80 GiB pool filled from the
+SSD in 6.9 s of it). `stats` prints the expert pool's line every few seconds while it serves: hit
+rate, misses a request, MB read on misses and the read rate; a read rate near 11 GB/s means decode is waiting on the
+drive.
 
 ## 4. Verify
 

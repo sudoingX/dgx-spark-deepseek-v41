@@ -1,7 +1,7 @@
 # Benchmarks
 
 Every number with its method and its raw file. Two DGX Sparks (GB10), tensor parallel 2 over a ConnectX-7 cable at MTU
-1500; every comparison build was run by us on the same two boxes with the same client.
+1500, and since v2.2 one DGX Spark; every comparison build was run by us on the same boxes with the same client.
 
 ## Method
 
@@ -19,8 +19,116 @@ Every number with its method and its raw file. Two DGX Sparks (GB10), tensor par
   image `dsv41-serve:v6`, the 1214 build, text only unless a row says vision. v2.0:
   image `dsv41-serve:v5`, the v2.0 build, vision on (`TEXT_ONLY=0`); the sections from "Earlier builds" down: image
   `dsv41-serve:v4`, builds v3 (launch checkpoint) and v1.2 (1017).
+- **One Spark (v2.2):** `scripts/bench/depth_probe_rr.py` instead of set b, because the expert pool makes a repeated
+  prompt faster on every rep: each prompt is sent once to a serve that has not seen it, single stream, greedy, thinking
+  off, 256-token replies, after a warm-up set that is not scored; `scripts/bench/rr_paired.py` compares two runs prompt
+  by prompt (geometric mean of the per-prompt ratios with a bootstrap 95% interval, and whether every reply text is
+  identical). v2.2: GPU clocks locked at 2,200 MHz (`nvidia-smi -lgc 0,2200`), image `dsv41-serve:v6` with the v2.2
+  plugin mounted (the same files v7 ships), vision on. The published 1x DGX Spark build ran at a 2,000 MHz lock, as in
+  our earlier runs of it.
 - **Fidelity:** KL(native || quantized) over scored assistant positions, every pack scored by DeepSeek's own
   `inference/model.py` with its own tensors loaded (README, "Quality method").
+
+## v2.2 (1214 on one Spark): decode on fresh prompts
+
+84 prompts (48 code, 6 code debugging, 12 chat, 6 math, 6 knowledge, 6 writing), each sent once, on one Spark: v2.2 at
+the release settings and the published 1x DGX Spark build (1.55 bpw EXL3 on TensorFold, its shipped defaults including
+`EXPERT_TOPP=0.85`, every expert in memory) on the same Spark with the same probe and prompts. Raw files:
+`data/onebox/speed/rr84_*.json`, prompts `prompts_42.jsonl` + `prompts_held42.jsonl`, warm-up `warmup.jsonl`.
+
+| build | median tok/s | pooled | code | code debug | chat | math | knowledge | writing |
+|---|---|---|---|---|---|---|---|---|
+| v2.2, 2.59 bpw, experts from the SSD | 28.8 | 28.6 | 31.5 | 26.7 | 22.4 | 39.4 | 25.8 | 22.4 |
+| published 1x build, 1.55 bpw | **55.2** | **53.4** | **62.7** | **50.9** | **40.7** | **67.2** | **48.1** | **38.9** |
+
+- Per prompt v2.2 runs at x0.533 of the published build (95% CI 0.522-0.543), slower on all 84. The published build ran
+  at a 2,000 MHz clock lock and v2.2 at 2,200 MHz, so the gap at equal clocks is, if anything, wider.
+- v2.2: 121.4 ms a verify step, 3.49 tokens a step (v2.1 on two Sparks: 4.05), first token 1.1 s on these short prompts.
+- Two requests at once on v2.2 (fresh code prompts, 1,500 tokens each, one run with curl, no raw file kept): 16.9 + 16.3
+  tok/s, 32.5 tok/s together, against 28.4 tok/s one at a time.
+
+## v2.2: the expert pool's settings
+
+On 42 prompts none of the tuning runs used (`prompts_held42.jsonl`), each setting a fresh boot, compared prompt by prompt
+(`data/onebox/speed/rr_held42_*.json`):
+
+| change | median tok/s | per prompt | prompts faster | reply texts |
+|---|---|---|---|---|
+| cache half-life 32,768 tokens -> 64 (both with the decode prefetch) | 21.21 -> 30.79 | x1.461 (1.416-1.508) | 42 of 42 | identical 42/42 |
+| decode prefetch off -> on (half-life 64) | 29.27 -> 30.79 | x1.044 (1.039-1.048) | 42 of 42 | identical 42/42 |
+
+The release serve has both on (`onebox.json` `half_life` 64, `VLLM_ONEBOX_HINT_M=3`, `VLLM_ONEBOX_HINT_MAX=4`,
+`VLLM_ONEBOX_HINT_FROM=3`).
+
+## v2.2: fidelity, suites, vision
+
+KLD against native 1214 on v2.1's three panels, each pack's own tensors in DeepSeek's reference model
+(`data/kld/ours_1214_1x_26bpw_*`, `data/kld/pub1x_1214_155bpw_*`, v2.1's `ours_1214_28bpw_*`):
+
+| build | our panel KLD / top-1 | native-1214 panel | IFEval-reply panel |
+|---|---|---|---|
+| v2.1, 2.8 bpw, two Sparks | **0.0158 / 96.25%** | **0.0168 / 96.46%** | **0.0726 / 92.85%** |
+| v2.2, 2.59 bpw, one Spark | 0.0220 / 95.63% | 0.0234 / 95.78% | 0.1069 / 91.30% |
+| published 1x build, 1.55 bpw | 0.1057 / 90.27% | 0.1069 / 90.67% | 0.3697 / 83.05% |
+
+Suites on one Spark (greedy, thinking off, 2,048 max tokens, two requests at a time), paired with native 1214 item by
+item (`data/evals/ours_1214_1x_26bpw/suites_vs_native_1214.txt`, `data/evals/pub1x_1214_155bpw/`):
+
+| suite | native 1214 | v2.2 | McNemar p | published 1x build | McNemar p vs v2.2 |
+|---|---|---|---|---|---|
+| HumanEval+ base / plus (164) | 97.6 / 92.1 | 98.8 / 93.3 | 0.50 / 0.63 | 97.0 / 93.3 | 0.25 / 1.0 |
+| IFEval first 200, prompt strict / loose | 83.5 / 86.5 | 84.0 / 87.5 | 1.0 / 0.75 | 86.5 / 89.0 | 0.36 / 0.63 |
+
+VQA-RAD (451, greedy, thinking off, 512 max tokens), vision on, against native 1214 question by question
+(`data/evals/*/vision/`):
+
+| build | all | yes/no (251) | McNemar p vs native | open exact (200) | McNemar p vs native |
+|---|---|---|---|---|---|
+| native 1214 | 64.5 | 82.1 | | 42.5 | |
+| v2.2 | 64.1 | 81.3 | 0.73 | 42.5 | 1.0 |
+| published 1x build | 41.9 | 57.0 | ~0 | 23.0 | ~0 |
+
+v2.2 answers yes/no with the same word as native on 96.8% of the questions; the published build on 66.1%.
+
+## v2.2: context and memory
+
+`ctx_ladder.py`, vision on: a cold prefill with three needles at 10, 50 and 90%, a retrieval question, then a 512-token
+reply on the same cached prefix (`data/onebox/ctx/`):
+
+| depth | v2.2 prefill tok/s | first token | needles | decode tok/s | published 1x build prefill / needles / decode |
+|---|---|---|---|---|---|
+| 8K (7,812 tokens) | 536 | 14.6 s | 3/3 | 27.3 | 1,532 / 3/3 / 52.7 |
+| 32K (31,656) | 364 | 86.9 s | 3/3 | 27.6 | 1,534 / 3/3 / 53.6 |
+| 128K (126,637) | 284 | 445.8 s | 3/3 | 27.3 | 1,495 / 3/3 / 51.9 |
+| 256K (255,742) | 279 | 918.0 s | 3/3 | 26.7 | HTTP 500, no reply |
+
+Lowest MemAvailable during the v2.2 ladder: 2,114 MiB (the published build: 4,723 MiB). After boot with vision on: 115
+GiB used, 6 GiB available.
+
+## v2.2: Floating Tree
+
+The public [Floating Tree](https://github.com/sudoingX/floating-tree) prompt, one shot through Hermes Agent at effort
+high, 131,072 context, no time limit, graded on another machine (`data/onebox/floating_tree/`): the spec's 12 tests, a
+production build, its visual gate on a screenshot and the spec's own files left as given.
+
+| build | result | time | agent stats |
+|---|---|---|---|
+| v2.2, one Spark | **12/12, build ok, visual gate pass** | 165.5 min | 79 calls, 169,586 output tokens, 122 tool calls, 8 source files, 2,880 lines |
+| v2.1, two Sparks | 12/12 | 56 min | |
+| published 1x build | 0/12: no `main.js`, the page never loads | stopped at 2 h 20 min in a repetition loop | |
+
+## v2.2: v7 on two Sparks
+
+The v7 image as shipped (no plugin mount), each serve a fresh boot, 42 fresh prompts compared prompt by prompt with
+`rr_paired.py` (`data/onebox/v7_check/`):
+
+| serve | against | median tok/s | per prompt | reply texts |
+|---|---|---|---|---|
+| v2.1 on two Sparks, v7 | v2.1 on v6 | 94.29 vs 94.17 | x0.997 (0.993-1.000) | identical 42/42 |
+| v2.2 on one Spark, v7 | v6 with the same plugin mounted (release settings, above) | 30.73 vs 30.79 | x0.998 (0.996-0.999) | identical 42/42 |
+
+Both serves passed `check.sh serve` (model list, a chat, a tool call). Memory after boot on v7: two Sparks 5 / 7 GiB
+available text only, one Spark 6 GiB with vision on.
 
 ## v2.1u (1214 uncensored): decode and prefill against v2.1
 

@@ -23,7 +23,7 @@ exl3_moe = "vllm_exl3_moe:register"
 packages = ["vllm_exl3_moe"]
 
 [tool.setuptools.package-data]
-# the CUDA sources compile on first use (jit.py); exllamav3's MIT notice and TensorFold's NOTICE ship with them
-vllm_exl3_moe = ["csrc/*.cu", "csrc/*.cuh", "csrc/*.h", "csrc/LICENSE.exllamav3", "csrc/NOTICE.tensorfold",
+# the CUDA / C++ sources compile on first use (jit.py; csrc/expert_disk.cpp through expert_disk.py); exllamav3's MIT notice and TensorFold's NOTICE ship with them
+vllm_exl3_moe = ["csrc/*.cu", "csrc/*.cuh", "csrc/*.h", "csrc/*.cpp", "csrc/LICENSE.exllamav3", "csrc/NOTICE.tensorfold",
                  "csrc/tf_experts/*.cu", "csrc/tf_experts/*.cuh", "csrc/tf_experts/*.cpp",
                  "csrc/tf_shim/ATen/cuda/*.h"]

@@ -1,7 +1,7 @@
-# DeepSeek-V4.1-Flash on 2x DGX Spark: the recipe, step by step
+# DeepSeek-V4.1-Flash on 1x or 2x DGX Spark: the recipe, step by step
 
 How the published builds were made: v3 on the launch checkpoint (v1, Oct 12 2026), the same pipeline on
-DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), the v2.0 build on 1017 (Oct 22), and the 1214 build (v2.1, Dec 16). Every step names the script that does it and what it writes. Paths assume both Sparks mirror
+DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), the v2.0 build on 1017 (Oct 22), the 1214 build (v2.1, Dec 16), and the one-Spark build of 1214 (v2.2, Dec 28). Every step names the script that does it and what it writes. Paths assume both Sparks mirror
 `~/dsv41_recipe/` (this repo's `scripts/` and `patches/`) and hold the official checkpoint at the same path.
 
 ## 0. What you get
@@ -20,6 +20,9 @@ DeepSeek-V4.1-Flash-1017 (v1.2, Oct 19), the v2.0 build on 1017 (Oct 22), and th
 - v2.1u: v2.1's recipe on spellbreak's uncensoring fine-tune of 1214 (`spellbreak/DeepSeek-V4.1-Flash-1214-uncensored`
   @ 14ed8301): v2.1's routed experts, drafter and depth model reused, the dense linears and the head encoded again on the
   fine-tune (section 3, "Build 1214u").
+- v2.2: 1214 on one Spark: every routed expert at v2.1's K or at a fresh K2 encode, 2.59 bpw, chosen per expert for an
+  80 GiB memory pool, packed for the plugin's SSD expert pool; v2.1's dense linears, head, drafter and depth model
+  (section 3, "Build 1x").
 - A calibration set of native V4.1 conversations and separate KLD panels: the conversations themselves
   (`data/caldata/`), their generator, and the sha256 of the token sets.
 
@@ -227,6 +230,24 @@ What came out: KLD against spellbreak's BF16 weights 0.0150 / 0.0160 / 0.0672 on
 vision within noise of native 1214 and v2.1; set b 100.0 / 57.1 / 144.3 tok/s against v2.1's 100.9 / 54.7 / 143.2 in the
 same session.
 
+**Build 1x (Dec 27-28, v2.2).** One Spark holds 128 GB; v2.1's experts are 191 GB. The 1x build keeps every expert
+(no pruning) and streams the ones that are not in memory from the Spark's NVMe, so its budget is quality against SSD
+bytes a token instead of memory:
+
+| step | script | what it wrote or measured |
+|---|---|---|
+| K2 encode | `p4_pass1.py` via `run_pass1_2box.sh`, `PLAN=data/plans/plan_1214_onebox_k2.json` (every expert K2), `OLD_PLAN` v2.1's plan, `REUSE` v2.1's folder, v2.1's calibration and statistics | 11.4 h on two Sparks; v2.1's own K2 experts reused, the rest encoded fresh at K2 |
+| all-K2 folder | `p4_overlay_variant.py` from v2.1's folder and the pass-1 parts | a standard checkpoint with every expert at K2 (KLD 0.0386 / top-1 94.21% on our panel) |
+| allocation | `scripts/onebox/onebox_allocate.py data/p0_stats_1214/merged_bal --alpha data/alpha_sensitivity_1214.json --pool-gib 80 --lam 0.001 --reuse data/plans/plan_1214_280_310.json` | `data/plans/plan_1214_onebox_r001.json`: 12,171 experts as in v2.1, 3,189 moved down to K2; K2 8,892 / K3 3,898 / K4 2,547 / K5 23, 2.59 bpw, 164 GiB |
+| pack | `scripts/onebox/pack_onebox.py <v2.1 folder> <out> --prior data/onebox/prior_1214.json --plan data/plans/plan_1214_onebox_r001.json --extra <all-K2 folder>` | `experts/experts-LXX.bin` (40 files), the scale files, the index, `experts/plan.json`, `experts/prior.json`, `onebox.json`; everything else hardlinked from v2.1 |
+| KLD | `p4_kld.py` on the three panels, on a standard checkpoint of the same plan (`p4_overlay_variant.py --extra`) | `data/kld/ours_1214_1x_26bpw_*` |
+| pool settings | fresh-prompt A/B on 42 held-out prompts (`depth_probe_rr.py`, `rr_paired.py`): cache half-life, decode prefetch, prefill chunk, round-cost table | BENCHMARKS.md, "v2.2: the expert pool's settings" |
+| gates | the 84-prompt speed run, HumanEval+, IFEval, VQA-RAD, the context ladder with vision on, Floating Tree, all against the published 1x DGX Spark build on the same Spark | BENCHMARKS.md, the v2.2 sections |
+
+What came out: KLD 0.0220 / 0.0234 / 0.1069 on the three panels (v2.1: 0.0158 / 0.0168 / 0.0726), suites and VQA-RAD
+within noise of native 1214, Floating Tree 12/12 in 165.5 min, 28.8 tok/s median decode on fresh prompts, 262,144 tokens
+a request with needles 3/3 at 256K.
+
 ## 4. Serve
 
 `scripts/launch/dsv41_tp2.sh up` with `MODEL_DIR=<assembled dir>`: two containers, vLLM's multi-node TP=2 over RoCE on the
@@ -252,6 +273,11 @@ serve: re-measure it after changing kernels or weights (`scripts/bench/depth_swe
 booted with `VLLM_DSPARK_DEPTH_FILE`; it prints the new table).
 
 DSpark k: 5 is faster on code and structured output (77.1 / 113.2 tok/s), 3 on prose (41.4 tok/s) (set b, Oct 10).
+
+One Spark (v2.2): `scripts/launch/dsv41_onebox.sh up` with `MODEL_DIR=<the 1x folder>`: one container at TP=1, the
+plugin's expert pool configured from the folder's `onebox.json` (`VLLM_EXL3_MOE_DISK`), the same recipe knobs minus
+the cross-node ones, the decode prefetch on, DSpark depth `conf` with v2.1's round-cost table (a table measured on one
+Spark with fresh prompts was within noise of it), prefill chunk 8,192 tokens. Image v7.
 The serve leaves ~9-11 GiB MemAvailable per node with the 2.5 GiB KV pool pinned (`KV_BYTES`).
 
 ## 5. Measuring

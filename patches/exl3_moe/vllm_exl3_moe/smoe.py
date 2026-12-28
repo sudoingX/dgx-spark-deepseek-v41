@@ -116,6 +116,30 @@ class SmoeLayer:
         self.scratch = _scratch(dev, self.H, self.I, self.ext)
         self.has_shared = False
 
+    @classmethod
+    def over_pool(cls, pool: torch.Tensor, off1: torch.Tensor, off3: torch.Tensor, off2: torch.Tensor,
+                  scales: dict[str, torch.Tensor], k, H: int, I: int, top_k: int, discard: bool | None = None):
+        """One layer over an expert_disk pool (onebox): the pool is both trellis banks, off1 / off3 / off2 are the
+        layer's live byte-offset tables (int64 [E], pinned, rewritten by the disk reader), scales the resident
+        w13_suh / w13_svh / w2_suh / w2_svh in logical order, k the K of every expert (an int, or one per expert);
+        logical id = table index (perm: identity)."""
+        self = cls.__new__(cls)
+        E = off1.numel()
+        dev = off1.device
+        self.top_k, self.H, self.I = top_k, H, I
+        ks = [int(k)] * E if isinstance(k, int) else [int(x) for x in k]
+        if len(ks) != E:
+            raise ValueError(f"over_pool: {len(ks)} Ks for {E} experts")
+        kk = torch.tensor(ks, dtype=torch.int32, device=dev)
+        self.tables = (off1, off3, off2, kk, kk.clone())
+        self.ext = ext(discard)
+        self.handle = self.ext.register(pool, pool, *self.tables, scales["w13_suh"], scales["w13_svh"],
+                                        scales["w2_suh"], scales["w2_svh"], H, I)
+        self._pool_keep = (pool, scales)
+        self.scratch = _scratch(dev, H, I, self.ext)
+        self.has_shared = False
+        return self
+
     def attach_shared(self, gate, up, down) -> None:
         """The shared expert as physical slot E. gate / up / down: EXL3 linears of this rank (exllamav3 LinearEXL3 or
         anything with trellis int16 [in/16, out/16, 16K], suh [in], svh [out] fp16): gate / up [H -> I], down [I -> H]."""

@@ -51,15 +51,15 @@ class Exl3Bank:
     def num_experts(self) -> int:
         return self.lp.num_experts
 
-    def allocate(self, device: torch.device | str | None = None) -> dict[str, torch.Tensor]:
+    def allocate(self, device: torch.device | str | None = None, trellis: bool = True) -> dict[str, torch.Tensor]:
         """Empty tensors (device None = torch's current default device, which is what vLLM's
-        create_weights relies on)."""
+        create_weights relies on). trellis=False: empty trellis banks (onebox: the experts stream from disk)."""
         E, H, I = self.num_experts, self.hidden, self.inter_local
         kw = {} if device is None else {"device": device}
         f16 = torch.float16
         self.t = {
-            "w13_trellis": torch.empty(self.bl.total13, dtype=torch.int16, **kw),
-            "w2_trellis": torch.empty(self.bl.total2, dtype=torch.int16, **kw),
+            "w13_trellis": torch.empty(self.bl.total13 if trellis else 0, dtype=torch.int16, **kw),
+            "w2_trellis": torch.empty(self.bl.total2 if trellis else 0, dtype=torch.int16, **kw),
             "w13_suh": torch.empty(E, 2, H, dtype=f16, **kw),
             "w13_svh": torch.empty(E, 2, I, dtype=f16, **kw),
             "w2_suh": torch.empty(E, I, dtype=f16, **kw),

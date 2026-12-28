@@ -36,6 +36,7 @@ from vllm.utils.torch_utils import aux_stream
 
 from . import kernels as K
 from . import l2pf
+from . import onebox
 from .bank import TENSOR_NAMES, Exl3Bank
 from .forward import routed_moe_forward
 from .plan import CODEBOOK_MCG, CODEBOOK_MUL1, PROJ_DOWN, PROJ_GATE, PROJ_UP, Exl3MoEPlan
@@ -128,6 +129,9 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
         self.perm: torch.Tensor | None = None
         self.coop: K.CoopScratch | None = None
         self.fused: K.FusedScratch | None = None
+        # onebox (VLLM_EXL3_MOE_DISK): this layer's expert trellises stream from NVMe through expert_disk
+        self.disk_layer = onebox.disk_layer(layer_idx) if onebox.enabled() else None
+        self.disk = None
 
     @property
     def method_name(self) -> str:
@@ -138,7 +142,7 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
         """With VLLM_EXL3_MOE_SMOE_SHARED=1 apply() takes the shared expert itself (inside exl3_smoe on the decode path,
         through the runner's SharedExperts call on every other path): the runner then neither runs it before the routed
         experts nor on its aux stream (runner/shared_experts.py, the MK_INTERNAL_OVERLAPPED order)."""
-        return bool(_SMOE_SHARED) and getattr(self, "smoe", None) is not None
+        return bool(_SMOE_SHARED) and getattr(self, "smoe", None) is not None and self.disk_layer is None
 
     def maybe_roundup_sizes(self, hidden_size, intermediate_size_per_partition, act_dtype, moe_parallel_config):
         # The trellis encodes the checkpoint's exact shapes: never pad
@@ -172,7 +176,15 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
                              f"!= plan shard {bank.inter_local}")
         self.bank = bank
         E = num_experts
-        tensors: dict[str, torch.Tensor] = dict(bank.allocate())   # default device = vLLM's target
+        if self.disk_layer is not None:
+            kd = onebox.kbits()[self.disk_layer]
+            if self.tp_size != 1:
+                raise NotImplementedError(f"{self.prefix}: onebox expert streaming runs at TP=1")
+            bad = [e for e, b in enumerate(self.lp.bits) if not (b.k_gu == b.k_d == kd[e])]
+            if len(kd) != E or bad:
+                raise ValueError(f"{self.prefix}: the checkpoint's K differs from onebox.json's for experts {bad[:8]}")
+            self.disk = onebox.disk(hidden_size, self.plan.moe_intermediate_size, E, self.top_k)
+        tensors: dict[str, torch.Tensor] = dict(bank.allocate(trellis=self.disk_layer is None))
         # codebook marker scalars (exllamav3 quantize.py:1846-1856), kept so the checkpoint stays
         # exllamav3-native; validated at load, never read by the kernels
         tensors.update({
@@ -224,6 +236,8 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
                 param.data[p, 0 if proj == PROJ_GATE else 1] = 1
             return True
         assert self.bank is not None
+        if kind == "trellis" and self.disk_layer is not None:
+            return True                     # onebox: the trellis lives in the packed expert files
         try:
             self.bank.load_piece(kind, proj, e, w, dst=param.data)
         except ValueError as err:
@@ -237,6 +251,8 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
         bank = self.bank
         assert bank is not None
         E = bank.num_experts
+        if self.disk_layer is not None:
+            layer._exl3_loaded[:, :, _KINDS.index("trellis")] = True
         if not _is_dummy_load():
             missing = (~layer._exl3_loaded).nonzero().tolist()
             if missing:
@@ -248,6 +264,12 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
                                    f"plan says {self.plan.codebook}")
         # Re-read the Parameters: loaders may have replaced .data (e.g. a device move)
         bank.bind({n: getattr(layer, n).data for n in TENSOR_NAMES})
+        if self.disk_layer is not None:
+            onebox.register_moe(self.disk_layer, layer)
+            if onebox.HINT_M > 0 and self.disk_layer >= onebox.HINT_FROM:
+                onebox.hint_gate(self.disk_layer)      # every weight is loaded by now; layer l-1 hints with it
+            self._disk_after_loading(bank)
+            return
         self.groups, full = bank.tables()
         layer._exl3_tables = full     # keep the full pointer tables alive (groups alias them)
         dev = bank.t["w13_trellis"].device
@@ -277,12 +299,70 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
         gc.collect()
         _malloc_trim()
 
+    def _disk_after_loading(self, bank: Exl3Bank) -> None:
+        """onebox: exl3_smoe and TensorFold's prompt kernels over the disk pool and this layer's live tables."""
+        from . import smoe as S
+        D = onebox.ready()
+        sc = {n: bank.t[n] for n in ("w13_suh", "w13_svh", "w2_suh", "w2_svh")}
+        dev = sc["w13_suh"].device
+        kd = onebox.kbits()[self.disk_layer]
+        # the bank loaded the sign vectors in its K-sorted slot order (lp.perm); the disk tables are indexed by expert
+        # id, so put them in logical order once, in place (a mixed-K layer; all-one-K layers are already identity)
+        if list(self.lp.perm) != list(range(bank.num_experts)):
+            pidx = torch.tensor(self.lp.perm, dtype=torch.int64, device=dev)
+            for t in sc.values():
+                t.copy_(t.index_select(0, pidx))
+        self.perm = torch.arange(bank.num_experts, dtype=torch.int64, device=dev)
+        self.smoe = S.SmoeLayer.over_pool(D.pool(), D.table(self.disk_layer, 0), D.table(self.disk_layer, 1),
+                                          D.table(self.disk_layer, 2), sc, kd, bank.hidden, bank.inter_local, self.top_k)
+        self.smoe.layer = self.layer_idx
+        self.tf = onebox.tf_tables(D, self.disk_layer, sc, bank.hidden, bank.inter_local, kd)
+        self.smoe_rows = max(1, S.MAX_SLOTS // self.top_k)
+        ids = torch.arange(self.top_k, dtype=torch.int32, device=dev).view(1, -1)       # eager warm-up before capture
+        D.enqueue(self.disk_layer, ids, torch.cuda.current_stream().cuda_stream)
+        self.smoe(torch.zeros((1, bank.hidden), dtype=torch.bfloat16, device=dev), ids,
+                  torch.zeros((1, self.top_k), dtype=torch.float32, device=dev), self.perm, self.act_limit)
+        logger.info_once("EXL3 routed experts: onebox, streamed from NVMe (exl3_smoe / TensorFold prompt over the pool)")
+        from .hostcopy import release_stage
+        release_stage()
+        gc.collect()
+        _malloc_trim()
+
+    def _disk_apply(self, x, topk_weights, topk_ids):
+        """onebox: make the routed experts resident (on the stream, capturable), then exl3_smoe for decode sizes and
+        TensorFold's grouped prompt kernels for prompt chunks (eager), exl3_smoe in row pieces in between."""
+        from . import tf_prompt
+        m = x.shape[0]
+        pad = _padding_rows(m)
+        ids = topk_ids if topk_ids.dtype in (torch.int32, torch.int64) else topk_ids.to(torch.int32)
+        ids = ids.contiguous()
+        req = ids if pad is None else ids.masked_fill(pad[:m].view(m, 1), -1)
+        stream = torch.cuda.current_stream().cuda_stream
+        self.disk.enqueue(self.disk_layer, req, stream)
+        xb = x if x.dtype == torch.bfloat16 else x.to(torch.bfloat16)
+        if onebox.HINT_M > 0 and m <= onebox.HINT_ROWS:
+            gate = onebox._GATE.get(self.disk_layer + 1)    # resolved at load; none past the last disk layer
+            if gate is not None:
+                self.disk.hint(self.disk_layer + 1, onebox.guess(gate, xb, pad), stream)
+        w = topk_weights if topk_weights.dtype == torch.float32 else topk_weights.float()
+        if m >= tf_prompt.MIN_ROWS and not torch.cuda.is_current_stream_capturing():
+            out = tf_prompt.routed_ex(xb, w, req, self.perm, self.tf, self.act_limit)
+            return out.to(x.dtype)
+        r = self.smoe_rows
+        if m <= r:
+            return self.smoe(xb, ids, w, self.perm, self.act_limit, pad).to(x.dtype)
+        parts = [self.smoe(xb[i:i + r], ids[i:i + r], w[i:i + r], self.perm, self.act_limit,
+                           None if pad is None else pad[i:i + r]) for i in range(0, m, r)]
+        return torch.cat(parts).to(x.dtype)
+
     # ---------------------------------------------------------------------------------------
 
     def apply(self, layer, x, topk_weights, topk_ids, shared_experts, shared_experts_input):
         """This rank's partial routed sum in x.dtype (see forward.routed_moe_forward for the paths).
         The shared expert (passed in) is NOT run here: the runner runs it and adds it before the
         single TP all-reduce (moe_runner.py:586-648, 480-514)."""
+        if self.disk_layer is not None:
+            return self._disk_apply(x, topk_weights, topk_ids)
         assert self.perm is not None and self.coop is not None and self.fused is not None
         assert self.bank is not None
         if shared_experts is not None and self.mk_can_overlap_shared_experts:
@@ -327,7 +407,8 @@ class Exl3RoutedMoEMethod(FusedMoEMethodBase):
         TP-reduced as vLLM's runner would; None when the step or the layer does not qualify (the runner runs as usual).
         `moe`: the DeepseekV4MoE module (gate, shared_experts, routed_scaling_factor, reduce_results). Patch 0016 calls
         it at the top of DeepseekV4MoE._forward_fused_moe."""
-        if not (_SMOE_FUSED or _ROUTE_FUSED) or self.smoe is None or self.settings.decode_kernel != "coop":
+        if (not (_SMOE_FUSED or _ROUTE_FUSED) or self.smoe is None or self.settings.decode_kernel != "coop"
+                or self.disk_layer is not None):
             return None
         x = hidden_states
         gate = getattr(moe, "gate", None)

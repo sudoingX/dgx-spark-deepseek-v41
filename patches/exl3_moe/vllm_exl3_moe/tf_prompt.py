@@ -78,7 +78,12 @@ def scratch(ex: T.Exl3RoutedExperts, rows: int, slots: int, device: torch.device
 def routed(x: torch.Tensor, topk_weights: torch.Tensor, topk_ids: torch.Tensor, perm: torch.Tensor, bank,
            act_limit: float, mcg: bool, mul1: bool) -> torch.Tensor:
     """fp32 [m, H]: the routing-weighted sum of each row's routed experts (ids < 0: no expert)."""
-    ex = tables(bank, mcg, mul1)
+    return routed_ex(x, topk_weights, topk_ids, perm, tables(bank, mcg, mul1), act_limit)
+
+
+def routed_ex(x: torch.Tensor, topk_weights: torch.Tensor, topk_ids: torch.Tensor, perm: torch.Tensor,
+              ex: T.Exl3RoutedExperts, act_limit: float) -> torch.Tensor:
+    """routed() over given tables (onebox: the disk layer's live pointer tables)."""
     m, k = topk_ids.shape
     ids = topk_ids.long()
     pick = torch.where(ids >= 0, perm[ids.clamp(min=0)], ex.count).to(torch.int32).contiguous()

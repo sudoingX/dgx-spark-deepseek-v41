@@ -1,0 +1,10 @@
+{
+ "suite": "humaneval",
+ "serve": "ours",
+ "n": 164,
+ "base_pass@1": 0.9695121951219512,
+ "plus_pass@1": 0.9329268292682927,
+ "gen_errors": 0,
+ "truncated": 4,
+ "mean_completion_tokens": 571.579268292683
+}

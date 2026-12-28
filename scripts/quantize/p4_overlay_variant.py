@@ -21,12 +21,12 @@ import glob
 import json
 import os
 import re
-import shutil
 
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
 
 EXPERT = re.compile(r"^layers\.(\d+)\.ffn\.experts\.(\d+)\.(w1|w2|w3)\.(\w+)$")
+DRAFTER_EXPERTS = "model-exl3-mtp-experts.safetensors"   # p4_drafter_experts_variant.NAME
 
 
 def changed(old, new, l):
@@ -177,8 +177,18 @@ def main():
         save_file(tens, os.path.join(a.dst, name + ".tmp"), metadata=meta)
         os.replace(os.path.join(a.dst, name + ".tmp"), os.path.join(a.dst, name))
         print(f"{name}: {len({int(EXPERT.match(k).group(2)) for k in t})} experts swapped", flush=True)
-    shutil.copyfile(a.plan, os.path.join(a.dst, "exl3_moe_plan.json"))
-    print(f"variant {a.dst}: plan {os.path.basename(a.plan)} {new.get('summary', {}).get('hist')}")
+    # The drafter's files are hardlinked from src as they are: when src runs the drafter's experts on EXL3
+    # (p4_drafter_experts_variant.py), its plan's "drafter" section must come along, or the serve hands the drafter's
+    # MoE the MXFP4 method and the EXL3 tensors find no parameters (KeyError ...routed_experts.w13_mul1)
+    out = dict(new)
+    if "drafter" not in out and "drafter" in old:
+        out["drafter"] = old["drafter"]
+    if "drafter" not in out and os.path.exists(os.path.join(a.src, DRAFTER_EXPERTS)):
+        raise SystemExit(f"{a.src} has {DRAFTER_EXPERTS} but neither plan has a drafter section")
+    with open(os.path.join(a.dst, "exl3_moe_plan.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    print(f"variant {a.dst}: plan {os.path.basename(a.plan)} {new.get('summary', {}).get('hist')}"
+          + (f", drafter section from {'the plan' if 'drafter' in new else 'src'}" if "drafter" in out else ""))
 
 
 if __name__ == "__main__":

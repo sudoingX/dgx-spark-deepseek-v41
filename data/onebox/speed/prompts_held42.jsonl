@@ -1,0 +1,42 @@
+{"id": "p0391", "domain": "chat", "prompt": "Write me a short morning routine that fits in 20 minutes."}
+{"id": "p0393", "domain": "chat", "prompt": "Give me talking points for asking my manager for a raise."}
+{"id": "p0394", "domain": "chat", "prompt": "My plant's leaves are turning yellow. What could it be?"}
+{"id": "p0395", "domain": "chat", "prompt": "How do I get better at estimating how long software tasks take?"}
+{"id": "p0397", "domain": "chat", "prompt": "What's a good system for organizing notes across work and personal life?"}
+{"id": "p0403", "domain": "chat", "prompt": "Suggest a weekend project to learn electronics with an Arduino."}
+{"id": "p0030", "domain": "code", "prompt": "Implement a rate limiter using the token bucket algorithm in Swift. Explain the time and space complexity."}
+{"id": "p0031", "domain": "code", "prompt": "Implement a bloom filter with configurable false-positive rate in Swift. Explain the time and space complexity."}
+{"id": "p0036", "domain": "code", "prompt": "Give me a minimal Java implementation of a function that computes the longest common subsequence of two strings and returns it, then list two ways it could fail under load."}
+{"id": "p0037", "domain": "code", "prompt": "In Java, write a function that computes the longest common subsequence of two strings and returns it, then write unit tests that cover the edge cases."}
+{"id": "p0042", "domain": "code", "prompt": "Give me a minimal TypeScript implementation of an LRU cache with O(1) get and put, then list two ways it could fail under load."}
+{"id": "p0044", "domain": "code", "prompt": "Give me a minimal Java implementation of a min-heap from scratch with push, pop and heapify, then list two ways it could fail under load."}
+{"id": "p0045", "domain": "code", "prompt": "Write Python code for a topological sort that reports when the graph has a cycle. Include a short usage example."}
+{"id": "p0047", "domain": "code", "prompt": "I need a parallel prefix sum (scan) over an array in Kotlin for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0048", "domain": "code", "prompt": "Give me a minimal SQL implementation of a topological sort that reports when the graph has a cycle, then list two ways it could fail under load."}
+{"id": "p0049", "domain": "code", "prompt": "Implement a rate limiter using the token bucket algorithm in SQL. Explain the time and space complexity."}
+{"id": "p0050", "domain": "code", "prompt": "Write Bash code for a function that computes the longest common subsequence of two strings and returns it. Include a short usage example."}
+{"id": "p0055", "domain": "code", "prompt": "I need a CSV parser that handles quoted fields with embedded commas and escaped quotes in Swift for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0056", "domain": "code", "prompt": "Implement a function that finds the k most frequent words in a text in Python. Explain the time and space complexity."}
+{"id": "p0059", "domain": "code", "prompt": "Write TypeScript code for a function that tokenizes arithmetic expressions and evaluates them with operator precedence. Include a short usage example."}
+{"id": "p0061", "domain": "code", "prompt": "Implement a function that merges overlapping intervals and returns them sorted in C++. Explain the time and space complexity."}
+{"id": "p0065", "domain": "code", "prompt": "Give me a minimal CUDA C++ implementation of a function that converts a Roman numeral to an integer and back, then list two ways it could fail under load."}
+{"id": "p0066", "domain": "code", "prompt": "I need a function that computes the longest common subsequence of two strings and returns it in Rust for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0068", "domain": "code", "prompt": "I need a function that finds the k most frequent words in a text in Go for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0071", "domain": "code", "prompt": "I need a consistent hashing ring with virtual nodes in Kotlin for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0074", "domain": "code", "prompt": "I need a rate limiter using the token bucket algorithm in SQL for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0082", "domain": "code", "prompt": "Give me a minimal CUDA C++ implementation of an exponential backoff retry wrapper with jitter, then list two ways it could fail under load."}
+{"id": "p0083", "domain": "code", "prompt": "Write TypeScript code for a trie that supports insert, exact search and prefix count. Include a short usage example."}
+{"id": "p0084", "domain": "code", "prompt": "Implement a topological sort that reports when the graph has a cycle in C. Explain the time and space complexity."}
+{"id": "p0085", "domain": "code", "prompt": "Implement an LRU cache with O(1) get and put in Swift. Explain the time and space complexity."}
+{"id": "p0086", "domain": "code", "prompt": "In TypeScript, write a CSV parser that handles quoted fields with embedded commas and escaped quotes, then write unit tests that cover the edge cases."}
+{"id": "p0087", "domain": "code", "prompt": "Implement an exponential backoff retry wrapper with jitter in Python. Explain the time and space complexity."}
+{"id": "p0088", "domain": "code", "prompt": "Give me a minimal C implementation of a topological sort that reports when the graph has a cycle, then list two ways it could fail under load."}
+{"id": "p0090", "domain": "code", "prompt": "Give me a minimal Kotlin implementation of a rate limiter using the token bucket algorithm, then list two ways it could fail under load."}
+{"id": "p0098", "domain": "code", "prompt": "Write Go code for a skiplist with insert, delete and search. Include a short usage example."}
+{"id": "p0099", "domain": "code", "prompt": "Give me a minimal Swift implementation of a skiplist with insert, delete and search, then list two ways it could fail under load."}
+{"id": "p0100", "domain": "code", "prompt": "Write C++ code for a function that computes the edit distance and the edit script. Include a short usage example."}
+{"id": "p0101", "domain": "code", "prompt": "In TypeScript, write an exponential backoff retry wrapper with jitter, then write unit tests that cover the edge cases."}
+{"id": "p0102", "domain": "code", "prompt": "Write SQL code for a reservoir sampler that picks k items from a stream of unknown length. Include a short usage example."}
+{"id": "p0107", "domain": "code", "prompt": "In Kotlin, write a trie that supports insert, exact search and prefix count, then write unit tests that cover the edge cases."}
+{"id": "p0109", "domain": "code", "prompt": "Write Kotlin code for a function that tokenizes arithmetic expressions and evaluates them with operator precedence. Include a short usage example."}
+{"id": "p0110", "domain": "code", "prompt": "I need a function that finds the k most frequent words in a text in Bash for a production service. Keep it idiomatic and document the tricky parts."}

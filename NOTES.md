@@ -26,7 +26,22 @@ DGX Sparks unless a line says otherwise.
   timed or benched for v2.1. 0039 changes no token ids on 2,174 real prompts, so v5's measurements carry to v6 on
   ordinary text.
 
+- **A from-scratch `install.sh` of v2.2.** The measured image (`dsv41-serve:v7`) is v6 + the v2.2 plugin as an overlay
+  (`build_serve_overlay.sh` with `PATCHES=` empty); `install.sh` builds the same patches and plugin from a fresh wheel.
+  That run has not been timed or benched. v7's plugin files are byte-identical to this repo's.
+- **v2.2 on another SSD.** Every one-Spark number is a DGX Spark's internal NVMe at about 12 GB/s. A slower drive will
+  decode slower; how much was not measured.
+- **v2.2 over a long agent session or days of uptime.** The Floating Tree build (165.5 min, 79 calls) is the longest
+  run; no soak beyond it.
+- **1M tokens on one Spark.** v2.2 serves 262,144 tokens a request; a longer window was not tried (6 GiB available
+  after boot, 2.1 GiB at the lowest during the 256K rung).
+
 ## Weaker than the best build we measured
+
+- **One Spark decode.** v2.2 decodes at 28.8 tok/s median on fresh prompts, the published 1x DGX Spark build at 55.2
+  (1.55 bpw, every expert in memory, low-weight experts skipped at run time). v2.2 holds native 1214's quality
+  (KLD 0.0220 against 0.1057, Floating Tree 12/12 against 0/12) and waits on the SSD for the experts not in memory.
+  Prefill too: 364 tok/s at 32K against 1,534.
 
 - **Prose decode:** 57.8 tok/s against TensorFold's 58.2 in the same session (-0.6%). TensorFold's prose rounds are
   about 2 ms shorter (34.1-34.3 against 36.3 ms) and ours accept more drafts (2.10 against 1.99 tokens a round). The

@@ -1,0 +1,9 @@
+== files vs the spec (canon_tree/)
+same    tests/floating_tree.acceptance.test.js
+same    tests/visual.smoke.spec.js
+same    package.json
+same    vite.config.js
+same    vitest.config.js
+same    index.html
+== extra test files
+none

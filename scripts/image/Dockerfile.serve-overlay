@@ -8,8 +8,8 @@ FROM ${BASE}
 COPY patches/ /tmp/overlay-patches/
 COPY plugin/ /tmp/plugin/
 RUN SITE=$(python3 -c "import vllm, os; print(os.path.dirname(os.path.dirname(vllm.__file__)))") && cd "$SITE" && \
-    for p in /tmp/overlay-patches/*.patch; do git apply --verbose --include='vllm/*' -p1 "$p" || exit 1; done && \
-    mkdir -p /opt/dsv41/patches-overlay && cp /tmp/overlay-patches/*.patch /opt/dsv41/patches-overlay/ && \
-    cp /tmp/overlay-patches/*.patch /opt/dsv41/patches/ && rm -rf /tmp/overlay-patches && \
+    for p in /tmp/overlay-patches/*.patch; do [ -e "$p" ] || continue; git apply --verbose --include='vllm/*' -p1 "$p" || exit 1; \
+      mkdir -p /opt/dsv41/patches-overlay && cp "$p" /opt/dsv41/patches-overlay/ && cp "$p" /opt/dsv41/patches/ || exit 1; done && \
+    rm -rf /tmp/overlay-patches && \
     cd /tmp/plugin && python3 -m pip install --no-deps --no-build-isolation --force-reinstall . && cd / && rm -rf /tmp/plugin && \
     python3 -c "import vllm_exl3_moe.dense, vllm_exl3_moe.head; from vllm.models.deepseek_v41.nvidia.model import HEAD_PIECES; print('overlay ok', HEAD_PIECES)"

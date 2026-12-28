@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+visual gate {"skyTopGreen":0,"skyTopBrown":0,"canopyGreen":0.37198660714285714,"trunkBrown":0.3234375,"colours":875}
+  ✓  1 tests/visual.smoke.spec.js:7:1 › default view shows sky, canopy and trunk, with zero errors (10.7s)
+
+  1 passed (11.2s)
+smoke exit 0

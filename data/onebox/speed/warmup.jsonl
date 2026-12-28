@@ -1,0 +1,6 @@
+{"id": "p0143", "domain": "code", "prompt": "Write Python code for Dijkstra's shortest path on an adjacency list with a binary heap. Include a short usage example."}
+{"id": "p0145", "domain": "code", "prompt": "Implement a topological sort that reports when the graph has a cycle in Python. Explain the time and space complexity."}
+{"id": "p0148", "domain": "code", "prompt": "Give me a minimal Rust implementation of a parallel prefix sum (scan) over an array, then list two ways it could fail under load."}
+{"id": "p0155", "domain": "code", "prompt": "Write Rust code for a topological sort that reports when the graph has a cycle. Include a short usage example."}
+{"id": "p0156", "domain": "code", "prompt": "Implement a function that merges overlapping intervals and returns them sorted in Rust. Explain the time and space complexity."}
+{"id": "p0158", "domain": "code", "prompt": "Write Kotlin code for a skiplist with insert, delete and search. Include a short usage example."}

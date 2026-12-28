@@ -1,0 +1,22 @@
+
+ RUN  v2.1.9 floating_tree/verify
+
+ ✓ tests/floating_tree.acceptance.test.js > world > assembles renderer + camera + scene + controls + 3 lights
+ ✓ tests/floating_tree.acceptance.test.js > sky + day/night > has a dome, >=300 stars, sun, moon, >=4 clouds
+ ✓ tests/floating_tree.acceptance.test.js > sky + day/night > mutates sky colour between day and night
+ ✓ tests/floating_tree.acceptance.test.js > island > has island + grass cap + >=7000 blades + >=10 flowers + >=5 pebbles + vines + goblins + village houses + a raised pond
+ ✓ tests/floating_tree.acceptance.test.js > tree > has a trunk, a merged branch mesh, and >=2000 leaf slots
+ ✓ tests/floating_tree.acceptance.test.js > leaves lifecycle + physics > creates >=2000 leaves attached at their slots
+ ✓ tests/floating_tree.acceptance.test.js > leaves lifecycle + physics > sheds under high Falling and the falling leaves actually drop (gravity, not just a state flip) 1302ms
+ ✓ tests/floating_tree.acceptance.test.js > leaves lifecycle + physics > conserves the leaf count (regrow cycle, never leaks) 2692ms
+ ✓ tests/floating_tree.acceptance.test.js > leaves lifecycle + physics > Leaves slider thins the active canopy
+ ✓ tests/floating_tree.acceptance.test.js > village + pond ecosystem > has 2 houses with chimney smoke, lily pads on the pond, and fireflies
+ ✓ tests/floating_tree.acceptance.test.js > village + pond ecosystem > pond sits raised on the cap near (3.8, 0.7) with a shoreline vertex gradient
+ ✓ tests/floating_tree.acceptance.test.js > flying goblins > exports tickGoblins and the goblins actually travel through the air
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  10:07:16
+   Duration  4.42s (transform 44ms, setup 0ms, collect 70ms, tests 4.24s, environment 0ms, prepare 31ms)
+
+vitest exit 0

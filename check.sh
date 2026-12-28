@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Doctor for the two Sparks, run from the control machine; read-only. Prints one line per check, PASS / WARN / FAIL, and
+# Doctor for the Sparks, run from the control machine; read-only. Prints one line per check, PASS / WARN / FAIL, and
 # exits 1 on any FAIL.
 #   HEAD=<rank0> WORKER=<rank1> MODEL_DIR=/abs/path ./check.sh          the boxes (MODEL_DIR optional)
+#   HEAD=<spark> WORKER=none MODEL_DIR=/abs/path ./check.sh              one Spark (v2.2): no fabric checks
 #   HEAD=<rank0> ./check.sh serve                                      + a live serve: /v1/models, a chat, a tool call
 # Same knobs as the launcher: HEAD WORKER FAB_IF FAB_HCA IMAGE PORT SERVED.
 set -uo pipefail
 HEAD=${HEAD:-spark}; WORKER=${WORKER:-spark2}
 FAB_IF=${FAB_IF:-enp1s0f0np0}; FAB_HCA=${FAB_HCA:-rocep1s0f0}
-IMAGE=${IMAGE:-dsv41-serve:v6}; PORT=${PORT:-8000}; SERVED=${SERVED:-dsv41}
+IMAGE=${IMAGE:-dsv41-serve:v7}; PORT=${PORT:-8000}; SERVED=${SERVED:-dsv41}
 MODEL_DIR=${MODEL_DIR:-}
+ONE=0; [ "$WORKER" = none ] && ONE=1
 fails=0
 pass() { printf 'PASS  %-8s %s\n' "$1" "$2"; }
 warn() { printf 'WARN  %-8s %s\n' "$1" "$2"; }
@@ -24,6 +26,7 @@ box() {   # $1 host
   case "$v" in *", 580."*) ;; *GB10*) warn "$h" "driver not 580.x (tested: 580.142, 580.173.02)";; esac
   sh_ "$h" "docker info >/dev/null && { command -v nvidia-container-cli || command -v nvidia-ctk; }" >/dev/null \
     && pass "$h" "docker and the NVIDIA container toolkit" || fail "$h" "docker or the NVIDIA container toolkit missing"
+  if [ "$ONE" = 0 ]; then
   ip=$(sh_ "$h" "ip -4 -o addr show $FAB_IF | awk '{print \$4}' | cut -d/ -f1")
   [ -n "$ip" ] && pass "$h" "IPv4 on $FAB_IF" || fail "$h" "no IPv4 on $FAB_IF"
   gid=$(sh_ "$h" "want=$ip; P=/sys/class/infiniband/$FAB_HCA/ports/1
@@ -32,6 +35,7 @@ box() {   # $1 host
       case \"\$t\" in *v2*) ;; *) continue;; esac
       case \"\$g\" in *ffff:\${hex:0:4}:\${hex:4:4}*) echo \$i; break;; esac; done")
   [ -n "$gid" ] && pass "$h" "RoCE v2 GID $gid on $FAB_HCA for that IPv4" || fail "$h" "no RoCE v2 GID on $FAB_HCA for $FAB_IF's IPv4"
+  fi
   sh_ "$h" "sudo -n true" && pass "$h" "sudo -n (the launcher's page-cache drop)" \
     || warn "$h" "no sudo -n: the launcher cannot drop the page cache before boot (CUDA may run out of memory)"
   v=$(sh_ "$h" "docker image inspect $IMAGE --format '{{.Id}}'")
@@ -73,6 +77,8 @@ if [ "${1:-}" = serve ]; then
   serve
 else
   box "$HEAD" 0
+fi
+if [ "${1:-}" != serve ] && [ "$ONE" = 0 ]; then
   box "$WORKER" 1
   [ -n "${img_0:-}" ] && [ "${img_0:-}" = "${img_1:-}" ] && pass both "same image id on both boxes" \
     || { [ -n "${img_0:-}${img_1:-}" ] && warn both "image ids differ: two separate builds; docker save | ssh <rank1> docker load gives one"; }

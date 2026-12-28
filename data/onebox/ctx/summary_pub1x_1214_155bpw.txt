@@ -1,0 +1,7 @@
+== 2026-12-27 23:24:09 ladder start
+depth 8192: prompt 7812 tok, ttft 5.0985265859926585, prefill 1532.2073678035047, needles 3/3, decode 52.70152696080905 tok/s, errors []
+depth 32768: prompt 31656 tok, ttft 20.639205484010745, prefill 1533.7799715460947, needles 3/3, decode 53.6123226556559 tok/s, errors []
+depth 131072: prompt 126637 tok, ttft 84.72315098598483, prefill 1494.7154175244107, needles 3/3, decode 51.92625285119453 tok/s, errors []
+depth 262144: prompt None tok, ttft None, prefill None, needles 0/3, decode None tok/s, errors []
+min MemAvailable 4723 MiB (23:31:32)
+CTX_EXIT=0

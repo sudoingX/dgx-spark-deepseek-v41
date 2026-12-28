@@ -1,0 +1,42 @@
+{"id": "p0004", "domain": "code", "prompt": "I need a thread-safe bounded queue with blocking put and get in Rust for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0005", "domain": "code", "prompt": "I need a function that rotates an NxN matrix 90 degrees in place in Go for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0006", "domain": "code", "prompt": "In TypeScript, write Dijkstra's shortest path on an adjacency list with a binary heap, then write unit tests that cover the edge cases."}
+{"id": "p0013", "domain": "code", "prompt": "In Rust, write a skiplist with insert, delete and search, then write unit tests that cover the edge cases."}
+{"id": "p0014", "domain": "code", "prompt": "I need an exponential backoff retry wrapper with jitter in C for a production service. Keep it idiomatic and document the tricky parts."}
+{"id": "p0015", "domain": "code", "prompt": "Give me a minimal TypeScript implementation of a function that tokenizes arithmetic expressions and evaluates them with operator precedence, then list two ways it could fail under load."}
+{"id": "p0374", "domain": "chat", "prompt": "I have two job offers: one pays 20% more, the other has a better team. How should I decide?"}
+{"id": "p0376", "domain": "chat", "prompt": "My sourdough comes out dense. What am I probably doing wrong?"}
+{"id": "p0377", "domain": "chat", "prompt": "How do I tell a coworker their code reviews feel harsh without making it awkward?"}
+{"id": "p0387", "domain": "chat", "prompt": "What is a sensible way to split chores fairly with roommates?"}
+{"id": "p0388", "domain": "chat", "prompt": "Help me name a small coffee shop that also sells used books."}
+{"id": "p0390", "domain": "chat", "prompt": "What are the trade-offs between renting and buying a home right now?"}
+{"id": "p0304", "domain": "math", "prompt": "A train leaves at 9:40 at 72 km/h; a second leaves the same station at 10:05 at 90 km/h on the same track. When and where does the second catch the first?"}
+{"id": "p0308", "domain": "math", "prompt": "A bag has 4 red, 5 blue and 6 green balls. Draw 3 without replacement. What is the probability all three colors appear?"}
+{"id": "p0313", "domain": "math", "prompt": "Show that for any integer n, n^5 - n is divisible by 30."}
+{"id": "p0314", "domain": "math", "prompt": "Three friends split a bill. A pays 40% more than B, C pays 25 less than A, total is 410. How much did each pay?"}
+{"id": "p0321", "domain": "math", "prompt": "Prove by induction that 1^3 + 2^3 + ... + n^3 = (n(n+1)/2)^2."}
+{"id": "p0323", "domain": "math", "prompt": "What is the probability that a random 3-digit number has strictly increasing digits?"}
+{"id": "p0332", "domain": "knowledge", "prompt": "Explain how a GPU executes a warp, what divergence costs, and how memory coalescing works."}
+{"id": "p0336", "domain": "knowledge", "prompt": "How does mixture-of-experts routing work in large language models, and why does load balancing matter?"}
+{"id": "p0337", "domain": "knowledge", "prompt": "Explain quantization of neural network weights: scales, groups, and why outliers hurt."}
+{"id": "p0340", "domain": "knowledge", "prompt": "How do RAID 5 and RAID 10 differ in performance and failure behavior?"}
+{"id": "p0342", "domain": "knowledge", "prompt": "Explain how a transformer attention layer computes its output, with the matrix shapes."}
+{"id": "p0343", "domain": "knowledge", "prompt": "Why is the sky blue at noon and red at sunset?"}
+{"id": "p0220", "domain": "code_debug", "prompt": "This Python code has a bug. Find it, explain it, and fix it:\n\n```\ndef mean(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i]\n    return total / len(xs)\n```"}
+{"id": "p0224", "domain": "code_debug", "prompt": "This JavaScript code has a bug. Find it, explain it, and fix it:\n\n```\nasync function fetchAll(urls) {\n  const out = [];\n  urls.forEach(async (u) => {\n    const r = await fetch(u);\n    out.push(await r.json());\n  });\n  return out;\n}\n```"}
+{"id": "p0229", "domain": "code_debug", "prompt": "Review this Go snippet like a senior engineer. What breaks and when?\n\n```\nfunc sum(ch chan int) int {\n    total := 0\n    for {\n        v := <-ch\n        total += v\n    }\n    return total\n}\n```"}
+{"id": "p0230", "domain": "code_debug", "prompt": "This Rust code has a bug. Find it, explain it, and fix it:\n\n```\nfn largest(v: &Vec<i32>) -> &i32 {\n    let mut m = &v[0];\n    for x in v { if x > m { m = x; } }\n    m\n}\n// called with an empty vec in production\n```"}
+{"id": "p0234", "domain": "code_debug", "prompt": "This Python code has a bug. Find it, explain it, and fix it:\n\n```\nimport threading\ncounter = 0\ndef work():\n    global counter\n    for _ in range(100000):\n        counter += 1\nts = [threading.Thread(target=work) for _ in range(8)]\n[t.start() for t in ts]\nprint(counter)\n```"}
+{"id": "p0237", "domain": "code_debug", "prompt": "Review this C++ snippet like a senior engineer. What breaks and when?\n\n```\nstd::vector<int> v = {1, 2, 3, 4};\nfor (auto it = v.begin(); it != v.end(); ++it) {\n    if (*it % 2 == 0) v.erase(it);\n}\n```"}
+{"id": "p0359", "domain": "writing", "prompt": "Draft a polite email declining a meeting and proposing two alternative times next week."}
+{"id": "p0364", "domain": "writing", "prompt": "Write a product description for a mechanical keyboard aimed at programmers, under 120 words."}
+{"id": "p0365", "domain": "writing", "prompt": "Write a README introduction for an open-source benchmarking tool that measures tokens per second."}
+{"id": "p0367", "domain": "writing", "prompt": "Write a cover letter opening paragraph for a systems engineer applying to a GPU startup."}
+{"id": "p0370", "domain": "writing", "prompt": "Write a limerick about a cache miss."}
+{"id": "p0371", "domain": "writing", "prompt": "Summarize the plot of a heist movie you invent, in five bullet points."}
+{"id": "p0019", "domain": "code", "prompt": "Implement a function that detects a cycle in a directed graph and returns one cycle in Python. Explain the time and space complexity."}
+{"id": "p0020", "domain": "code", "prompt": "Implement a simple JSON pretty-printer without using a JSON library in C. Explain the time and space complexity."}
+{"id": "p0021", "domain": "code", "prompt": "Implement a skiplist with insert, delete and search in C++. Explain the time and space complexity."}
+{"id": "p0022", "domain": "code", "prompt": "Give me a minimal Go implementation of an LRU cache with O(1) get and put, then list two ways it could fail under load."}
+{"id": "p0024", "domain": "code", "prompt": "In Go, write a function that computes the edit distance and the edit script, then write unit tests that cover the edge cases."}
+{"id": "p0025", "domain": "code", "prompt": "In Java, write a trie that supports insert, exact search and prefix count, then write unit tests that cover the edge cases."}

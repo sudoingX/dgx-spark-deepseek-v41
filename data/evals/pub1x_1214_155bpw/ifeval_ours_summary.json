@@ -1,0 +1,11 @@
+{
+ "suite": "ifeval",
+ "serve": "ours",
+ "n": 200,
+ "prompt_strict": 0.865,
+ "prompt_loose": 0.89,
+ "inst_strict": 0.9119496855345912,
+ "gen_errors": 0,
+ "truncated": 5,
+ "mean_completion_tokens": 430.005
+}

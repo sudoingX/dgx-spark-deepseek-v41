@@ -1,0 +1,10 @@
+humaneval summary: { "suite": "humaneval", "serve": "ours", "n": 164, "base_pass@1": 0.9878048780487805, "plus_pass@1": 0.9329268292682927, "gen_errors": 0, "truncated": 2, "mean_completion_tokens": 530.7439024390244}
+ifeval summary: { "suite": "ifeval", "serve": "ours", "n": 200, "prompt_strict": 0.84, "prompt_loose": 0.875, "inst_strict": 0.8930817610062893, "gen_errors": 0, "truncated": 0, "mean_completion_tokens": 393.53}
+humaneval plus (a native-1214, b ours_1214_1x_26bpw): n 164, a 0.9207, b 0.9329, delta +0.0122, McNemar p 0.625, within noise
+humaneval plus (a pub1x_1214_155bpw, b ours_1214_1x_26bpw): n 164, a 0.9329, b 0.9329, delta +0.0000, McNemar p 1.000, within noise
+humaneval base (a native-1214, b ours_1214_1x_26bpw): n 164, a 0.9756, b 0.9878, delta +0.0122, McNemar p 0.500, within noise
+humaneval base (a pub1x_1214_155bpw, b ours_1214_1x_26bpw): n 164, a 0.9695, b 0.9878, delta +0.0183, McNemar p 0.250, within noise
+ifeval prompt_strict (a native-1214, b ours_1214_1x_26bpw): n 200, a 0.8350, b 0.8400, delta +0.0050, McNemar p 1.000, within noise
+ifeval prompt_strict (a pub1x_1214_155bpw, b ours_1214_1x_26bpw): n 200, a 0.8650, b 0.8400, delta -0.0250, McNemar p 0.359, within noise
+ifeval prompt_loose (a native-1214, b ours_1214_1x_26bpw): n 200, a 0.8650, b 0.8750, delta +0.0100, McNemar p 0.754, within noise
+ifeval prompt_loose (a pub1x_1214_155bpw, b ours_1214_1x_26bpw): n 200, a 0.8900, b 0.8750, delta -0.0150, McNemar p 0.629, within noise
